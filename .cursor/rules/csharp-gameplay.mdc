@@ -1,0 +1,15 @@
+---
+description: C# gameplay script roles and data ownership
+globs: "**/*.cs"
+alwaysApply: false
+---
+
+# C# gameplay
+
+- Prefer plain C# for rules (rune combos, tray fail, affinity bands). Thin `MonoBehaviour` as a bridge to the scene.
+- Authoring data → `ScriptableObject`. Per-session state → runtime fields/events, not the SO asset.
+- Do not `FindObjectOfType` / `GameObject.Find` in `Update`. Wire references on the prefab or via a small bootstrap.
+- Name events after facts: `TrialCoinEnteredPlay`, `QuestConfirmed`, `DialogueChoicePicked`. Views listen; rules mutate state.
+- Fake demo copy is fine (`[永劫] …`). Do not add Yarn Spinner or a dialogue framework unless asked.
+- No singletons for every system. One bootstrap that inits the demo loop is enough.
+- Match existing names: Attack, Stamina, Agility, Wisdom, Intelligence; affinity **level enum**, not raw ints in dialogue code.

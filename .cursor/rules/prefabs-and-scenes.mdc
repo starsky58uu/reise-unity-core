@@ -1,0 +1,14 @@
+---
+description: Prefab screens and thin Unity scenes
+globs: "**/*.{unity,prefab,uxml,uss}"
+alwaysApply: false
+---
+
+# Prefabs and scenes
+
+- Scene = layout + prefab instances + references. Do not assemble the full HUD in the scene hierarchy.
+- Prefab a **whole panel** (`BoardPanel`, `CoinTraysPanel`, `HourglassPanel`, `ScrollNarrator`, `DialoguePopup`, `CharacterZone`).
+- Prefab a **control** only if it is reused or spawned (`LaneTrack`, `QuestSlot`, `TrialCoin`, `ChoiceButton`, `PlayerPiece`).
+- Nested prefabs are OK (`ChoiceButton` inside `DialoguePopup`). Unique buttons stay inside their parent prefab.
+- One person owns scene integration per PR. Do not edit `MainGame.unity` as a drive-by with unrelated script work.
+- Keep additive scenes out until a single `MainGame` actually hurts.
