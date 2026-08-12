@@ -80,7 +80,7 @@ Open a pull request on Gitea when ready to merge. Avoid long-lived personal bran
 
 ## Documentation
 
-Design docs live in [`docs/`](docs/). Start with the gameplay outline ([English](docs/gameplay-outline.md) / [繁體中文](docs/gameplay-outline.zh-Hant.md)) — demo scope, systems, prefab/scene split.
+Design docs live in [`docs/`](docs/). Start with the gameplay outline ([English](docs/gameplay-outline.md) / [繁體中文](docs/gameplay-outline.zh-Hant.md)). **Shared names** for events, prefabs, and demo ids: [English](docs/shared-names.md) / [繁體中文](docs/shared-names.zh-Hant.md).
 
 ## Contributing (humans and any editor)
 

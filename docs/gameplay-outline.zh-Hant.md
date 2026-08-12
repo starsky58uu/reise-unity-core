@@ -270,7 +270,7 @@ Assets/_Project/
 | 卷軸 + 結局 | 剩下的 | 循環存在之後 |
 | 場景整合 | **輪流** | 把 Prefab 丟進 `MainGame`、接參考 |
 
-兩人開工前先約一份小的 **事件／介面清單**（例如 `TrialCoinEnteredPlay`、`QuestConfirmed`、`DialogueChoicePicked`）。畫面層聽事件，不擁有規則。
+兩人開工前先約事件／介面 — 見 [`docs/shared-names.zh-Hant.md`](shared-names.zh-Hant.md)。畫面層聽事件，不擁有規則。
 
 功能分支、短 PR、常 rebase。細節見 README。
 

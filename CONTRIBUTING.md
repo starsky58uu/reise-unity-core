@@ -8,6 +8,8 @@ Follow the [README](README.md): Unity **6000.3.21f1**, Git, Git LFS. Open the fo
 
 Design (what to build): [docs/gameplay-outline.md](docs/gameplay-outline.md) / [繁體中文](docs/gameplay-outline.zh-Hant.md).
 
+Shared names (events, prefabs, demo ids): [docs/shared-names.md](docs/shared-names.md) / [繁體中文](docs/shared-names.zh-Hant.md).
+
 If you **do** use an AI assistant, point it at [`AGENTS.md`](AGENTS.md). That file is tool-agnostic. Cursor, Claude Code, Copilot, and others should all follow it.
 
 ## Git

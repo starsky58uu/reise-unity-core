@@ -5,7 +5,7 @@ alwaysApply: true
 
 # Reise
 
-Unity 6 URP 2D demo (`6000.3.21f1`). Two devs. Design: `docs/gameplay-outline.md`. Setup: `README.md`. Full agent contract: `AGENTS.md`.
+Unity 6 URP 2D demo (`6000.3.21f1`). Two devs. Design: `docs/gameplay-outline.md`. Names/events: `docs/shared-names.md`. Setup: `README.md`. Full agent contract: `AGENTS.md`.
 
 - Demo loop only: placeholders, fake text. No Yarn, saves, DOTween, cinematics, or full 8-lane campaign unless asked.
 - Do not upgrade Unity or edit `ProjectVersion.txt` without an explicit request.

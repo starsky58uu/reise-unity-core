@@ -80,7 +80,7 @@ git push -u origin feature/my-feature
 
 ## 文件
 
-設計文件在 [`docs/`](docs/)。從玩法大綱開始（[English](docs/gameplay-outline.md) / [繁體中文](docs/gameplay-outline.zh-Hant.md)）— Demo 範圍、系統、Prefab／場景分工。
+設計文件在 [`docs/`](docs/)。玩法大綱：[English](docs/gameplay-outline.md) / [繁體中文](docs/gameplay-outline.zh-Hant.md)。**共用命名**（事件、Prefab、demo id）：[English](docs/shared-names.md) / [繁體中文](docs/shared-names.zh-Hant.md)。
 
 ## 貢獻（人類與任何編輯器）
 

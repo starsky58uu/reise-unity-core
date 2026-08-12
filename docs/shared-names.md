@@ -1,0 +1,227 @@
+# Shared names — Reise demo
+
+[繁體中文](shared-names.zh-Hant.md)
+
+**Contract for both programmers and all AI tools.** Use these exact strings in code, prefabs, assets, branches, and events. If you need a new name, add it here in a PR before using it.
+
+Gameplay context: [`gameplay-outline.md`](gameplay-outline.md).
+
+---
+
+## Git branches
+
+| Pattern | Example | Owner |
+|---|---|---|
+| `feature/board` | Board, lanes, slots, piece | Dev B |
+| `feature/trials` | Turn, hourglass, coin trays | Dev A |
+| `feature/runes` | Rune throw, dialogue popup | Either |
+| `feature/narrative` | Scroll, endings | Either |
+
+Never `dev-willy` / long-lived personal branches.
+
+---
+
+## Scenes
+
+| Scene asset | Path |
+|---|---|
+| `MainGame` | `Assets/Scenes/MainGame.unity` |
+
+Demo play scene. Keep thin — prefabs only.
+
+---
+
+## Folders
+
+```
+Assets/_Project/
+  Core/              GameEvents, bootstrap, shared enums
+  Board/             BoardPanel, lanes, slots, placement
+  Trials/            HourglassPanel, CoinTraysPanel, coin rules
+  Runes/             DialoguePopup, rune logic
+  Characters/        PlayerPiece, CharacterZone, affinity
+  Narrative/         ScrollNarrator, endings
+  UI/Controls/       ChoiceButton and other reused widgets
+  Data/              ScriptableObject assets (.asset)
+```
+
+---
+
+## Prefabs
+
+| Prefab name | Path (under `_Project`) | Spawns? |
+|---|---|---|
+| `BoardPanel` | `Board/Prefabs/BoardPanel.prefab` | No — one instance |
+| `LaneTrack` | `Board/Prefabs/LaneTrack.prefab` | 3 in demo |
+| `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | Per slot |
+| `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | No — one instance |
+| `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | No |
+| `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | No |
+| `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | Yes |
+| `HourglassPanel` | `Trials/Prefabs/HourglassPanel.prefab` | No |
+| `DialoguePopup` | `Runes/Prefabs/DialoguePopup.prefab` | No |
+| `ChoiceButton` | `UI/Controls/ChoiceButton.prefab` | Yes |
+| `ScrollNarrator` | `Narrative/Prefabs/ScrollNarrator.prefab` | No |
+
+Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm lives inside `BoardPanel`.
+
+---
+
+## C# types (namespaces)
+
+| Namespace | Examples |
+|---|---|
+| `Reise.Core` | `GameEvents`, `StatType`, `AffinityLevel` |
+| `Reise.Board` | `BoardController`, `QuestSlotView`, `LaneTrackView` |
+| `Reise.Trials` | `TurnController`, `CoinTrayController`, `HourglassView` |
+| `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
+| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem` |
+| `Reise.Narrative` | `ScrollNarratorView`, `EndingEvaluator` |
+| `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
+
+One public type per file. File name = type name.
+
+---
+
+## ScriptableObject types
+
+| Type | Asset file pattern | Example asset |
+|---|---|---|
+| `LaneDefinition` | `Lane_<laneId>.asset` | `Lane_player.asset` |
+| `QuestDefinition` | `Quest_<questId>.asset` | `Quest_player_crown_trial.asset` |
+| `CoinDefinition` | `Coin_<coinId>.asset` | `Coin_crown.asset` |
+| `CharacterDefinition` | `Character_<characterId>.asset` | `Character_dongri.asset` |
+| `StoneResultDefinition` | `StoneResult_<index>.asset` | `StoneResult_01.asset` |
+| `EndingDefinition` | `Ending_<endingId>.asset` | `Ending_coronation.asset` |
+
+All under `Assets/_Project/Data/`. Runtime state does **not** live on these assets.
+
+---
+
+## Enums
+
+### `StatType`
+
+`Attack`, `Stamina`, `Agility`, `Wisdom`, `Intelligence`
+
+### `AffinityLevel` (hidden bands — use enum in dialogue, not raw int)
+
+`Hostile`, `Stranger`, `Acquaintance`, `Neutral`, `Familiar`, `Close`, `Devotion`
+
+### `CoinTray`
+
+`Bone`, `Silver`, `Gold`
+
+### `RuneElement` (stones 1–5)
+
+`Slaughter`, `Dream`, `Attachment`, `Ecstasy`, `Bitterness`
+
+### `StoneResult` (10 combo outcomes)
+
+`Eternity`, `Madness`, `Calamity`, `Ruin`, `Martyrdom`, `Obsession`, `Bliss`, `Downfall`, `Mercy`, `Redemption`
+
+Display names / fake dialogue stay in assets; enum ids stay English PascalCase.
+
+---
+
+## Demo content IDs
+
+Use these `string` ids on ScriptableObjects (`laneId`, `questId`, etc.).
+
+### Lanes (3)
+
+| `laneId` | Display (placeholder) |
+|---|---|
+| `player` | Player |
+| `dongri` | Dongri |
+| `lisi` | Lisi |
+
+### Quests (6)
+
+| `questId` | `laneId` | Trial? | Notes |
+|---|---|---|---|
+| `player_crown_trial` | `player` | yes | Attack ≥ 5, links `coin_crown` |
+| `player_meet_dongri` | `player` | no | Wisdom ≥ 3 |
+| `dongri_break_curse` | `dongri` | yes | Intelligence ≥ 6, links `coin_redemption` |
+| `dongri_watch_moon` | `dongri` | no | — |
+| `lisi_bandits` | `lisi` | yes | Attack ≥ 7, links `coin_greed` |
+| `lisi_sparring` | `lisi` | no | Agility ≥ 4 |
+
+### Coins (3)
+
+| `coinId` | Display |
+|---|---|
+| `crown` | Crown |
+| `greed` | Greed |
+| `redemption` | Redemption |
+
+### Characters (5)
+
+| `characterId` | Start affinity (int) | `AffinityLevel` |
+|---|---|---|
+| `dongri` | 40 | Neutral |
+| `lisi` | 40 | Neutral |
+| `yvelin` | 60 | Familiar |
+| `kalia` | 20 | Acquaintance |
+| `masked_demon` | 0 | Stranger |
+
+### Endings (2)
+
+| `endingId` | Trigger (summary) |
+|---|---|
+| `coronation` | Gold tray has `coin_crown` + alignment good |
+| `collapse` | Silver overflow game over |
+
+---
+
+## Events (`Reise.Core.GameEvents`)
+
+Static C# events or a small bus in `Core/GameEvents.cs`. **Payload types in parentheses.**
+
+### Board (Dev B raises)
+
+| Event | When | Payload |
+|---|---|---|
+| `QuestSlotSelected` | Player clicks a slot | `questId` |
+| `QuestConfirmed` | Player confirms placement | `questId` |
+| `PieceMoveStarted` | Piece anim toward slot | `questId` |
+| `PieceMoveFinished` | Piece back at rest | `questId` |
+
+### Trials (Dev A raises)
+
+| Event | When | Payload |
+|---|---|---|
+| `TurnAdvanced` | After a turn completes | `turnNumber` |
+| `HourglassTicked` | Sand countdown −1 | `turnsUntilCoin` |
+| `TrialCoinEnteredPlay` | Bone → silver | `coinId` |
+| `TrialCompleted` | Silver → gold | `coinId` |
+| `TrialOverflowGameOver` | 4th coin would enter full silver | — |
+
+### Runes / narrative (whoever owns slice)
+
+| Event | When | Payload |
+|---|---|---|
+| `RuneThrowStarted` | Quest needs stat check | `questId`, `StatType`, `statValue` |
+| `RuneThrowFinished` | Unique results known | `questId`, `IReadOnlyList<StoneResult>` |
+| `DialogueChoicePicked` | Player picks a line | `questId`, `StoneResult` |
+| `ScrollNarrationStarted` | Scroll opens | `questId` |
+| `ScrollNarrationFinished` | Scroll closes | `questId` |
+| `EndingTriggered` | Game ends | `endingId` |
+
+### Rules → presentation
+
+Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/services in each feature folder **raise** events after state changes.
+
+---
+
+## Input (demo default)
+
+- **Select quest:** click `QuestSlot`
+- **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
+- Drag-and-drop: **not** in demo v1 unless both devs agree here first
+
+---
+
+## Changing this file
+
+Any new prefab, event, enum value, or demo id → PR that updates **both** `shared-names.md` and `shared-names.zh-Hant.md` before the code merges.

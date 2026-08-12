@@ -270,7 +270,7 @@ Do **not** split as “A never touches scenes, B never writes logic.” That cre
 | Scroll + endings | leftover | After the loop exists |
 | Scene integration | **rotate** | Dropping prefabs into `MainGame`, wiring refs |
 
-Agree a small **event / interface list** before both code (examples: `TrialCoinEnteredPlay`, `QuestConfirmed`, `DialogueChoicePicked`). Presentation listens; it does not own the rules.
+Agree a small **event / interface list** before both code — see [`docs/shared-names.md`](shared-names.md). Presentation listens; it does not own the rules.
 
 Feature branches, short PRs, rebase often. See the README.
 

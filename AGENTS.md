@@ -5,6 +5,7 @@ You are working on **reise-unity-core**, a Unity 6 URP 2D demo. Two programmers 
 ## Read first
 
 - Gameplay and demo scope: `docs/gameplay-outline.md` (English) or `docs/gameplay-outline.zh-Hant.md` (繁體中文)
+- Shared names (events, prefabs, ids): `docs/shared-names.md` or `docs/shared-names.zh-Hant.md`
 - Clone / Unity version / Git LFS: `README.md`
 
 ## Non-negotiables
@@ -26,7 +27,9 @@ Assets/_Project/
   Core/  Board/  Trials/  Runes/  Characters/  Narrative/  UI/Controls/  Data/
 ```
 
-Prefab names: `BoardPanel`, `LaneTrack`, `QuestSlot`, `CoinTraysPanel`, `TrialCoin`, `HourglassPanel`, `ScrollNarrator`, `DialoguePopup`, `ChoiceButton`, `CharacterZone`, `PlayerPiece`.
+Prefab names: see `docs/shared-names.md` (`BoardPanel`, `LaneTrack`, `QuestSlot`, …).
+
+Event names: `docs/shared-names.md` → `Reise.Core.GameEvents`. Do not invent parallel event APIs.
 
 ## Shared files — do not drive-by edit
 

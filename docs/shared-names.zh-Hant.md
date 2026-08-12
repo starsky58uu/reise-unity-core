@@ -1,0 +1,227 @@
+# 共用命名 — Reise Demo
+
+[English](shared-names.md)
+
+**兩位程式與所有 AI 工具的契約。** 程式、Prefab、資源、分支、事件請用下列**完全相同**的字串。要新增命名請先 PR 更新本檔再使用。
+
+玩法背景：[`gameplay-outline.zh-Hant.md`](gameplay-outline.zh-Hant.md)。
+
+---
+
+## Git 分支
+
+| 格式 | 範例 | 負責 |
+|---|---|---|
+| `feature/board` | 棋盤、線、格子、棋子 | Dev B |
+| `feature/trials` | 回合、沙漏、硬幣三盤 | Dev A |
+| `feature/runes` | 擲符石、對話彈窗 | 任一 |
+| `feature/narrative` | 卷軸、結局 | 任一 |
+
+不要用 `dev-willy` 這類長期個人分支。
+
+---
+
+## 場景
+
+| 場景 | 路徑 |
+|---|---|
+| `MainGame` | `Assets/Scenes/MainGame.unity` |
+
+Demo 遊玩場景。保持薄 — 只放 Prefab。
+
+---
+
+## 資料夾
+
+```
+Assets/_Project/
+  Core/              GameEvents、bootstrap、共用 enum
+  Board/             BoardPanel、線、格子、放置
+  Trials/            HourglassPanel、CoinTraysPanel、硬幣規則
+  Runes/             DialoguePopup、符石邏輯
+  Characters/        PlayerPiece、CharacterZone、好感
+  Narrative/         ScrollNarrator、結局
+  UI/Controls/       ChoiceButton 等可重用元件
+  Data/              ScriptableObject 資源 (.asset)
+```
+
+---
+
+## Prefab
+
+| Prefab 名稱 | 路徑（在 `_Project` 下） | 動態生成？ |
+|---|---|---|
+| `BoardPanel` | `Board/Prefabs/BoardPanel.prefab` | 否 — 一個實例 |
+| `LaneTrack` | `Board/Prefabs/LaneTrack.prefab` | Demo 內 3 個 |
+| `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | 每格一個 |
+| `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | 否 — 一個實例 |
+| `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | 否 |
+| `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | 否 |
+| `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | 是 |
+| `HourglassPanel` | `Trials/Prefabs/HourglassPanel.prefab` | 否 |
+| `DialoguePopup` | `Runes/Prefabs/DialoguePopup.prefab` | 否 |
+| `ChoiceButton` | `UI/Controls/ChoiceButton.prefab` | 是 |
+| `ScrollNarrator` | `Narrative/Prefabs/ScrollNarrator.prefab` | 否 |
+
+**不要** 建 `PlayButton.prefab`、`ConfirmButton.prefab`。確認按鈕放在 `BoardPanel` 裡。
+
+---
+
+## C# 型別（命名空間）
+
+| 命名空間 | 範例 |
+|---|---|
+| `Reise.Core` | `GameEvents`、`StatType`、`AffinityLevel` |
+| `Reise.Board` | `BoardController`、`QuestSlotView`、`LaneTrackView` |
+| `Reise.Trials` | `TurnController`、`CoinTrayController`、`HourglassView` |
+| `Reise.Runes` | `RuneThrowController`、`DialoguePopupView` |
+| `Reise.Characters` | `PlayerPieceView`、`AffinitySystem` |
+| `Reise.Narrative` | `ScrollNarratorView`、`EndingEvaluator` |
+| `Reise.Data` | `LaneDefinition`、`QuestDefinition`…（ScriptableObject） |
+
+一個公開型別一個檔。檔名 = 型別名。
+
+---
+
+## ScriptableObject 型別
+
+| 型別 | 資源檔命名 | 範例 |
+|---|---|---|
+| `LaneDefinition` | `Lane_<laneId>.asset` | `Lane_player.asset` |
+| `QuestDefinition` | `Quest_<questId>.asset` | `Quest_player_crown_trial.asset` |
+| `CoinDefinition` | `Coin_<coinId>.asset` | `Coin_crown.asset` |
+| `CharacterDefinition` | `Character_<characterId>.asset` | `Character_dongri.asset` |
+| `StoneResultDefinition` | `StoneResult_<index>.asset` | `StoneResult_01.asset` |
+| `EndingDefinition` | `Ending_<endingId>.asset` | `Ending_coronation.asset` |
+
+全部放在 `Assets/_Project/Data/`。執行期狀態**不要**寫在這些 asset 上。
+
+---
+
+## Enum
+
+### `StatType`
+
+`Attack`, `Stamina`, `Agility`, `Wisdom`, `Intelligence`
+
+### `AffinityLevel`（隱藏段 — 對話用 enum，不用 raw int）
+
+`Hostile`, `Stranger`, `Acquaintance`, `Neutral`, `Familiar`, `Close`, `Devotion`
+
+### `CoinTray`
+
+`Bone`, `Silver`, `Gold`
+
+### `RuneElement`（符石 1–5）
+
+`Slaughter`, `Dream`, `Attachment`, `Ecstasy`, `Bitterness`
+
+### `StoneResult`（10 種組合結果）
+
+`Eternity`, `Madness`, `Calamity`, `Ruin`, `Martyrdom`, `Obsession`, `Bliss`, `Downfall`, `Mercy`, `Redemption`
+
+顯示名稱／假台詞放 asset；enum id 維持英文 PascalCase。
+
+---
+
+## Demo 內容 ID
+
+ScriptableObject 上的 `laneId`、`questId` 等字串請用下表。
+
+### 線（3）
+
+| `laneId` | 顯示（placeholder） |
+|---|---|
+| `player` | Player |
+| `dongri` | Dongri |
+| `lisi` | Lisi |
+
+### 任務（6）
+
+| `questId` | `laneId` | 試煉？ | 備註 |
+|---|---|---|---|
+| `player_crown_trial` | `player` | 是 | 攻擊 ≥ 5，連 `coin_crown` |
+| `player_meet_dongri` | `player` | 否 | 智慧 ≥ 3 |
+| `dongri_break_curse` | `dongri` | 是 | 智力 ≥ 6，連 `coin_redemption` |
+| `dongri_watch_moon` | `dongri` | 否 | — |
+| `lisi_bandits` | `lisi` | 是 | 攻擊 ≥ 7，連 `coin_greed` |
+| `lisi_sparring` | `lisi` | 否 | 敏捷 ≥ 4 |
+
+### 硬幣（3）
+
+| `coinId` | 顯示 |
+|---|---|
+| `crown` | 王權 |
+| `greed` | 貪婪 |
+| `redemption` | 救贖 |
+
+### 角色（5）
+
+| `characterId` | 起始好感 | `AffinityLevel` |
+|---|---|---|
+| `dongri` | 40 | Neutral |
+| `lisi` | 40 | Neutral |
+| `yvelin` | 60 | Familiar |
+| `kalia` | 20 | Acquaintance |
+| `masked_demon` | 0 | Stranger |
+
+### 結局（2）
+
+| `endingId` | 觸發（摘要） |
+|---|---|
+| `coronation` | 金盤有 `coin_crown` + 善良陣營 |
+| `collapse` | 銀盤溢出 Game Over |
+
+---
+
+## 事件（`Reise.Core.GameEvents`）
+
+放在 `Core/GameEvents.cs` 的 static 事件或小型 bus。**括號為 payload 型別。**
+
+### 棋盤（Dev B 觸發）
+
+| 事件 | 時機 | Payload |
+|---|---|---|
+| `QuestSlotSelected` | 點格子 | `questId` |
+| `QuestConfirmed` | 確認放置 | `questId` |
+| `PieceMoveStarted` | 棋子移向格子 | `questId` |
+| `PieceMoveFinished` | 棋子回到原位 | `questId` |
+
+### 試煉／時間（Dev A 觸發）
+
+| 事件 | 時機 | Payload |
+|---|---|---|
+| `TurnAdvanced` | 回合結束 | `turnNumber` |
+| `HourglassTicked` | 沙漏 −1 | `turnsUntilCoin` |
+| `TrialCoinEnteredPlay` | 骨盤 → 銀盤 | `coinId` |
+| `TrialCompleted` | 銀盤 → 金盤 | `coinId` |
+| `TrialOverflowGameOver` | 第 4 枚要進已滿的銀盤 | — |
+
+### 符石／敘事（負責該切片的人觸發）
+
+| 事件 | 時機 | Payload |
+|---|---|---|
+| `RuneThrowStarted` | 任務要屬性判定 | `questId`, `StatType`, `statValue` |
+| `RuneThrowFinished` | 不重複結果已知 | `questId`, `IReadOnlyList<StoneResult>` |
+| `DialogueChoicePicked` | 玩家選台詞 | `questId`, `StoneResult` |
+| `ScrollNarrationStarted` | 卷軸展開 | `questId` |
+| `ScrollNarrationFinished` | 卷軸收起 | `questId` |
+| `EndingTriggered` | 遊戲結束 | `endingId` |
+
+### 規則 → 畫面
+
+View **訂閱**；不要改托盤／回合／好感狀態。各功能資料夾的 Controller／Service 在狀態變更後 **觸發** 事件。
+
+---
+
+## 輸入（Demo 預設）
+
+- **選任務：** 點 `QuestSlot`
+- **確認：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
+- 拖放：Demo v1 **不做**，除非兩人都同意並更新本檔
+
+---
+
+## 修改本檔
+
+新增 Prefab、事件、enum 或 demo id → 合併程式前 PR 更新 **英文與繁中** 兩份 `shared-names`。
