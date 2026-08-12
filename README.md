@@ -31,7 +31,7 @@ git lfs pull
 1. **Install the correct Unity version** — open Unity Hub → Installs → install **6000.3.21f1** if missing.
 2. **Open the project** — Hub → Add → select the cloned folder (the one containing `Assets/` and `ProjectSettings/`).
 3. **Wait for first import** — Unity will regenerate `Library/` locally. This is normal and can take a few minutes.
-4. **Open the sample scene** — `Assets/Scenes/SampleScene.unity`.
+4. **Open the play scene** — `Assets/Scenes/MainGame.unity`.
 5. **Press Play** to confirm everything loads.
 
 You do **not** need to commit or share `Library/`, `Logs/`, `Temp/`, or `UserSettings/` — those are ignored.
