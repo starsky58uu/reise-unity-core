@@ -23,11 +23,14 @@ Never `dev-willy` / long-lived personal branches.
 
 ## Scenes
 
-| Scene asset | Path |
-|---|---|
-| `MainGame` | `Assets/Scenes/MainGame.unity` |
+| Scene asset | Path | Purpose |
+|---|---|---|
+| `MainGame` | `Assets/Scenes/MainGame.unity` | Shared integration scene. Thin — prefab instances only. Coordinate edits. |
+| `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B board playtest. Safe to change on `feature/board`. |
 
-Demo play scene. Keep thin — prefabs only.
+Play board work in `BoardTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
+
+Do **not** add feature test scenes to Build Settings until they become real product scenes.
 
 ---
 

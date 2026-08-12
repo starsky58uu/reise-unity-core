@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36fc446a3b727cb4585a835742e8b146, type: 3}
+  m_Name: Quest_dongri_break_curse
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.QuestDefinition
+  questId: dongri_break_curse
+  laneId: dongri
+  slotIndex: 0
+  title: Break Curse
+  isTrial: 1
+  linkedCoinId: redemption
+  requiredStat: 4
+  statThreshold: 6
+  duration: 1
+  dialogueGroupId: dongri_break_curse

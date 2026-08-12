@@ -23,11 +23,14 @@
 
 ## 場景
 
-| 場景 | 路徑 |
-|---|---|
-| `MainGame` | `Assets/Scenes/MainGame.unity` |
+| 場景 | 路徑 | 用途 |
+|---|---|---|
+| `MainGame` | `Assets/Scenes/MainGame.unity` | 共用整合場景。保持薄 — 只放 Prefab。改動要協調。 |
+| `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B 棋盤試玩。可在 `feature/board` 上安心改。 |
 
-Demo 遊玩場景。保持薄 — 只放 Prefab。
+棋盤開發在 `BoardTest` 玩。把面板接進 `MainGame` 只在整合切片時做（獨立 PR／當週負責場景整合的人）。
+
+功能測試場景**不要**加進 Build Settings，除非已變成正式產品場景。
 
 ---
 
