@@ -6,7 +6,7 @@ Unity Demo 的工作設計。提案來源：[這支影片](https://www.youtube.c
 
 **團隊：** 兩位程式 + 一位企劃。美術後補。  
 **這份文件：** 遊戲是什麼、Demo 要證明什麼、Unity 怎麼分工。  
-**不是這份文件：** clone / 環境（見 [README](../README.md)）。
+**不是這份文件：** clone / 環境（見 [README](../README.zh-Hant.md)）。
 
 未決事項標 **TBD**。TBD 不算已定案。
 

@@ -1,5 +1,7 @@
 # reise-unity-core
 
+[繁體中文](README.zh-Hant.md)
+
 Core Unity project for **Reise** — URP 2D, Unity 6.
 
 ## Requirements
