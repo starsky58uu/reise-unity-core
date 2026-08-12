@@ -76,12 +76,34 @@ Open a pull request on Gitea when ready to merge. Avoid long-lived personal bran
 - Coordinate changes to shared assets (`InputSystem_Actions.inputactions`, URP settings, tags/layers)
 - One person owns scene integration per PR when both touch the main scene
 
+## Documentation
+
+Design docs live in [`docs/`](docs/). Start with the gameplay outline ([English](docs/gameplay-outline.md) / [繁體中文](docs/gameplay-outline.zh-Hant.md)) — demo scope, systems, prefab/scene split.
+
+## Contributing (humans and any editor)
+
+You do not need Cursor. Same conventions for everyone: [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## AI assistants (any tool)
+
+**Source of truth:** [`AGENTS.md`](AGENTS.md) — Unity version, demo scope, prefabs, folders, events. Point whatever assistant you use at that file.
+
+| Tool | Extra file (points at `AGENTS.md`) |
+|---|---|
+| Any / Codex / OpenCode | [`AGENTS.md`](AGENTS.md) |
+| Cursor | [`.cursor/rules/`](.cursor/rules/) (auto-loads in this folder) |
+| Claude Code | [`CLAUDE.md`](CLAUDE.md) |
+| GitHub Copilot | [`.github/copilot-instructions.md`](.github/copilot-instructions.md) |
+
+Unity Skills (**Window → UnitySkills**) is optional Editor automation. Install the AI-config pack for *your* IDE if you use it; it does not replace `AGENTS.md`.
+
 ## Project layout
 
 ```
 Assets/
   Scenes/          Playable scenes
   Settings/        URP and render pipeline assets
+docs/              Design docs (gameplay outline, etc.)
 Packages/          manifest.json + package lock (do not delete)
 ProjectSettings/   Editor and build settings
 ```
