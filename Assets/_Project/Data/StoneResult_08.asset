@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_08
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 7
-  resultName: Downfall
-  dialogueText: '[Downfall] I cannot face this anymore.'
+  resultName: 沉淪
+  dialogueText: '[沉淪] 我沒辦法再面對了。'
   emotion: sink
   alignmentDelta: {x: -1, y: -1}
   affinityCharacterId: 

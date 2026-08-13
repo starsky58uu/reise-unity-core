@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_01
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 0
-  resultName: Eternity
-  dialogueText: '[Eternity] I will drag everyone down with me.'
+  resultName: 永恆
+  dialogueText: '[永恆] 我會拉著所有人一起沉下去。'
   emotion: doom
   alignmentDelta: {x: -2, y: -1}
   affinityCharacterId: 

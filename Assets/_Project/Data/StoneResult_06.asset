@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_06
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 5
-  resultName: Obsession
-  dialogueText: '[Obsession] You are all mine.'
+  resultName: 執念
+  dialogueText: '[執念] 你們都是我的。'
   emotion: possess
   alignmentDelta: {x: -1, y: 0}
   affinityCharacterId: 

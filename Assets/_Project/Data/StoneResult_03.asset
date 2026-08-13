@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_03
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 2
-  resultName: Calamity
-  dialogueText: '[Calamity] Let it all turn to dust.'
+  resultName: 災厄
+  dialogueText: '[災厄] 就讓這一切都化成灰。'
   emotion: ruin
   alignmentDelta: {x: -1, y: 1}
   affinityCharacterId: 

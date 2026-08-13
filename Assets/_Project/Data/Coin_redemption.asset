@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Coin_redemption
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.CoinDefinition
   coinId: redemption
-  displayName: Redemption
+  displayName: 救贖
   iconColor: {r: 0.2, g: 0.55, b: 0.75, a: 1}
   theme: 

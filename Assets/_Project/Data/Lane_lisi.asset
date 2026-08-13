@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lane_lisi
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: lisi
-  displayName: Lisi
+  displayName: 黎斯
   themeColor: {r: 0.75, g: 0.35, b: 0.25, a: 1}
   guildAnalog: 
   slotCount: 2

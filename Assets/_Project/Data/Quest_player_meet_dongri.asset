@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: player_meet_dongri
   laneId: player
   slotIndex: 1
-  title: Meet Dongri
+  title: 認識冬日
   isTrial: 0
   linkedCoinId: 
   requiredStat: 3

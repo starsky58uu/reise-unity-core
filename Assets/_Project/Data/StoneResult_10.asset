@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_10
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 9
-  resultName: Redemption
-  dialogueText: '[Redemption] Go find your own path.'
+  resultName: 救贖
+  dialogueText: '[救贖] 去走你自己的路吧。'
   emotion: redemption
   alignmentDelta: {x: 2, y: 2}
   affinityCharacterId: 

@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: player_crown_trial
   laneId: player
   slotIndex: 0
-  title: Crown Trial
+  title: 王權試煉
   isTrial: 1
   linkedCoinId: crown
   requiredStat: 0

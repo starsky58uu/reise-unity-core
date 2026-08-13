@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Coin_crown
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.CoinDefinition
   coinId: crown
-  displayName: Crown
+  displayName: 王權
   iconColor: {r: 0.85, g: 0.7, b: 0.2, a: 1}
   theme: 

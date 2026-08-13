@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Coin_greed
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.CoinDefinition
   coinId: greed
-  displayName: Greed
+  displayName: 貪婪
   iconColor: {r: 0.55, g: 0.15, b: 0.15, a: 1}
   theme: 

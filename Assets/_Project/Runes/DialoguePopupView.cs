@@ -43,7 +43,7 @@ namespace Reise.Runes
 
             if (titleLabel != null)
             {
-                titleLabel.text = $"{questId}\n{stat} × {throwCount} throws — throwing...";
+                titleLabel.text = $"{questId}\n{stat} × {throwCount} 擲　投擲中…";
             }
         }
 
@@ -55,8 +55,8 @@ namespace Reise.Runes
                 return;
             }
 
-            string outcome = isNew ? $"{result} unlocked" : $"{result} — already have it";
-            titleLabel.text = $"{questId}\n{stat} × {throwCount} throws — throw {throwIndex}: {outcome}";
+            string outcome = isNew ? $"{result} 解鎖" : $"{result}　已經有了";
+            titleLabel.text = $"{questId}\n{stat} × {throwCount} 擲　第 {throwIndex} 擲：{outcome}";
         }
 
         public void Show(
@@ -79,7 +79,7 @@ namespace Reise.Runes
 
             if (titleLabel != null)
             {
-                titleLabel.text = $"{questId}\n{stat} × {throwCount} throws → {results.Count} choices";
+                titleLabel.text = $"{questId}\n{stat} × {throwCount} 擲 → {results.Count} 個選項";
             }
 
             if (choiceButtonPrefab == null || choiceRoot == null)

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_02
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 1
-  resultName: Madness
-  dialogueText: '[Madness] Blood is the only truth.'
+  resultName: 瘋狂
+  dialogueText: '[瘋狂] 血才是唯一的真話。'
   emotion: rage
   alignmentDelta: {x: -2, y: 1}
   affinityCharacterId: 

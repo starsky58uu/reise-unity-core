@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: lisi_sparring
   laneId: lisi
   slotIndex: 1
-  title: Sparring
+  title: 練劍
   isTrial: 0
   linkedCoinId: 
   requiredStat: 2

@@ -27,12 +27,12 @@ namespace Reise.Trials
 
         void HandleTurnAdvanced(int turnNumber)
         {
-            turnLabel.text = $"Turn {turnNumber}";
+            turnLabel.text = $"第 {turnNumber} 回合";
         }
 
         void HandleHourglassTicked(int turnsUntilCoin)
         {
-            countdownLabel.text = $"Next coin in {turnsUntilCoin}";
+            countdownLabel.text = $"下一枚硬幣　{turnsUntilCoin} 回合";
         }
     }
 }

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_05
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 4
-  resultName: Martyrdom
-  dialogueText: '[Martyrdom] For them, I will pay the price.'
+  resultName: 殉道
+  dialogueText: '[殉道] 為了他們，這代價我付。'
   emotion: sacrifice
   alignmentDelta: {x: 1, y: 1}
   affinityCharacterId: 

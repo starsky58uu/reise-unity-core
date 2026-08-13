@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Lane_player
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: player
-  displayName: Player
+  displayName: 玩家
   themeColor: {r: 0.25, g: 0.45, b: 0.85, a: 1}
   guildAnalog: 
   slotCount: 2

@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_07
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 6
-  resultName: Bliss
-  dialogueText: '[Bliss] This moment is enough.'
+  resultName: 極樂
+  dialogueText: '[極樂] 這一刻就夠了。'
   emotion: joy
   alignmentDelta: {x: 0, y: 1}
   affinityCharacterId: 

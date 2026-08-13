@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_09
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 8
-  resultName: Mercy
-  dialogueText: '[Mercy] I forgive you.'
+  resultName: 慈悲
+  dialogueText: '[慈悲] 我原諒你。'
   emotion: mercy
   alignmentDelta: {x: 2, y: 0}
   affinityCharacterId: 

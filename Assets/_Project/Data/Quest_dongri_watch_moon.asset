@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: dongri_watch_moon
   laneId: dongri
   slotIndex: 1
-  title: Watch Moon
+  title: 看月亮
   isTrial: 0
   linkedCoinId: 
   requiredStat: 0

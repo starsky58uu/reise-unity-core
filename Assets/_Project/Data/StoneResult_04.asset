@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: StoneResult_04
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
   result: 3
-  resultName: Ruin
-  dialogueText: '[Ruin] I want nothing.'
+  resultName: 毀滅
+  dialogueText: '[毀滅] 我什麼都不要了。'
   emotion: empty
   alignmentDelta: {x: 0, y: -1}
   affinityCharacterId: 

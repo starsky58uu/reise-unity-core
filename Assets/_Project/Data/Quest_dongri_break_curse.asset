@@ -15,7 +15,7 @@ MonoBehaviour:
   questId: dongri_break_curse
   laneId: dongri
   slotIndex: 0
-  title: Break Curse
+  title: 破解禁咒
   isTrial: 1
   linkedCoinId: redemption
   requiredStat: 4
