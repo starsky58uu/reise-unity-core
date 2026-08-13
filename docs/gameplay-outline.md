@@ -42,20 +42,48 @@ Demo success = this loop plays once with placeholder art and fake text.
 
 ## Story (needed for the demo)
 
+The **Linxing Empire** is built from countless races, each with its own king and lands, all sworn to the **Stargazers** — who hold the strongest magical knowledge and constitution, foresee the future, speak with gods, and hold back the evil god.
+
 Three generations of royalty. The player is Yvelin’s child.
 
 ```
-Kalia (previous / highest monarch)
-├── Yulian (king; assassinated on the frontier)
-│    ├── Dongri (Winter)
-│    └── Lisi
-└── Yvelin
-     └── Player
+Romulus (elder brother) ── Kalia (younger brother)
+│                          │
+│                          ├── Yulian (the ruler; assassinated on the frontier)
+⋯ (three generations)      │    ├── Dongri (elder son)
+│                          │    └── Lisi (younger son)
+Reia                       └── Yvelin
+                                └── Player
 ```
 
-Yulian held the royal sword **Shengmian** (“生免”). After his death it returns to Kalia. She declares: **Dongri, Lisi, or the player** — whoever passes the trials takes the sword and the throne.
+- **Romulus is the elder, Kalia the younger.** Romulus should have inherited the throne but was executed for reasons never made public, which is how the crown reached Kalia.
+- **Yulian is the ruler**, Kalia’s son. **Dongri is the elder son, Lisi the younger.**
+
+Yulian held the royal sword **Shenmian** (“深湎”). After his death it returns to Kalia, who declares: **Dongri, Lisi, or the player** — whoever passes the **28 trials** takes the sword and the throne.
+
+Character stances (ruled by the designer):
+
+| Character | Stance |
+|---|---|
+| Kalia | Master of mind manipulation and foresight. Once ended a Stargazer schism single-handed |
+| Yulian | Mercy and justice; stabilised friction between the races. Master of the sword and of many races’ magic |
+| Yvelin | Guarding the people is her duty. Proud but not arrogant; insists on rank and responsibility |
+| **Dongri** (elder) | **Black magic.** Believes it can fight the evil god if used correctly |
+| **Lisi** (younger) | **Alchemy.** Opposes sorcery; wants alchemy and philosophy made common |
 
 That is the only plot the demo needs. Opening cinematic (ruined chessboard, Kalia shot, the masked demon revealing Kalia’s face) is flavor for later; skip it in the first playable.
+
+### The truth underneath (needed for writing lines; not implemented in the demo)
+
+From Reia’s story line. **This is the foundation for the later plot, not a demo system:**
+
+- Stargazer magic is paid for by draining mortal lifespan and souls. The first Stargazers were exiled bodiless “holy spirits” who subdued and steered a soul-devouring evil god to win their power.
+- **Soul binding:** if a Stargazer dies, countless subjects die with them, and the loose magic tears the land apart.
+- **Romulus** split into two personalities — a raging conqueror and a restrained protector — while holding the evil god down. When that failed he begged Kalia to run him through and take the crown. The world read it as fratricide and usurpation.
+- **System ceiling:** draining only the empire’s own people causes genetic decay and collapsing lifespans. Draining **barbarian souls** instead keeps the empire strong and lets it control its subjects’ memories. Kalia has carried that alone for decades.
+- Yulian quietly steered his two sons toward replacements: **Dongri into black magic, Lisi into alchemy.**
+
+This is why the **Frontier (barbarian)** lane is the moral core of the full game. The demo does not use it.
 
 ---
 
@@ -77,6 +105,8 @@ The board is **8 tracks**. Each is a faction / resource in the empire. Designer�
 Related off-board locations (not extra lanes in the demo): alchemy college, black market / tavern.
 
 Characters lean toward certain lanes (Lisi → weapons/armor, Dongri → cabal, investigating Yulian’s death → frontier). Some slots are **trials**, some are ordinary quests.
+
+Reia carries Stargazer blood, so **any quest touching royal rites or special domains can be assigned to her** (companion dispatch is not in the demo).
 
 **Demo uses 3 lanes:** Player, Dongri, Lisi. Enough to choose between “my line / cousin A / cousin B.”
 
@@ -107,8 +137,9 @@ Start-menu angel (wounded, thorn halo, bound wrists, scroll-as-menu) is art, not
 
 - Every **5 turns**, one coin moves **bone → silver**.
 - Finish that trial: **silver → gold**.
-- **Fail:** silver already has 3, and a 4th would enter → game over.
-- Full game: 28 coins, 140-turn cap. Demo: **3 coins**.
+- **Fail:** a coin tries to enter a full silver tray → game over. The coin never actually lands in silver; it stops in the bone tray and the run ends.
+- Full game: 28 coins, 140-turn cap, silver capacity **3**.
+- **Demo: 3 coins, silver capacity 2** — the third coin entering ends the run (designer ruling). The player has 15 turns and must finish at least one trial to survive.
 
 ### Pieces and cards
 
@@ -148,6 +179,45 @@ Hidden 7-band meter. Dialogue and AI read a **level**, not a raw int. Tune bands
 | Close | 80–99 | Helps unasked |
 | Devotion | 100 | Extra acts, sacrifice, or possessiveness |
 
+### Companion arcs (12 beats) — new
+
+The designer’s cadence. **This is the full game’s schedule, not demo scope**, but the event system has to be able to hold it.
+
+- Each character gets **12 interactions**, one every **8 turns** → one arc spans 96 turns (cap is 140).
+- Each turn fires **two characters**; the next turn fires the other two.
+  Example: turn 1 A B → turn 2 C D → turn 9 A B → turn 10 C D.
+- Each character explores **one thematic mission** (Reia’s is “the lie of rule”).
+
+| # | Beat | Role |
+|---|---|---|
+| 1 | First meeting | Surface impression |
+| 2 | Probing | Deepens that impression |
+| 3 | Turn | Reverses it |
+| 4 | Accomplice | |
+| 5 | Conflict | |
+| 6 | Major turn | |
+| 7 | Route split | Player picks a branch (one is the default) |
+| 8 | Loss of control | |
+| 9 | Vulnerability | |
+| 10 | Eve of the battle | |
+| 11 | Climax | Follows the branch from beat 7 |
+| 12 | Epilogue | Ending |
+
+**Companion roster (designer’s list):** Reia (Stargazer), Astrope (demon), Ferrier (elf), Ignis (dragonkin), Daphne (flower spirit), Vianceir (fallen angel), Claire (human), Valeria (barbarian), Hephaestus (dwarf), Lan (merfolk).
+
+**Only Reia’s 12 beats are written**; the rest have a profile and a few endings. So Reia is the only companion the demo can use with real text.
+
+The shape of beat 7, “route split” (Reia’s arc) — this is exactly the data the **alignment** shift consumes:
+
+| Option | Content |
+|---|---|
+| A | Shift the blame: frame another character |
+| B | Break her out: help her flee the city |
+| **C (default)** | Swear to share the sentence: persuade Kalia to grant a deadline |
+| D | Go for broke: stage a coup and kill Kalia |
+
+**What this means for code:** branches are not binary, and beat 11’s content depends on beat 7. Story data has to store “which beat, which branch” — do not model an arc as one linear array of lines.
+
 ### Alignment (star chart)
 
 Player starts at the origin. Each choice adds a **Vector2**: X = good ↔ evil, Y = order ↔ chaos.
@@ -176,7 +246,7 @@ Placeholder art and fake copy. Real text after the loop works.
 | Quests | 6 | 1 trial + 1 social per lane |
 | Coins | 3 | Crown, Greed, Redemption |
 | Rune results | **all 10** | A missing combo is a hole, not a shortcut |
-| Characters | 5 | Dongri, Lisi, Yvelin, Kalia, Masked Demon |
+| Characters | 6 | Dongri, Lisi, Yvelin, Kalia, Masked Demon, **Reia** |
 | Endings | 2 | Coronation (gold Crown + good) / Collapse (silver overflow) |
 
 Suggested quests (all fake titles):
@@ -187,7 +257,9 @@ Suggested quests (all fake titles):
 | Dongri | Break a curse (Intelligence 6) | Watch the moon → affinity |
 | Lisi | Frontier bandits (Attack 7) | Sparring (Agility 4) → equipment |
 
-Suggested starting affinity (must match the band table): Dongri/Lisi 40 (Neutral), Yvelin 60 (Familiar), Kalia 20 (Acquaintance), Demon 0 (Stranger).
+Suggested starting affinity (must match the band table): Dongri/Lisi 40 (Neutral), Yvelin 60 (Familiar), Kalia 20 (Acquaintance), Demon 0 (Stranger), Reia 40 (Neutral — they met as children, then spent years apart with no shared memories).
+
+**Reia’s beat 1 works as the demo’s real-text sample:** assassins jump the player → Reia saves them → she proudly recalls “protecting you, driving off the thugs” as children, while the player already knows the royal guards trailing them did the actual work. One interaction, one rune check, one affinity shift — exactly what the loop has to prove.
 
 ---
 
@@ -292,6 +364,8 @@ Do not put current HP-style state on the ScriptableObject asset. Do not invent Y
 - Hydraulic organ model
 - Final art, fonts, music variations
 - All 8 lanes, 28 coins, full 140-turn campaign
+- The full 12-beat companion schedule and all 10 companions (the demo ships only Reia’s beat 1 as a sample)
+- Companion dispatch (using Reia’s Stargazer blood to clear special quests)
 - Fate Stone item (design it, ship later unless the designer needs it in the first playable)
 
 ---
@@ -302,6 +376,19 @@ Do not put current HP-style state on the ScriptableObject asset. Do not invent Y
 2. What “demo accepted” means on their side (one loop vs a short scripted scenario).
 3. When the first real text pass arrives.
 4. Confirm equipment = 2 slots, stat buffs = unlimited (already said; still confirm against item 1).
+5. **12 beats × 8 turns vs 140 turns / 28 coins:** one arc costs 96 turns, and characters fire two at a time. How many arcs can run at once? What happens to arcs that do not fit (cut short vs compressed)?
+6. When the remaining 9 companions get their 12 beats. Today they have a profile and a few endings.
+
+### Settled (where the two source documents disagreed)
+
+Ruled by the designer. These are no longer TBD:
+
+| Question | Ruling |
+|---|---|
+| Who uses black magic | **Dongri (elder) = black magic; Lisi (younger) = alchemy** (matches 人物故事.docx; 蕾雅劇情線.docx has them swapped) |
+| Is Romulus older or younger | **Romulus is the elder, Kalia the younger** |
+| Yulian’s role | **The ruler** |
+| Demo silver tray capacity | **2** — the third coin entering is game over (the full game keeps 3) |
 
 ---
 

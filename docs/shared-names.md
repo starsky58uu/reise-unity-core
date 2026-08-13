@@ -158,6 +158,8 @@ Use these `string` ids on ScriptableObjects (`laneId`, `questId`, etc.).
 | `greed` | Greed |
 | `redemption` | Redemption |
 
+Coins enter play in the order above. **Demo silver tray capacity = 2** (`CoinTrays.DemoSilverCapacity`): the third coin arriving raises `TrialOverflowGameOver`. The full game uses 3.
+
 ### Characters (5)
 
 | `characterId` | Start affinity (int) | `AffinityLevel` |

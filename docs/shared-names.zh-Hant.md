@@ -158,6 +158,8 @@ ScriptableObject 上的 `laneId`、`questId` 等字串請用下表。
 | `greed` | 貪婪 |
 | `redemption` | 救贖 |
 
+進場順序＝上表順序。**Demo 銀盤容量 = 2**（`CoinTrays.DemoSilverCapacity`）：第 3 枚硬幣要進場時 `TrialOverflowGameOver`。完整遊戲為 3。
+
 ### 角色（5）
 
 | `characterId` | 起始好感 | `AffinityLevel` |
