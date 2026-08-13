@@ -203,6 +203,22 @@ Static C# events or a small bus in `Core/GameEvents.cs`. **Payload types in pare
 | `TrialCompleted` | Silver → gold | `coinId` |
 | `TrialOverflowGameOver` | 4th coin would enter full silver | — |
 
+### Affinity / alignment (Dev A raises)
+
+| Event | When | Payload |
+|---|---|---|
+| `AffinityChanged` | A character's affinity moves | `characterId`, `value`, `AffinityLevel` |
+| `AlignmentChanged` | Star chart shifts | `x`, `y` |
+
+**Star chart signs (settled, taken from the actual `StoneResult_*.asset` data):**
+
+| Axis | Positive | Negative |
+|---|---|---|
+| X | **Good** | Evil |
+| Y | **Order** | Chaos |
+
+⚠️ This is mirrored horizontally versus the ASCII chart in `gameplay-outline` (which draws the angel on the left). **This table wins** — check it before authoring new alignment data.
+
 ### Runes / narrative (whoever owns slice)
 
 | Event | When | Payload |

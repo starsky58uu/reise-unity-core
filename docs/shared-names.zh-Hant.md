@@ -203,6 +203,22 @@ ScriptableObject 上的 `laneId`、`questId` 等字串請用下表。
 | `TrialCompleted` | 銀盤 → 金盤 | `coinId` |
 | `TrialOverflowGameOver` | 第 4 枚要進已滿的銀盤 | — |
 
+### 好感／陣營（Dev A 觸發）
+
+| 事件 | 時機 | Payload |
+|---|---|---|
+| `AffinityChanged` | 某角色好感變動 | `characterId`, `value`, `AffinityLevel` |
+| `AlignmentChanged` | 星盤位移 | `x`, `y` |
+
+**星盤正負號（已定，照 `StoneResult_*.asset` 的實際資料）：**
+
+| 軸 | 正 | 負 |
+|---|---|---|
+| X | **善良** | 邪惡 |
+| Y | **秩序** | 混沌 |
+
+⚠️ 這跟 `gameplay-outline` 那張 ASCII 圖的左右相反（圖上天使在左）。**以本表為準**，填新資料前先看這裡。
+
 ### 符石／敘事（負責該切片的人觸發）
 
 | 事件 | 時機 | Payload |

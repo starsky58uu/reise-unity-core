@@ -1518,6 +1518,98 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 1511664813220139485, guid: 4eb21e76a4fe677488627d2ae8fa90da, type: 3}
   m_PrefabInstance: {fileID: 1800000010}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1900000010
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1900000011}
+  - component: {fileID: 1900000012}
+  - component: {fileID: 1900000013}
+  m_Layer: 0
+  m_Name: Systems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1900000011
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000010}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1900000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b1a87ce71ac62f446b7173fb5fa86dbc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Characters.AffinitySystem
+  characters:
+  - {fileID: 11400000, guid: 548271200959eab4183ed3b25e637ca1, type: 2}
+  - {fileID: 11400000, guid: 8d5ca6a0f755acd49a5ab313e03135af, type: 2}
+  - {fileID: 11400000, guid: ba3010d34340d824f8aef6937fb90549, type: 2}
+  - {fileID: 11400000, guid: 28db67edddccfad4e9036bf8ca69ffa0, type: 2}
+  - {fileID: 11400000, guid: 31584e75ff80db74aaa6e114c555c245, type: 2}
+  quests:
+  - {fileID: 11400000, guid: 781dec30ba0eef241adf10e06658a338, type: 2}
+  - {fileID: 11400000, guid: 3f07318e88e796347b17ce51e3f2760f, type: 2}
+  - {fileID: 11400000, guid: cdd7cac5fb6472f4281fab5bc758dc42, type: 2}
+  - {fileID: 11400000, guid: 81204d4a9468e714db49db2fb4ecc60c, type: 2}
+  - {fileID: 11400000, guid: 211cfa1bdbf0a964aa7bc4a4ecad3743, type: 2}
+  - {fileID: 11400000, guid: 6ca65b186d78a4d4a909aecbebd5195e, type: 2}
+  stoneResults:
+  - {fileID: 11400000, guid: 997cc02ef3faa6340bf7c69a0b541a26, type: 2}
+  - {fileID: 11400000, guid: bf69f89b52afe514a8d479da60aad1c0, type: 2}
+  - {fileID: 11400000, guid: f5cfce16cabc77f4faea5b949115b0b2, type: 2}
+  - {fileID: 11400000, guid: abb4b366068aa624d91c984896c96710, type: 2}
+  - {fileID: 11400000, guid: 7868fb269d24b1041833d3285dbb4dd7, type: 2}
+  - {fileID: 11400000, guid: fd79971a7f94ad94c84628ddb59981ca, type: 2}
+  - {fileID: 11400000, guid: 507d7566e88eca34cbe4a896f8dfda33, type: 2}
+  - {fileID: 11400000, guid: 8530908c12c2e6a42a6c21541d0baefe, type: 2}
+  - {fileID: 11400000, guid: ad8365d8f2697684dbfa2c1d95b53c65, type: 2}
+  - {fileID: 11400000, guid: c62f38f2c350c0743af9faa90e9c93b0, type: 2}
+--- !u!114 &1900000013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1900000010}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c3515fcd9ee8ef54a99548b63bde6282, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Narrative.AlignmentSystem
+  stoneResults:
+  - {fileID: 11400000, guid: 997cc02ef3faa6340bf7c69a0b541a26, type: 2}
+  - {fileID: 11400000, guid: bf69f89b52afe514a8d479da60aad1c0, type: 2}
+  - {fileID: 11400000, guid: f5cfce16cabc77f4faea5b949115b0b2, type: 2}
+  - {fileID: 11400000, guid: abb4b366068aa624d91c984896c96710, type: 2}
+  - {fileID: 11400000, guid: 7868fb269d24b1041833d3285dbb4dd7, type: 2}
+  - {fileID: 11400000, guid: fd79971a7f94ad94c84628ddb59981ca, type: 2}
+  - {fileID: 11400000, guid: 507d7566e88eca34cbe4a896f8dfda33, type: 2}
+  - {fileID: 11400000, guid: 8530908c12c2e6a42a6c21541d0baefe, type: 2}
+  - {fileID: 11400000, guid: ad8365d8f2697684dbfa2c1d95b53c65, type: 2}
+  - {fileID: 11400000, guid: c62f38f2c350c0743af9faa90e9c93b0, type: 2}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -1526,3 +1618,4 @@ SceneRoots:
   - {fileID: 1323794298}
   - {fileID: 85346890}
   - {fileID: 1500000031}
+  - {fileID: 1900000011}
