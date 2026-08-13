@@ -270,6 +270,10 @@ MonoBehaviour:
   silverTray: {fileID: 1218396738285005776}
   goldTray: {fileID: 9195776369268631466}
   statusLabel: {fileID: 7506207309614207584}
+  coins:
+  - {fileID: 11400000, guid: d16e97c5d7fb4b84f9a468f0cb018b21, type: 2}
+  - {fileID: 11400000, guid: 7df70394e9f0a034ab3e1616d8145d45, type: 2}
+  - {fileID: 11400000, guid: bd7dd46b7930d1e41b30f1fe94a3fb21, type: 2}
 --- !u!1 &8995964749975416622
 GameObject:
   m_ObjectHideFlags: 0

@@ -30,6 +30,35 @@ namespace Reise.Runes
             SetBackdropVisible(false);
         }
 
+        /// <summary>Opens the popup with no choices yet, while the stones are still being thrown.</summary>
+        public void ShowThrowing(string questId, StatType stat, int throwCount)
+        {
+            ClearChoices();
+            SetBackdropVisible(true);
+
+            if (panelRoot != null)
+            {
+                panelRoot.SetActive(true);
+            }
+
+            if (titleLabel != null)
+            {
+                titleLabel.text = $"{questId}\n{stat} × {throwCount} throws — throwing...";
+            }
+        }
+
+        /// <summary>Reports one throw while the sequence plays.</summary>
+        public void SetThrowProgress(string questId, StatType stat, int throwIndex, int throwCount, StoneResult result, bool isNew)
+        {
+            if (titleLabel == null)
+            {
+                return;
+            }
+
+            string outcome = isNew ? $"{result} unlocked" : $"{result} — already have it";
+            titleLabel.text = $"{questId}\n{stat} × {throwCount} throws — throw {throwIndex}: {outcome}";
+        }
+
         public void Show(
             string questId,
             StatType stat,

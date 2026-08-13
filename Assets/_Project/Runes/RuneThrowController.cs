@@ -1,3 +1,4 @@
+using System.Collections;
 using System.Collections.Generic;
 using Reise.Core;
 using Reise.Data;
@@ -13,6 +14,10 @@ namespace Reise.Runes
         [SerializeField] DialoguePopupView popup;
         [SerializeField] StoneResultDefinition[] stoneResults;
         [SerializeField] bool logToConsole = true;
+
+        [Header("Throw presentation")]
+        [Tooltip("Seconds between throws. 0 shows the result immediately.")]
+        [SerializeField] float secondsPerThrow = 0.35f;
 
         RuneThrower thrower;
         Dictionary<StoneResult, StoneResultDefinition> byResult;
@@ -57,14 +62,6 @@ namespace Reise.Runes
             busy = true;
             activeQuestId = questId;
 
-            var results = thrower.ThrowUnique(throwCount);
-            GameEvents.RaiseRuneThrowFinished(questId, results);
-
-            if (logToConsole)
-            {
-                Debug.Log($"[Runes] Throw for {questId}: {stat} x{throwCount} → {string.Join(", ", results)}");
-            }
-
             if (popup == null)
             {
                 Debug.LogWarning("[RuneThrowController] No DialoguePopupView assigned.");
@@ -72,7 +69,51 @@ namespace Reise.Runes
                 return;
             }
 
-            popup.Show(questId, stat, throwCount, results, byResult, HandleChoicePicked);
+            StartCoroutine(ThrowSequence(questId, stat, throwCount));
+        }
+
+        /// <summary>
+        /// Plays the throws one at a time so the player sees each draw land,
+        /// including the repeats that unlock nothing.
+        /// </summary>
+        IEnumerator ThrowSequence(string questId, StatType stat, int throwCount)
+        {
+            if (throwCount < 1)
+            {
+                throwCount = 1;
+            }
+
+            popup.ShowThrowing(questId, stat, throwCount);
+
+            var unique = new List<StoneResult>();
+            var seen = new HashSet<StoneResult>();
+
+            for (var i = 0; i < throwCount; i++)
+            {
+                StoneResult result = thrower.DrawOnce();
+                bool isNew = seen.Add(result);
+
+                if (isNew)
+                {
+                    unique.Add(result);
+                }
+
+                popup.SetThrowProgress(questId, stat, i + 1, throwCount, result, isNew);
+
+                if (secondsPerThrow > 0f)
+                {
+                    yield return new WaitForSeconds(secondsPerThrow);
+                }
+            }
+
+            GameEvents.RaiseRuneThrowFinished(questId, unique);
+
+            if (logToConsole)
+            {
+                Debug.Log($"[Runes] Throw for {questId}: {stat} x{throwCount} → {string.Join(", ", unique)}");
+            }
+
+            popup.Show(questId, stat, throwCount, unique, byResult, HandleChoicePicked);
         }
 
         void HandleChoicePicked(StoneResult result)

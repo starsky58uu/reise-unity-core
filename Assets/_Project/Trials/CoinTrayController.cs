@@ -1,7 +1,9 @@
 using System.Collections.Generic;
 using Reise.Core;
+using Reise.Data;
 using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace Reise.Trials
 {
@@ -15,8 +17,21 @@ namespace Reise.Trials
         [SerializeField] Transform silverTray;
         [SerializeField] Transform goldTray;
         [SerializeField] TMP_Text statusLabel;
+        [SerializeField] CoinDefinition[] coins = new CoinDefinition[0];
 
         readonly Dictionary<string, GameObject> coinsInPlay = new Dictionary<string, GameObject>();
+        readonly Dictionary<string, CoinDefinition> coinById = new Dictionary<string, CoinDefinition>();
+
+        void Awake()
+        {
+            foreach (CoinDefinition coin in coins)
+            {
+                if (coin != null && !string.IsNullOrEmpty(coin.coinId))
+                {
+                    coinById[coin.coinId] = coin;
+                }
+            }
+        }
 
         void OnEnable()
         {
@@ -37,11 +52,20 @@ namespace Reise.Trials
             GameObject coin = Instantiate(coinPrefab, silverTray);
             coin.name = $"Coin_{coinId}";
 
+            coinById.TryGetValue(coinId, out CoinDefinition definition);
+
             TMP_Text label = coin.GetComponentInChildren<TMP_Text>();
 
             if (label != null)
             {
-                label.text = coinId;
+                label.text = definition != null ? definition.displayName : coinId;
+            }
+
+            Image face = coin.GetComponent<Image>();
+
+            if (face != null && definition != null)
+            {
+                face.color = definition.iconColor;
             }
 
             coinsInPlay[coinId] = coin;
