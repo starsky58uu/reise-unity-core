@@ -27,8 +27,9 @@ Never `dev-willy` / long-lived personal branches.
 |---|---|---|
 | `MainGame` | `Assets/Scenes/MainGame.unity` | Shared integration scene. Thin — prefab instances only. Coordinate edits. |
 | `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B board playtest. Safe to change on `feature/board`. |
+| `RuneTest` | `Assets/Scenes/RuneTest.unity` | Rune / dialogue playtest. Safe on `feature/runes`. |
 
-Play board work in `BoardTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
+Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
 
 Do **not** add feature test scenes to Build Settings until they become real product scenes.
 
