@@ -19,6 +19,22 @@ namespace Reise.Runes
 
         public bool IsVisible => panelRoot != null && panelRoot.activeSelf;
 
+        void OnEnable()
+        {
+            GameEvents.EndingTriggered += HandleEndingTriggered;
+        }
+
+        void OnDisable()
+        {
+            GameEvents.EndingTriggered -= HandleEndingTriggered;
+        }
+
+        /// <summary>The run is over, so nothing here is worth answering any more.</summary>
+        void HandleEndingTriggered(string endingId)
+        {
+            Hide();
+        }
+
         public void Hide()
         {
             ClearChoices();

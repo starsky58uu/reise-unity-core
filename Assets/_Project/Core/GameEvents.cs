@@ -18,6 +18,10 @@ namespace Reise.Core
         public static event Action<string> TrialCompleted;
         public static event Action TrialOverflowGameOver;
 
+        // Characters / alignment
+        public static event Action<string, int, AffinityLevel> AffinityChanged;
+        public static event Action<float, float> AlignmentChanged;
+
         // Runes / narrative
         public static event Action<string, StatType, int> RuneThrowStarted;
         public static event Action<string, IReadOnlyList<StoneResult>> RuneThrowFinished;
@@ -36,6 +40,11 @@ namespace Reise.Core
         public static void RaiseTrialCoinEnteredPlay(string coinId) => TrialCoinEnteredPlay?.Invoke(coinId);
         public static void RaiseTrialCompleted(string coinId) => TrialCompleted?.Invoke(coinId);
         public static void RaiseTrialOverflowGameOver() => TrialOverflowGameOver?.Invoke();
+
+        public static void RaiseAffinityChanged(string characterId, int value, AffinityLevel level) =>
+            AffinityChanged?.Invoke(characterId, value, level);
+
+        public static void RaiseAlignmentChanged(float x, float y) => AlignmentChanged?.Invoke(x, y);
 
         public static void RaiseRuneThrowStarted(string questId, StatType stat, int statValue) =>
             RuneThrowStarted?.Invoke(questId, stat, statValue);

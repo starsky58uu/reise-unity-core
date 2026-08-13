@@ -1,0 +1,16 @@
+{
+    "name": "Reise.Characters.Rules",
+    "rootNamespace": "Reise.Characters",
+    "references": [
+        "Reise.Core"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

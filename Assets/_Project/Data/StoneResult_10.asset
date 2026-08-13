@@ -18,4 +18,4 @@ MonoBehaviour:
   emotion: redemption
   alignmentDelta: {x: 2, y: 2}
   affinityCharacterId: 
-  affinityDelta: 0
+  affinityDelta: 6

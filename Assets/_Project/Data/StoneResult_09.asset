@@ -18,4 +18,4 @@ MonoBehaviour:
   emotion: mercy
   alignmentDelta: {x: 2, y: 0}
   affinityCharacterId: 
-  affinityDelta: 0
+  affinityDelta: 8

@@ -18,4 +18,4 @@ MonoBehaviour:
   emotion: empty
   alignmentDelta: {x: 0, y: -1}
   affinityCharacterId: 
-  affinityDelta: 0
+  affinityDelta: -5

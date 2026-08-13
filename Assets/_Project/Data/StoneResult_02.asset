@@ -18,4 +18,4 @@ MonoBehaviour:
   emotion: rage
   alignmentDelta: {x: -2, y: 1}
   affinityCharacterId: 
-  affinityDelta: 0
+  affinityDelta: -8
