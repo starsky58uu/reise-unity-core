@@ -84,7 +84,8 @@ namespace Reise.Trials
 
         void HandleOverflow()
         {
-            statusLabel.text = "遊戲結束　銀盤滿了";
+            // The ending banner announces the run is over; this line only reports the tray.
+            statusLabel.text = "銀盤滿了";
         }
     }
 }
