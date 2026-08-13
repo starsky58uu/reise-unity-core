@@ -40,11 +40,13 @@ namespace Reise.Trials
         void OnEnable()
         {
             GameEvents.QuestConfirmed += HandleQuestConfirmed;
+            GameEvents.PieceMoveFinished += HandlePieceMoveFinished;
         }
 
         void OnDisable()
         {
             GameEvents.QuestConfirmed -= HandleQuestConfirmed;
+            GameEvents.PieceMoveFinished -= HandlePieceMoveFinished;
         }
 
         [ContextMenu("End Turn")]
@@ -110,6 +112,12 @@ namespace Reise.Trials
             {
                 CompleteTrial(coinId);
             }
+        }
+
+        /// <summary>The piece is back at rest, so the turn is over.</summary>
+        void HandlePieceMoveFinished(string questId)
+        {
+            EndTurn();
         }
     }
 }
