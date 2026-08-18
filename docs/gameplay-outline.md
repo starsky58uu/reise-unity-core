@@ -87,22 +87,24 @@ This is why the **Frontier (barbarian)** lane is the moral core of the full game
 
 ---
 
-## Board — 8 lanes
+## Board — 10 lanes
 
-The board is **8 tracks**. Each is a faction / resource in the empire. Designer’s Ravnica guild notes are **reference only**, not in-game text.
+The board is **10 tracks**. Each is a faction / resource in the empire. Designer’s Ravnica guild notes are **reference only**, not in-game text.
 
-| Lane | Domain |
-|---|---|
-| Yvelin | Royalty / magic |
-| Kalia | Royalty / army |
-| Player | Royalty |
-| Dongri | Church, merchants, bureaucracy |
-| Lisi | Army, church, soldiers |
-| Frontier | Barbarians, minorities, war |
-| Lords | Vassals, economy, mines |
-| Magicians’ cabal | Black magic, assassination, intel |
+| # | Lane | Domain | Guild analog |
+|---|---|---|---|
+| 1 | Yvelin | Royalty / magic | Azorius |
+| 2 | Kalia | Royalty / army | Azorius |
+| 3 | Player | Royalty | Azorius |
+| 4 | Dongri | Church, merchants, bureaucracy (**both good and chaotic**) | Orzhov |
+| 5 | Lisi | Army, church, soldiers | Boros |
+| 6 | Frontier | Barbarians, minorities, war | Gruul |
+| 7 | Lords | Vassal states, economy, rice farming (**TBD — the designer's note reads 道做**), mines | Selesnya |
+| 8 | Magicians’ cabal | Black magic, assassination, intel | Dimir |
+| 9 | **Alchemy college** | Science, chemistry, mad mages, biological modification | Izzet / Simic |
+| 10 | **Black market / tavern** | Mercenaries, murder, theft, body disposal, commoners | Rakdos / Golgari |
 
-Related off-board locations (not extra lanes in the demo): alchemy college, black market / tavern.
+Lanes 9 and 10 were previously listed as off-board locations; **the designer promoted them to full lanes**.
 
 Characters lean toward certain lanes (Lisi → weapons/armor, Dongri → cabal, investigating Yulian’s death → frontier). Some slots are **trials**, some are ordinary quests.
 
@@ -118,7 +120,7 @@ These are **screens / objects**, not a pile of unrelated buttons.
 
 | Object | Role |
 |---|---|
-| Board | 8 lanes, slots, pieces |
+| Board | 10 lanes, slots, pieces |
 | Ebony box | Holds unused pieces and cards (can stay off-screen in demo) |
 | Story scroll | After a quest: typewriter narration |
 | Hourglass | Turn count; one full cycle = 5 turns |
@@ -299,7 +301,7 @@ Prefab a **whole panel** (or a control you spawn many times). Do not prefab the 
 | Prefab | Kind | Notes |
 |---|---|---|
 | `BoardPanel` | Screen | Lanes + slots. Owns layout. |
-| `LaneTrack` | Reusable | 3–8 instances. Data from a Lane asset. |
+| `LaneTrack` | Reusable | 3–10 instances. Data from a Lane asset. |
 | `QuestSlot` | Reusable | Spawned per slot. |
 | `CoinTraysPanel` | Screen | Bone / silver / gold as one unit. |
 | `TrialCoin` | Reusable | Spawned; color/icon from data. |
@@ -363,7 +365,7 @@ Do not put current HP-style state on the ScriptableObject asset. Do not invent Y
 - Save / load (and turn rewind)
 - Hydraulic organ model
 - Final art, fonts, music variations
-- All 8 lanes, 28 coins, full 140-turn campaign
+- All 10 lanes, 28 coins, full 140-turn campaign
 - The full 12-beat companion schedule and all 10 companions (the demo ships only Reia’s beat 1 as a sample)
 - Companion dispatch (using Reia’s Stargazer blood to clear special quests)
 - Fate Stone item (design it, ship later unless the designer needs it in the first playable)

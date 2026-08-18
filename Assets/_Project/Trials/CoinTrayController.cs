@@ -54,10 +54,14 @@ namespace Reise.Trials
 
             coinById.TryGetValue(coinId, out CoinDefinition definition);
 
+            bool hasArtwork = definition != null && definition.icon != null;
+
             TMP_Text label = coin.GetComponentInChildren<TMP_Text>();
 
             if (label != null)
             {
+                // Artwork carries its own identity, so the name would just cover it.
+                label.gameObject.SetActive(!hasArtwork);
                 label.text = definition != null ? definition.displayName : coinId;
             }
 
@@ -65,7 +69,16 @@ namespace Reise.Trials
 
             if (face != null && definition != null)
             {
-                face.color = definition.iconColor;
+                if (hasArtwork)
+                {
+                    face.sprite = definition.icon;
+                    face.color = Color.white;
+                    face.preserveAspect = true;
+                }
+                else
+                {
+                    face.color = definition.iconColor;
+                }
             }
 
             coinsInPlay[coinId] = coin;
