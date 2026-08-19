@@ -326,19 +326,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1893822109759895152, guid: 141fb4ac246c8474ab9eeee1e74f5a76, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.56
+      value: 0.75
       objectReference: {fileID: 0}
     - target: {fileID: 1893822109759895152, guid: 141fb4ac246c8474ab9eeee1e74f5a76, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1.0
+      value: 0.97
       objectReference: {fileID: 0}
     - target: {fileID: 1893822109759895152, guid: 141fb4ac246c8474ab9eeee1e74f5a76, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.18
+      value: 0.02
       objectReference: {fileID: 0}
     - target: {fileID: 1893822109759895152, guid: 141fb4ac246c8474ab9eeee1e74f5a76, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.3
+      value: 0.24
       objectReference: {fileID: 0}
     - target: {fileID: 1893822109759895152, guid: 141fb4ac246c8474ab9eeee1e74f5a76, type: 3}
       propertyPath: m_SizeDelta.x
@@ -448,19 +448,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8577472927030751575, guid: 028281b4e97a4054b9cd59cbf962fded, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.99
-      objectReference: {fileID: 0}
-    - target: {fileID: 8577472927030751575, guid: 028281b4e97a4054b9cd59cbf962fded, type: 3}
-      propertyPath: m_AnchorMax.y
       value: 0.98
       objectReference: {fileID: 0}
     - target: {fileID: 8577472927030751575, guid: 028281b4e97a4054b9cd59cbf962fded, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.74
+      objectReference: {fileID: 0}
+    - target: {fileID: 8577472927030751575, guid: 028281b4e97a4054b9cd59cbf962fded, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.7
+      value: 0.77
       objectReference: {fileID: 0}
     - target: {fileID: 8577472927030751575, guid: 028281b4e97a4054b9cd59cbf962fded, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.3
+      value: 0.24
       objectReference: {fileID: 0}
     - target: {fileID: 8577472927030751575, guid: 028281b4e97a4054b9cd59cbf962fded, type: 3}
       propertyPath: m_SizeDelta.x
@@ -554,19 +554,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5795031416374117351, guid: af1c8d7e01afb134ea5c511116d7a7c9, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.75
-      objectReference: {fileID: 0}
-    - target: {fileID: 5795031416374117351, guid: af1c8d7e01afb134ea5c511116d7a7c9, type: 3}
-      propertyPath: m_AnchorMax.y
       value: 0.98
       objectReference: {fileID: 0}
     - target: {fileID: 5795031416374117351, guid: af1c8d7e01afb134ea5c511116d7a7c9, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0.97
+      objectReference: {fileID: 0}
+    - target: {fileID: 5795031416374117351, guid: af1c8d7e01afb134ea5c511116d7a7c9, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.58
+      value: 0.77
       objectReference: {fileID: 0}
     - target: {fileID: 5795031416374117351, guid: af1c8d7e01afb134ea5c511116d7a7c9, type: 3}
       propertyPath: m_AnchorMin.y
-      value: 0.7
+      value: 0.76
       objectReference: {fileID: 0}
     - target: {fileID: 5795031416374117351, guid: af1c8d7e01afb134ea5c511116d7a7c9, type: 3}
       propertyPath: m_SizeDelta.x
@@ -720,8 +720,8 @@ RectTransform:
   - {fileID: 1700000005}
   m_Father: {fileID: 85346890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.02, y: 0.34}
-  m_AnchorMax: {x: 0.15, y: 0.76}
+  m_AnchorMin: {x: 0.26, y: 0.02}
+  m_AnchorMax: {x: 0.5, y: 0.22}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -828,7 +828,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u9ED1\u6A80\u6728\u76D2\uFF08\u672A\u505A\uFF09"
+  m_text: 黑檀木盒（未做）　棋子與裝備卡
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f321b4c195f5b374c8e952c86ca73866, type: 2}
   m_sharedMaterial: {fileID: 1296359095306970325, guid: f321b4c195f5b374c8e952c86ca73866, type: 2}
@@ -912,7 +912,7 @@ GameObject:
   - component: {fileID: 1700000012}
   - component: {fileID: 1700000013}
   m_Layer: 5
-  m_Name: Placeholder_CharacterZone
+  m_Name: Placeholder_Organ
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -933,8 +933,8 @@ RectTransform:
   - {fileID: 1700000015}
   m_Father: {fileID: 85346890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.18, y: 0.02}
-  m_AnchorMax: {x: 0.42, y: 0.27}
+  m_AnchorMin: {x: 0.02, y: 0.02}
+  m_AnchorMax: {x: 0.24, y: 0.22}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -1041,7 +1041,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: "\u68CB\u5B50\u8207\u88DD\u5099\u5361\uFF08\u672A\u505A\uFF09"
+  m_text: 風琴（未做）　BGM 下拉選單
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: f321b4c195f5b374c8e952c86ca73866, type: 2}
   m_sharedMaterial: {fileID: 1296359095306970325, guid: f321b4c195f5b374c8e952c86ca73866, type: 2}
@@ -1146,8 +1146,8 @@ RectTransform:
   - {fileID: 1700000025}
   m_Father: {fileID: 85346890}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.44, y: 0.02}
-  m_AnchorMax: {x: 0.99, y: 0.27}
+  m_AnchorMin: {x: 0.52, y: 0.02}
+  m_AnchorMax: {x: 0.98, y: 0.22}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}

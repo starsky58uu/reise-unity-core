@@ -15,7 +15,7 @@ MonoBehaviour:
   laneId: player
   displayName: 玩家
   themeColor: {r: 0.25, g: 0.45, b: 0.85, a: 1}
-  guildAnalog: 
+  guildAnalog: 俄佐立 Azorius
   slotCount: 2
   relatedCharacterId: player
   quests:

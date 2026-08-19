@@ -132,13 +132,22 @@ Assets/_Project/
 
 ScriptableObject 上的 `laneId`、`questId` 等字串請用下表。
 
-### 線（3）
+### 線（Demo 用 3／完整遊戲 10）
 
-| `laneId` | 顯示（placeholder） |
-|---|---|
-| `player` | Player |
-| `dongri` | Dongri |
-| `lisi` | Lisi |
+Demo 循環只用前 3 條。其餘 7 條已建好 `LaneDefinition` 資產（配色照公會對照），但沒有任務，等企劃補內容。
+
+| `laneId` | 顯示 | 公會對照 |
+|---|---|---|
+| `player` | 玩家 | 俄佐立 Azorius |
+| `dongri` | 冬日 | 歐佐夫 Orzhov |
+| `lisi` | 黎斯 | 波洛斯 Boros |
+| `yvelin` | 伊芙琳 | 俄佐立 Azorius |
+| `kalia` | 卡利亞 | 俄佐立 Azorius |
+| `frontier` | 邊際 | 古魯 Gruul |
+| `lords` | 領主之國 | 瑟雷尼亞 Selesnya |
+| `cabal` | 魔術集會 | 底密爾 Dimir |
+| `alchemy` | 煉金學院 | 伊捷／析米克 Izzet/Simic |
+| `blackmarket` | 黑市／酒館 | 拉鐸司／葛加理 Rakdos/Golgari |
 
 ### 任務（6）
 
