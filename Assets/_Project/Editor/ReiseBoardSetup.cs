@@ -144,9 +144,9 @@ namespace Reise.Editor
             var laneLayout = laneRootGo.GetComponent<HorizontalLayoutGroup>();
             laneLayout.spacing = 16f;
             laneLayout.childAlignment = TextAnchor.MiddleCenter;
-            laneLayout.childControlWidth = false;
+            laneLayout.childControlWidth = true;
             laneLayout.childControlHeight = true;
-            laneLayout.childForceExpandWidth = false;
+            laneLayout.childForceExpandWidth = true;
             laneLayout.childForceExpandHeight = true;
 
             var piece = (PlayerPieceView)PrefabUtility.InstantiatePrefab(playerPiecePrefab);
