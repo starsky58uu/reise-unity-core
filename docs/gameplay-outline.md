@@ -121,8 +121,8 @@ These are **screens / objects**, not a pile of unrelated buttons.
 | Object | Role |
 |---|---|
 | Board | 10 lanes, slots, pieces |
-| Ebony box | Holds unused pieces and cards (can stay off-screen in demo) |
-| Story scroll | After a quest: typewriter narration |
+| Ebony box | Holds unused pieces and cards; attach equipment before departure (see [Ebony box](#ebony-box)) |
+| Story scroll | After a quest: typewriter narration (see [Story scroll](#story-scroll)) |
 | Hourglass | Turn count; one full cycle = 5 turns |
 | Bone tray | Coins not yet in play |
 | Silver tray | Active trials (pressure) |
@@ -150,6 +150,103 @@ A piece is the player character. Card shows portrait, identity, and five stats: 
 - Equipment: **max 2** equipped.
 - Stat blessings: **unlimited stack** (TBD whether that stays — it fights the fate-stone economy).
 - Slot UI shows required stat and duration in turns.
+
+### Ebony box
+
+Holds the **pieces and cards not yet in play**. It is the player's hand, shaped like a wooden box on the table rather than a row of UI card slots.
+
+**What is inside**
+
+| Contents | Notes |
+|---|---|
+| Pieces not deployed | Full game has several deployable characters; the demo has only the player |
+| Equipment cards | Attached to a piece before it goes out, **max 2** |
+| Stat blessing cards | Raise stats; currently unlimited stack (TBD, see *Pieces and cards*) |
+
+**When it is used**
+
+Step 1 of the core loop — "place a piece on an empty slot (**equipment cards optional**)". The order is:
+
+```
+open box → attach equipment to the piece (max 2) → close box → place piece on slot → confirm
+```
+
+Equipment cannot change after confirm. **The box is a pre-departure action**, not something you open mid-quest.
+
+**Why it matters (it is not just storage)**
+
+Equipment sets stats, stats set **how many rune throws you get**, and throws set how many dialogue options unlock:
+
+```
+which equipment you pick → stat value → number of rune throws → how many lines you can say
+```
+
+It is the only optimisation the player makes before entering the narrative. Without the box, stats are fixed and the rune step has no player decision in it.
+
+**TBD**
+
+1. Box capacity (how many cards)?
+2. Where equipment comes from — quest rewards, trial rewards, or a starting set?
+3. Does unequipped gear return to the box, or is it consumed?
+
+**Demo scope**
+
+Previously written as "can stay off-screen in demo". A **minimum version**: one button opens a panel listing equipment cards, click two to attach. The physical look (open/close animation, wood grain) is art and can come later.
+
+> Prefab name undecided. Add it to [`shared-names.md`](shared-names.md) first if we build it (suggested: `EbonyBoxPanel`).
+
+### Story scroll
+
+Unrolls after a quest and narrates what just happened with a **typewriter** effect.
+
+**How it divides work with the rune dialogue**
+
+These two get confused most often. The difference is **who is speaking**:
+
+| | Story scroll | Runes → dialogue |
+|---|---|---|
+| Who speaks | **Narrator** (third person, the game speaks) | **Player** (first person, you speak) |
+| What it says | What happened | How you respond |
+| Player does | Watches | Chooses |
+| Numeric consequence | None | Yes — affinity + alignment |
+
+In one line: **the scroll asks, the runes and dialogue answer.**
+
+Without the scroll, the rune popup appears out of nowhere and the player has no idea what they are responding to — the piece just went out and came back, and only the scroll narrates that trip.
+
+**Position in the loop**
+
+```
+confirm → piece goes out and returns
+            ↓
+   📜 scroll unrolls, typewriter narrates what just happened
+            ↓
+   does this quest need a check?
+      ├─ no  → scroll rolls up → resolve → next turn
+      └─ yes
+            ↓
+   🎲 throw runes × (stat value) → unlock N distinct results
+            ↓
+   💬 pick one unlocked line
+            ↓
+   affinity + alignment update → scroll rolls up → next turn
+```
+
+**Behaviour**
+
+- Unroll → typewriter per character → wait for a click when done → roll up.
+- Clicking mid-typewriter **skips the animation and shows the full text** (it does not skip the text).
+- One scroll at a time. The board is not interactable while the scroll is open.
+
+**Where the text comes from**
+
+`QuestDefinition` **has no narration field today** — only `title` and `dialogueGroupId`. The scroll needs a `narrationText` (TextArea) added first.
+
+Check-type quests may need two passages (setup before the check, wrap-up after the choice). **TBD.**
+
+**Code status**
+
+`ScrollNarrationStarted` / `ScrollNarrationFinished` **already exist** in `GameEvents`, but `ScrollNarratorView` and `Narrative/Prefabs/ScrollNarrator.prefab` **do not exist yet**. Right now we have the answer without the question.
 
 ### Fate runes (locked: scheme C)
 
@@ -380,6 +477,8 @@ Do not put current HP-style state on the ScriptableObject asset. Do not invent Y
 4. Confirm equipment = 2 slots, stat buffs = unlimited (already said; still confirm against item 1).
 5. **12 beats × 8 turns vs 140 turns / 28 coins:** one arc costs 96 turns, and characters fire two at a time. How many arcs can run at once? What happens to arcs that do not fit (cut short vs compressed)?
 6. When the remaining 9 companions get their 12 beats. Today they have a profile and a few endings.
+7. **Ebony box:** capacity cap? Where equipment cards come from (quest/trial rewards vs a starting set)? Does unequipped gear return to the box or get consumed?
+8. **Scroll narration text:** do check-type quests need one passage or two (setup before the check, wrap-up after the choice)? This decides whether `QuestDefinition` gains one field or two.
 
 ### Settled (where the two source documents disagreed)
 
