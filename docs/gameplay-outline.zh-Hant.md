@@ -214,7 +214,7 @@ Demo 只需要這條主線。開場動畫（廢墟棋盤、卡利亞中箭、面
 |---|---|
 | 棋盤 | 10 條線、格子、棋子 |
 | 黑檀木盒 | 裝未使用的棋子與卡片；出發前掛裝備（見〈[黑檀木盒](#黑檀木盒)〉） |
-| 說故事的卷軸 | 任務結束後：打字機敘事（見〈[說故事的卷軸](#說故事的卷軸)〉） |
+| 說故事的卷軸 | 任務後彈窗打字機（見〈[說故事的卷軸](#說故事的卷軸)〉） |
 | 沙漏 | 回合計數；轉滿一圈 = 5 回合 |
 | 骨盤 | 尚未進場的硬幣 |
 | 銀盤 | 進行中的試煉（壓力） |
@@ -393,7 +393,7 @@ Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以�
 
 ### 說故事的卷軸
 
-任務結束後展開，用**打字機**把剛才發生的事講出來。
+任務結束後展開，用**打字機**把剛才發生的事講出來。Demo 用彈窗做這段。黑檀木盒旁邊的 HUD 紀錄（`ChatLog`）是之後給別的訊息用的（賽道預覽之類），不驅動回合。
 
 **它跟符石對話的分工**
 
@@ -418,31 +418,31 @@ Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以�
    📜 卷軸展開，打字機敘述剛發生的事
             ↓
    這個任務需要判定嗎？
-      ├─ 不用 → 卷軸收合 → 結算 → 下一回合
+      ├─ 不用 → 彈窗收合 → 結算 → 下一回合
       └─ 需要
             ↓
    🎲 擲符石 ×（屬性次數）→ 解鎖 N 個不重複結果
             ↓
    💬 選一句已解鎖的台詞
             ↓
-   好感 + 陣營更新 → 卷軸收合 → 下一回合
+   好感 + 陣營更新 → 下一回合
 ```
 
 **行為**
 
 - 展開 → 打字機逐字 → 跑完等玩家點一下 → 收合。
 - 打字中點一下 = **跳過動畫、整段直接顯示**（不是跳過整段文字）。
-- 一次只有一捲。卷軸展開時棋盤不可操作。
+- 一次只有一層彈窗。旁白開著時棋盤不可操作。
 
 **文字從哪來**
 
-`QuestDefinition` **目前沒有敘事文字欄位** —— 只有 `title` 和 `dialogueGroupId`。要做卷軸得先加一個 `narrationText`（TextArea）。
+`QuestDefinition.narrationText`（TextArea）。Demo 任務先放佔位文。點賽道不確認的預覽文字是之後的欄位。
 
 判定型任務可能需要兩段（判定前的鋪陳、選完之後的收尾），**TBD**。
 
 **程式現況**
 
-`GameEvents` 裡的 `ScrollNarrationStarted` / `ScrollNarrationFinished` **已經有了**，但 `ScrollNarratorView` 和 `Narrative/Prefabs/ScrollNarrator.prefab` **都還沒做**。目前的狀態是有答案沒題目。
+`ScrollNarratorView` 和 `ScrollNarratorController` 掛在 `Narrative/Prefabs/ScrollNarrator.prefab`，是彈窗。棋子落地後 `BoardController` 發 `ScrollNarrationStarted`。彈窗打字；若 `statThreshold > 0`，會先發 `RuneThrowStarted` **再**發 `ScrollNarrationFinished`，避免同一幀就把回合結束。`TurnController` 沒判定時在彈窗收合時結束回合，有判定時等 `DialogueChoicePicked`。`ChatLog` 放在黑檀木盒旁邊，這一刀是空的。
 
 ### 命運符石（已鎖定：方案 C）
 
@@ -644,9 +644,11 @@ Prefab **整塊面板**（或會生很多次的元件）。不要把選單裡只
 | `CoinTraysPanel` | 畫面 | 骨／銀／金當一個單位。 |
 | `TrialCoin` | 可重用 | 生成；顏色／圖示來自資料。 |
 | `HourglassPanel` | 畫面 | 數字 + 之後的動畫。 |
-| `ScrollNarrator` | 畫面 | 打字機 + 開合。 |
-| `DialoguePopup` | 畫面 | 擲石 + 選項列表。 |
-| `ChoiceButton` | 可重用 | 依不重複的符石結果生成。 |
+| `ScrollNarrator` | 畫面 | 彈窗打字機 + 開合。 |
+| `ChatLog` | 畫面 | 黑檀木盒旁的 HUD 紀錄；這一刀是空的。 |
+| `DialoguePopup` | 畫面 | 擲符石 + 選項列表。 |
+| `ChoiceButton` | 可重用 | 從不重複符石結果生出來。 |
+| `ScrollEntry` | 可重用 | 生出來的 `ChatLog` 行。 |
 | `CharacterZone` | 畫面 | 棋子 + 2 個裝備格。**多棋子後是每顆一個 zone 還是共用一個切換？TBD。** |
 | `PlayerPiece` | **可重用** | 玩家與每位夥伴各一顆，**會動態生成**。（`shared-names` 舊版寫「一個實例」，已失效） |
 
@@ -679,7 +681,8 @@ Assets/_Project/
 | 回合 + 硬幣 + 沙漏 | 程式 A | 規則 **以及** `HourglassPanel` / `CoinTraysPanel` |
 | 棋盤 + 棋子 + 格子 | 程式 B | 放置規則 **以及** `BoardPanel` / `PlayerPiece` |
 | 符石 + 對話彈窗 | 誰有空 | 組合表 **以及** `DialoguePopup` |
-| 卷軸 + 結局 | 剩下的 | 循環存在之後 |
+| 確認後的卷軸 | 剩下的 | 棋子落地後接上 |
+| 賽道預覽 + 黑檀木盒 | 剩下的 | 確認循環存在之後 |
 | 場景整合 | **輪流** | 把 Prefab 丟進 `MainGame`、接參考 |
 
 兩人開工前先約事件／介面 — 見 [`docs/shared-names.zh-Hant.md`](shared-names.zh-Hant.md)。畫面層聽事件，不擁有規則。
