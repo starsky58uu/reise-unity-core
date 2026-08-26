@@ -16,6 +16,7 @@ MonoBehaviour:
   laneId: lisi
   slotIndex: 0
   title: 邊境剿匪
+  narrationText: "邊境的風裡有金屬味。黎斯把刀橫在身前，等你一起上。\n這是貪婪那枚硬幣的試煉。"
   isTrial: 1
   linkedCoinId: greed
   requiredStat: 0

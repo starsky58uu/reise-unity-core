@@ -16,6 +16,7 @@ MonoBehaviour:
   laneId: player
   slotIndex: 1
   title: 認識冬日
+  narrationText: "冬日站在陰影裡，像在等你先開口。\n他沒有笑。血緣和黑魔法從來不是一件輕鬆的事。"
   isTrial: 0
   linkedCoinId: 
   requiredStat: 3
