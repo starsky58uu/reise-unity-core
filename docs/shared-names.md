@@ -66,6 +66,8 @@ Assets/_Project/
 | `DialoguePopup` | `Runes/Prefabs/DialoguePopup.prefab` | No |
 | `ChoiceButton` | `UI/Controls/ChoiceButton.prefab` | Yes |
 | `ScrollNarrator` | `Narrative/Prefabs/ScrollNarrator.prefab` | No |
+| `ChatLog` | `Narrative/Prefabs/ChatLog.prefab` | No |
+| `ScrollEntry` | `UI/Controls/ScrollEntry.prefab` | Yes |
 
 Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm lives inside `BoardPanel`.
 
@@ -80,7 +82,7 @@ Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm live
 | `Reise.Trials` | `TurnController`, `CoinTrayController`, `HourglassView` |
 | `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
 | `Reise.Characters` | `PlayerPieceView`, `AffinitySystem` |
-| `Reise.Narrative` | `ScrollNarratorView`, `EndingEvaluator` |
+| `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ScrollEntryView`, `EndingEvaluator` |
 | `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
 
 One public type per file. File name = type name.
@@ -235,8 +237,8 @@ Static C# events or a small bus in `Core/GameEvents.cs`. **Payload types in pare
 | `RuneThrowStarted` | Quest needs stat check | `questId`, `StatType`, `statValue` |
 | `RuneThrowFinished` | Unique results known | `questId`, `IReadOnlyList<StoneResult>` |
 | `DialogueChoicePicked` | Player picks a line | `questId`, `StoneResult` |
-| `ScrollNarrationStarted` | Scroll opens | `questId` |
-| `ScrollNarrationFinished` | Scroll closes | `questId` |
+| `ScrollNarrationStarted` | Overlay narrator opens | `questId` |
+| `ScrollNarrationFinished` | Overlay narrator closes | `questId` |
 | `EndingTriggered` | Game ends | `endingId` |
 
 ### Rules → presentation
@@ -249,6 +251,7 @@ Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/se
 
 - **Select quest:** click `QuestSlot`
 - **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
+- **Advance narrator:** click the `ScrollNarrator` overlay (skip typewriter, or continue)
 - Drag-and-drop: **not** in demo v1 unless both devs agree here first
 
 ---

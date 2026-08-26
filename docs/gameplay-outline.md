@@ -214,7 +214,7 @@ These are **screens / objects**, not a pile of unrelated buttons.
 |---|---|
 | Board | 10 lanes, slots, pieces |
 | Ebony box | Holds unused pieces and cards; attach equipment before departure (see [Ebony box](#ebony-box)) |
-| Story scroll | After a quest: typewriter narration (see [Story scroll](#story-scroll)) |
+| Story scroll | Overlay typewriter after a quest (see [Story scroll](#story-scroll)) |
 | Hourglass | Turn count; one full cycle = 5 turns |
 | Bone tray | Coins not yet in play |
 | Silver tray | Active trials (pressure) |
@@ -393,7 +393,7 @@ Previously written as "can stay off-screen in demo". A **minimum version**: one 
 
 ### Story scroll
 
-Unrolls after a quest and narrates what just happened with a **typewriter** effect.
+Unrolls after a quest and narrates what just happened with a **typewriter** effect. Demo ships this as an overlay popup. The HUD log beside the ebony box (`ChatLog`) is a separate panel for later messages (lane preview and so on) — it does not drive the turn.
 
 **How it divides work with the rune dialogue**
 
@@ -418,31 +418,31 @@ confirm → piece runs up the lane
    📜 scroll unrolls, typewriter narrates what just happened
             ↓
    does this quest need a check?
-      ├─ no  → scroll rolls up → resolve → next turn
+      ├─ no  → overlay closes → resolve → next turn
       └─ yes
             ↓
    🎲 throw runes × (stat value) → unlock N distinct results
             ↓
    💬 pick one unlocked line
             ↓
-   affinity + alignment update → scroll rolls up → next turn
+   affinity + alignment update → next turn
 ```
 
 **Behaviour**
 
 - Unroll → typewriter per character → wait for a click when done → roll up.
 - Clicking mid-typewriter **skips the animation and shows the full text** (it does not skip the text).
-- One scroll at a time. The board is not interactable while the scroll is open.
+- One overlay at a time. The board is not interactable while the narrator is open.
 
 **Where the text comes from**
 
-`QuestDefinition` **has no narration field today** — only `title` and `dialogueGroupId`. The scroll needs a `narrationText` (TextArea) added first.
+`QuestDefinition.narrationText` (TextArea). Demo quests ship placeholder copy. Lane-preview text (click a lane without confirming) is a later field.
 
 Check-type quests may need two passages (setup before the check, wrap-up after the choice). **TBD.**
 
 **Code status**
 
-`ScrollNarrationStarted` / `ScrollNarrationFinished` **already exist** in `GameEvents`, but `ScrollNarratorView` and `Narrative/Prefabs/ScrollNarrator.prefab` **do not exist yet**. Right now we have the answer without the question.
+`ScrollNarratorView` and `ScrollNarratorController` live on `Narrative/Prefabs/ScrollNarrator.prefab` as an overlay. After the piece lands, `BoardController` raises `ScrollNarrationStarted`. The overlay types; if `statThreshold > 0`, it raises `RuneThrowStarted` **before** `ScrollNarrationFinished` so the turn does not advance on the same frame. `TurnController` ends the turn on overlay close when there is no check, or on `DialogueChoicePicked` when there is. `ChatLog` sits beside the ebony box and is empty in this slice.
 
 ### Fate runes (locked: scheme C)
 
@@ -644,9 +644,11 @@ Prefab a **whole panel** (or a control you spawn many times). Do not prefab the 
 | `CoinTraysPanel` | Screen | Bone / silver / gold as one unit. |
 | `TrialCoin` | Reusable | Spawned; color/icon from data. |
 | `HourglassPanel` | Screen | Number + later animation. |
-| `ScrollNarrator` | Screen | Typewriter + open/close. |
+| `ScrollNarrator` | Screen | Overlay typewriter + open/close. |
+| `ChatLog` | Screen | HUD log beside the ebony box; empty for now. |
 | `DialoguePopup` | Screen | Rune throw + choice list. |
 | `ChoiceButton` | Reusable | Spawned from unique rune results. |
+| `ScrollEntry` | Reusable | Spawned `ChatLog` line. |
 | `CharacterZone` | Screen | Piece + 2 equipment slots. **With multiple pieces: one zone each, or one zone that switches? TBD.** |
 | `PlayerPiece` | **Reusable** | One for the player and one per companion; **spawned dynamically**. (`shared-names` still says "one instance" — stale.) |
 
@@ -679,7 +681,8 @@ Do **not** split as “A never touches scenes, B never writes logic.” That cre
 | Turn + coins + hourglass | Dev A | Rules **and** `HourglassPanel` / `CoinTraysPanel` |
 | Board + piece + slots | Dev B | Rules for placement **and** `BoardPanel` / `PlayerPiece` |
 | Runes + dialogue popup | whoever is free | Combination table **and** `DialoguePopup` |
-| Scroll + endings | leftover | After the loop exists |
+| Scroll narrator (after confirm) | leftover | Wired after the piece lands |
+| Lane preview + ebony box | leftover | After the confirm loop exists |
 | Scene integration | **rotate** | Dropping prefabs into `MainGame`, wiring refs |
 
 Agree a small **event / interface list** before both code — see [`docs/shared-names.md`](shared-names.md). Presentation listens; it does not own the rules.

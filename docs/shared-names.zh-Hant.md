@@ -66,6 +66,8 @@ Assets/_Project/
 | `DialoguePopup` | `Runes/Prefabs/DialoguePopup.prefab` | 否 |
 | `ChoiceButton` | `UI/Controls/ChoiceButton.prefab` | 是 |
 | `ScrollNarrator` | `Narrative/Prefabs/ScrollNarrator.prefab` | 否 |
+| `ChatLog` | `Narrative/Prefabs/ChatLog.prefab` | 否 |
+| `ScrollEntry` | `UI/Controls/ScrollEntry.prefab` | 是 |
 
 **不要** 建 `PlayButton.prefab`、`ConfirmButton.prefab`。確認按鈕放在 `BoardPanel` 裡。
 
@@ -80,7 +82,7 @@ Assets/_Project/
 | `Reise.Trials` | `TurnController`、`CoinTrayController`、`HourglassView` |
 | `Reise.Runes` | `RuneThrowController`、`DialoguePopupView` |
 | `Reise.Characters` | `PlayerPieceView`、`AffinitySystem` |
-| `Reise.Narrative` | `ScrollNarratorView`、`EndingEvaluator` |
+| `Reise.Narrative` | `ScrollNarratorView`、`ScrollNarratorController`、`ChatLogView`、`ScrollEntryView`、`EndingEvaluator` |
 | `Reise.Data` | `LaneDefinition`、`QuestDefinition`…（ScriptableObject） |
 
 一個公開型別一個檔。檔名 = 型別名。
@@ -235,8 +237,8 @@ Demo 循環只用前 3 條。其餘 7 條已建好 `LaneDefinition` 資產（配
 | `RuneThrowStarted` | 任務要屬性判定 | `questId`, `StatType`, `statValue` |
 | `RuneThrowFinished` | 不重複結果已知 | `questId`, `IReadOnlyList<StoneResult>` |
 | `DialogueChoicePicked` | 玩家選台詞 | `questId`, `StoneResult` |
-| `ScrollNarrationStarted` | 卷軸展開 | `questId` |
-| `ScrollNarrationFinished` | 卷軸收起 | `questId` |
+| `ScrollNarrationStarted` | 旁白彈窗展開 | `questId` |
+| `ScrollNarrationFinished` | 旁白彈窗收起 | `questId` |
 | `EndingTriggered` | 遊戲結束 | `endingId` |
 
 ### 規則 → 畫面
@@ -249,6 +251,7 @@ View **訂閱**；不要改托盤／回合／好感狀態。各功能資料夾�
 
 - **選任務：** 點 `QuestSlot`
 - **確認：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
+- **推進旁白：** 點 `ScrollNarrator` 彈窗（跳過打字機，或繼續）
 - 拖放：Demo v1 **不做**，除非兩人都同意並更新本檔
 
 ---

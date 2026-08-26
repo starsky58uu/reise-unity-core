@@ -16,6 +16,7 @@ MonoBehaviour:
   laneId: dongri
   slotIndex: 1
   title: 看月亮
+  narrationText: "今晚沒有判定。月亮很高，冬日也不說話。\n有些親近，只是坐在旁邊就夠了。"
   isTrial: 0
   linkedCoinId: 
   requiredStat: 0

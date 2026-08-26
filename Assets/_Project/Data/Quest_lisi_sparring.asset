@@ -16,6 +16,7 @@ MonoBehaviour:
   laneId: lisi
   slotIndex: 1
   title: 練劍
+  narrationText: "黎斯丟來一柄練習劍，沒有客套。\n比過之後，他才肯把你當成能並肩的人。"
   isTrial: 0
   linkedCoinId: 
   requiredStat: 2

@@ -18,6 +18,9 @@ namespace Reise.Board
         readonly System.Collections.Generic.List<LaneTrackView> laneTracks = new();
         QuestSlotView selectedSlot;
         bool isBusy;
+        string waitingQuestId;
+        bool waitScrollDone;
+        bool waitChoiceDone;
 
         void Awake()
         {
@@ -31,6 +34,18 @@ namespace Reise.Board
         void Start()
         {
             BuildLanes();
+        }
+
+        void OnEnable()
+        {
+            GameEvents.ScrollNarrationFinished += HandleScrollFinished;
+            GameEvents.DialogueChoicePicked += HandleChoicePicked;
+        }
+
+        void OnDisable()
+        {
+            GameEvents.ScrollNarrationFinished -= HandleScrollFinished;
+            GameEvents.DialogueChoicePicked -= HandleChoicePicked;
         }
 
         void OnDestroy()
@@ -118,14 +133,19 @@ namespace Reise.Board
 
             GameEvents.RaisePieceMoveFinished(questId);
 
-            if (slot.Quest != null && slot.Quest.statThreshold > 0)
+            waitingQuestId = questId;
+            waitScrollDone = false;
+            waitChoiceDone = false;
+            GameEvents.RaiseScrollNarrationStarted(questId);
+            yield return new WaitUntil(() => waitScrollDone);
+
+            var needsCheck = slot.Quest != null && slot.Quest.statThreshold > 0;
+            if (needsCheck)
             {
-                GameEvents.RaiseRuneThrowStarted(
-                    questId,
-                    slot.Quest.requiredStat,
-                    slot.Quest.statThreshold);
+                yield return new WaitUntil(() => waitChoiceDone);
             }
 
+            waitingQuestId = null;
             selectedSlot = null;
             foreach (var track in laneTracks)
             {
@@ -133,6 +153,22 @@ namespace Reise.Board
             }
 
             isBusy = false;
+        }
+
+        void HandleScrollFinished(string questId)
+        {
+            if (questId == waitingQuestId)
+            {
+                waitScrollDone = true;
+            }
+        }
+
+        void HandleChoicePicked(string questId, StoneResult result)
+        {
+            if (questId == waitingQuestId)
+            {
+                waitChoiceDone = true;
+            }
         }
     }
 }

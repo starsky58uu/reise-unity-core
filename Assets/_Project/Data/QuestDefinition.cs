@@ -10,6 +10,8 @@ namespace Reise.Data
         public string laneId;
         public int slotIndex;
         public string title;
+        [TextArea(3, 8)]
+        public string narrationText;
         public bool isTrial;
         public string linkedCoinId;
         public StatType requiredStat;
