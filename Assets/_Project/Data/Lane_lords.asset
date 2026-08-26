@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 65da196c47b2ae945acfc78368b43cd4, type: 3}
+  m_Name: Lane_lords
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
+  laneId: lords
+  displayName: 領主之國
+  themeColor: {r: 0.4, g: 0.62, b: 0.38, a: 1}
+  guildAnalog: 瑟雷尼亞 Selesnya
+  slotCount: 2
+  relatedCharacterId: 
+  quests: []

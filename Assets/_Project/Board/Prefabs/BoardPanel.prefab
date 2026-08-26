@@ -55,9 +55,9 @@ MonoBehaviour:
     m_Bottom: 0
   m_ChildAlignment: 4
   m_Spacing: 16
-  m_ChildForceExpandWidth: 0
+  m_ChildForceExpandWidth: 1
   m_ChildForceExpandHeight: 1
-  m_ChildControlWidth: 0
+  m_ChildControlWidth: 1
   m_ChildControlHeight: 1
   m_ChildScaleWidth: 0
   m_ChildScaleHeight: 0
@@ -233,9 +233,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Board.BoardController
   lanes:
+  - {fileID: 11400000, guid: 932fcd3b7af14e5eb031bc454e16a05d, type: 2}
+  - {fileID: 11400000, guid: 63ee93d4d0a14f62bd682e0c93226dd6, type: 2}
   - {fileID: 11400000, guid: e90591e0aa98997448c7d6273e820bce, type: 2}
   - {fileID: 11400000, guid: fb688b318225bda46973d0f898250b80, type: 2}
   - {fileID: 11400000, guid: 18f2fec97b7d0234d8b8c063d3f87136, type: 2}
+  - {fileID: 11400000, guid: e7be28dbba0a4824a90296f7915c8945, type: 2}
+  - {fileID: 11400000, guid: 86dbd459dc1541ecb1add9ff35cca709, type: 2}
+  - {fileID: 11400000, guid: bb0bbcfb27db46d98ad7fa6947b92645, type: 2}
+  - {fileID: 11400000, guid: 18a0e7339cc649518c7b88b129023ba3, type: 2}
+  - {fileID: 11400000, guid: 27efbf60c1394aa3aa8462d139e54f35, type: 2}
   laneTrackPrefab: {fileID: 1424228519535144454, guid: 683383ced490c3e40ba45adddcfa1678, type: 3}
   laneRoot: {fileID: 7495904314248152635}
   confirmButton: {fileID: 1321121041834369348}

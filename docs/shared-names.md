@@ -132,13 +132,22 @@ Display names / fake dialogue stay in assets; enum ids stay English PascalCase.
 
 Use these `string` ids on ScriptableObjects (`laneId`, `questId`, etc.).
 
-### Lanes (3)
+### Lanes (Demo uses 3 / full game uses 10)
 
-| `laneId` | Display (placeholder) |
-|---|---|
-| `player` | Player |
-| `dongri` | Dongri |
-| `lisi` | Lisi |
+The demo loop only uses the first 3. The other 7 have `LaneDefinition` assets already (tinted per guild analog) but no quests yet — waiting on the designer.
+
+| `laneId` | Display | Guild analog |
+|---|---|---|
+| `player` | Player | Azorius |
+| `dongri` | Dongri | Orzhov |
+| `lisi` | Lisi | Boros |
+| `yvelin` | Yvelin | Azorius |
+| `kalia` | Kalia | Azorius |
+| `frontier` | Frontier | Gruul |
+| `lords` | Lords | Selesnya |
+| `cabal` | Magicians' cabal | Dimir |
+| `alchemy` | Alchemy college | Izzet/Simic |
+| `blackmarket` | Black market / tavern | Rakdos/Golgari |
 
 ### Quests (6)
 

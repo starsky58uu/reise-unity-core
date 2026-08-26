@@ -15,7 +15,7 @@ MonoBehaviour:
   laneId: lisi
   displayName: 黎斯
   themeColor: {r: 0.75, g: 0.35, b: 0.25, a: 1}
-  guildAnalog: 
+  guildAnalog: 波洛斯 Boros
   slotCount: 2
   relatedCharacterId: lisi
   quests:
