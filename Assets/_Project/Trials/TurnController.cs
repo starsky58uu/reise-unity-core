@@ -19,6 +19,7 @@ namespace Reise.Trials
         readonly Dictionary<string, string> coinIdByQuestId = new Dictionary<string, string>();
 
         CoinTrays trays;
+        bool runePending;
 
         public int CurrentTurn { get; private set; }
 
@@ -40,13 +41,17 @@ namespace Reise.Trials
         void OnEnable()
         {
             GameEvents.QuestConfirmed += HandleQuestConfirmed;
-            GameEvents.PieceMoveFinished += HandlePieceMoveFinished;
+            GameEvents.RuneThrowStarted += HandleRuneThrowStarted;
+            GameEvents.ScrollNarrationFinished += HandleScrollFinished;
+            GameEvents.DialogueChoicePicked += HandleChoicePicked;
         }
 
         void OnDisable()
         {
             GameEvents.QuestConfirmed -= HandleQuestConfirmed;
-            GameEvents.PieceMoveFinished -= HandlePieceMoveFinished;
+            GameEvents.RuneThrowStarted -= HandleRuneThrowStarted;
+            GameEvents.ScrollNarrationFinished -= HandleScrollFinished;
+            GameEvents.DialogueChoicePicked -= HandleChoicePicked;
         }
 
         [ContextMenu("End Turn")]
@@ -114,9 +119,23 @@ namespace Reise.Trials
             }
         }
 
-        /// <summary>The piece is back at rest, so the turn is over.</summary>
-        void HandlePieceMoveFinished(string questId)
+        void HandleRuneThrowStarted(string questId, StatType stat, int throwCount)
         {
+            runePending = true;
+        }
+
+        /// <summary>No check on this quest, so the hourglass ticks when the scroll closes.</summary>
+        void HandleScrollFinished(string questId)
+        {
+            if (!runePending)
+            {
+                EndTurn();
+            }
+        }
+
+        void HandleChoicePicked(string questId, StoneResult result)
+        {
+            runePending = false;
             EndTurn();
         }
     }
