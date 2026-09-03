@@ -17,6 +17,7 @@
 | `feature/runes` | 擲符石、對話彈窗 | 任一 |
 | `feature/narrative` | 卷軸、結局 | 任一 |
 | `feature/characters` | 點數分配、棋子、好感 | 任一 |
+| `feature/title` | 開始畫面場景 | 任一 |
 
 不要用 `dev-willy` 這類長期個人分支。
 
@@ -26,13 +27,14 @@
 
 | 場景 | 路徑 | 用途 |
 |---|---|---|
+| `TitleScreen` | `Assets/Scenes/TitleScreen.unity` | 開始選單。開始遊戲會載入 `MainGame`。 |
 | `MainGame` | `Assets/Scenes/MainGame.unity` | 共用整合場景。保持薄 — 只放 Prefab。改動要協調。 |
 | `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B 棋盤試玩。可在 `feature/board` 上安心改。 |
 | `RuneTest` | `Assets/Scenes/RuneTest.unity` | 符石／對話試玩。可在 `feature/runes` 上安心改。 |
 
-棋盤在 `BoardTest` 玩，符石在 `RuneTest` 玩。把面板接進 `MainGame` 只在整合切片時做（獨立 PR／當週負責場景整合的人）。
+完整循環從 `TitleScreen` 玩。跳過選單就直接 Play `MainGame`（從點數分配開始）。棋盤在 `BoardTest` 玩，符石在 `RuneTest` 玩。把面板接進 `MainGame` 只在整合切片時做（獨立 PR／當週負責場景整合的人）。
 
-功能測試場景**不要**加進 Build Settings，除非已變成正式產品場景。
+`TitleScreen` 與 `MainGame` 是正式產品場景（Build Settings，`TitleScreen` 排第一）。功能測試場景**不要**加進 Build Settings，除非已變成正式產品場景。
 
 ---
 
@@ -56,6 +58,7 @@ Assets/_Project/
 
 | Prefab 名稱 | 路徑（在 `_Project` 下） | 動態生成？ |
 |---|---|---|
+| `TitleScreen` | `UI/Prefabs/TitleScreen.prefab` | 否 — `TitleScreen` 場景裡一個實例 |
 | `BoardPanel` | `Board/Prefabs/BoardPanel.prefab` | 否 — 一個實例 |
 | `LaneTrack` | `Board/Prefabs/LaneTrack.prefab` | Demo 內 3 個 |
 | `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | 每格一個 |
@@ -86,6 +89,7 @@ Assets/_Project/
 | `Reise.Runes` | `RuneThrowController`、`DialoguePopupView` |
 | `Reise.Characters` | `PlayerPieceView`、`AffinitySystem`、`PointBuy`、`PointBuyView`、`PointBuyController`、`PlayerStats`、`StatRowView` |
 | `Reise.Narrative` | `ScrollNarratorView`、`ScrollNarratorController`、`ChatLogView`、`ScrollEntryView`、`EndingEvaluator` |
+| `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`、`QuestDefinition`…（ScriptableObject） |
 
 一個公開型別一個檔。檔名 = 型別名。
@@ -258,6 +262,7 @@ View **訂閱**；不要改托盤／回合／好感狀態。各功能資料夾�
 
 ## 輸入（Demo 預設）
 
+- **開始遊戲：** `TitleScreen` 的開始遊戲會載入 `MainGame`
 - **選任務：** 點 `QuestSlot`
 - **確認移動：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
 - **分配開局點數：** 每列 `StatRow` 的 `+` / `−`；剩餘 0 時按 `PointBuyPanel` 裡的確認

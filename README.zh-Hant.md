@@ -33,7 +33,7 @@ git lfs pull
 1. **安裝正確的 Unity 版本** — 開 Unity Hub → Installs → 若沒有就裝 **6000.3.21f1**。
 2. **開啟專案** — Hub → Add → 選 clone 下來的資料夾（內含 `Assets/` 與 `ProjectSettings/` 的那一層）。
 3. **等第一次匯入** — Unity 會在本機重建 `Library/`，正常，可能要幾分鐘。
-4. **開啟遊玩場景** — `Assets/Scenes/MainGame.unity`。
+4. **開啟遊玩場景** — 完整循環用 `Assets/Scenes/TitleScreen.unity`；跳過選單用 `MainGame.unity`（從點數分配開始）。
 5. **按 Play** 確認能跑。
 
 **不要** commit 或分享 `Library/`、`Logs/`、`Temp/`、`UserSettings/` — 這些已在 ignore 裡。
