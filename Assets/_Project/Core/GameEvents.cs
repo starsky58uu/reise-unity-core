@@ -18,6 +18,9 @@ namespace Reise.Core
         public static event Action<string> TrialCompleted;
         public static event Action TrialOverflowGameOver;
 
+        // Character setup
+        public static event Action<StatBlock> PointBuyConfirmed;
+
         // Characters / alignment
         public static event Action<string, int, AffinityLevel> AffinityChanged;
         public static event Action<float, float> AlignmentChanged;
@@ -40,6 +43,8 @@ namespace Reise.Core
         public static void RaiseTrialCoinEnteredPlay(string coinId) => TrialCoinEnteredPlay?.Invoke(coinId);
         public static void RaiseTrialCompleted(string coinId) => TrialCompleted?.Invoke(coinId);
         public static void RaiseTrialOverflowGameOver() => TrialOverflowGameOver?.Invoke();
+
+        public static void RaisePointBuyConfirmed(StatBlock stats) => PointBuyConfirmed?.Invoke(stats);
 
         public static void RaiseAffinityChanged(string characterId, int value, AffinityLevel level) =>
             AffinityChanged?.Invoke(characterId, value, level);
