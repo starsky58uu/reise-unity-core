@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using System.IO;
 using Reise.UI;
 using TMPro;
@@ -13,8 +14,8 @@ using UnityEngine.InputSystem.UI;
 namespace Reise.Editor
 {
     /// <summary>
-    /// Builds TitleScreen.prefab from Start.png and drops it on top of the MainGame canvas.
-    /// The menu sits inside the yellow circle painted in the art.
+    /// Builds TitleScreen.prefab from Start.png and places it in its own TitleScreen scene.
+    /// New Game loads MainGame. The menu sits inside the yellow circle painted in the art.
     /// </summary>
     public static class ReiseTitleSetup
     {
@@ -22,6 +23,7 @@ namespace Reise.Editor
         const string PrefabPath = PrefabDir + "/TitleScreen.prefab";
         const string StartArtPath = "Assets/_Project/UI/Art/Start.png";
         const string FontAssetPath = "Assets/_Project/UI/Fonts/NotoSansTC-VariableFont_wght SDF.asset";
+        const string TitleScenePath = "Assets/Scenes/TitleScreen.unity";
         const string MainGameScenePath = "Assets/Scenes/MainGame.unity";
 
         /// <summary>Centre of the yellow circle, in 1920x1080 canvas units from the screen centre.</summary>
@@ -36,7 +38,9 @@ namespace Reise.Editor
         public static void SetupTitleScreen()
         {
             BuildPrefab();
-            WireIntoMainGame();
+            RemoveTitleFromMainGame();
+            WireIntoTitleScene();
+            EnsureBuildSettings();
         }
 
         [MenuItem("Reise/UI/Build Title Screen Prefab")]
@@ -106,15 +110,9 @@ namespace Reise.Editor
             Debug.Log($"[Reise] 開始頁 prefab 建好了：{PrefabPath}");
         }
 
-        [MenuItem("Reise/UI/Wire Title Screen into MainGame")]
-        public static void WireIntoMainGame()
+        [MenuItem("Reise/UI/Wire Title Screen into TitleScene")]
+        public static void WireIntoTitleScene()
         {
-            if (!File.Exists(MainGameScenePath))
-            {
-                Debug.LogError($"[Reise] 找不到場景：{MainGameScenePath}");
-                return;
-            }
-
             var prefab = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
             if (prefab == null)
             {
@@ -122,8 +120,16 @@ namespace Reise.Editor
                 return;
             }
 
-            var scene = EditorSceneManager.OpenScene(MainGameScenePath);
+            if (EditorApplication.isPlaying)
+            {
+                Debug.LogError("[Reise] 先離開 Play Mode 再接開始畫面。");
+                return;
+            }
+
+            var scene = OpenOrCreateTitleScene();
             var canvas = EnsureCanvasAndEventSystem();
+            canvas.additionalShaderChannels |= AdditionalCanvasShaderChannels.TexCoord1;
+            EnsureMainCamera();
 
             var existing = canvas.transform.Find("TitleScreen");
             if (existing != null)
@@ -134,11 +140,96 @@ namespace Reise.Editor
             var instance = (GameObject)PrefabUtility.InstantiatePrefab(prefab, canvas.transform);
             instance.name = "TitleScreen";
             Stretch(instance.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
-            instance.transform.SetAsLastSibling(); // 蓋在所有 HUD 上面
+            instance.transform.SetAsLastSibling();
 
             EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, TitleScenePath);
+            EnsureBuildSettings();
+            Debug.Log($"[Reise] 開始頁已放進 {TitleScenePath}。Play 這個場景，開始遊戲會載入 MainGame。");
+        }
+
+        [MenuItem("Reise/UI/Remove Title Screen from MainGame")]
+        public static void RemoveTitleFromMainGame()
+        {
+            if (!File.Exists(MainGameScenePath))
+            {
+                return;
+            }
+
+            if (EditorApplication.isPlaying)
+            {
+                Debug.LogError("[Reise] 先離開 Play Mode 再改 MainGame。");
+                return;
+            }
+
+            var scene = EditorSceneManager.OpenScene(MainGameScenePath);
+            var canvas = Object.FindFirstObjectByType<Canvas>();
+            if (canvas == null)
+            {
+                return;
+            }
+
+            var existing = canvas.transform.Find("TitleScreen");
+            if (existing == null)
+            {
+                return;
+            }
+
+            Object.DestroyImmediate(existing.gameObject);
+            EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[Reise] 開始頁已放進 MainGame，按 Play 就會先看到它。");
+            Debug.Log("[Reise] 已從 MainGame 拿掉 TitleScreen。直接 Play MainGame 會從點數分配開始。");
+        }
+
+        static UnityEngine.SceneManagement.Scene OpenOrCreateTitleScene()
+        {
+            if (File.Exists(TitleScenePath))
+            {
+                return EditorSceneManager.OpenScene(TitleScenePath);
+            }
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            EditorSceneManager.SaveScene(scene, TitleScenePath);
+            return EditorSceneManager.OpenScene(TitleScenePath);
+        }
+
+        static void EnsureMainCamera()
+        {
+            if (Object.FindFirstObjectByType<Camera>() != null)
+            {
+                return;
+            }
+
+            var cameraGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
+            cameraGo.tag = "MainCamera";
+            cameraGo.transform.position = new Vector3(0f, 0f, -10f);
+            var camera = cameraGo.GetComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 5f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.05f, 0.07f, 0.08f, 1f);
+        }
+
+        static void EnsureBuildSettings()
+        {
+            var ordered = new List<EditorBuildSettingsScene>
+            {
+                new EditorBuildSettingsScene(TitleScenePath, true),
+                new EditorBuildSettingsScene(MainGameScenePath, true),
+            };
+
+            foreach (var existing in EditorBuildSettings.scenes)
+            {
+                if (existing.path == TitleScenePath || existing.path == MainGameScenePath)
+                {
+                    continue;
+                }
+
+                ordered.Add(existing);
+            }
+
+            EditorBuildSettings.scenes = ordered.ToArray();
+            Debug.Log("[Reise] Build Settings：TitleScreen → MainGame。");
         }
 
         static Button BuildMenuButton(Transform parent, string name, string text, TMP_FontAsset font, Color labelColor)

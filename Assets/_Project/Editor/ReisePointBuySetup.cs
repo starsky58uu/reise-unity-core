@@ -10,7 +10,7 @@ using UnityEngine.UI;
 namespace Reise.Editor
 {
     /// <summary>
-    /// Builds PointBuyPanel + StatRow and wires them under the title screen in MainGame.
+    /// Builds PointBuyPanel + StatRow and wires them as the top overlay in MainGame.
     /// </summary>
     public static class ReisePointBuySetup
     {
@@ -103,17 +103,7 @@ namespace Reise.Editor
             var panel = (GameObject)PrefabUtility.InstantiatePrefab(panelPrefab, canvas.transform);
             panel.name = "PointBuyPanel";
             Stretch(panel.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
-
-            var title = canvas.transform.Find("TitleScreen");
-            if (title != null)
-            {
-                panel.transform.SetSiblingIndex(title.GetSiblingIndex());
-                title.SetAsLastSibling();
-            }
-            else
-            {
-                panel.transform.SetAsLastSibling();
-            }
+            panel.transform.SetAsLastSibling();
 
             var narrator = Object.FindFirstObjectByType<ScrollNarratorController>();
             if (narrator != null)
@@ -123,7 +113,7 @@ namespace Reise.Editor
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[Reise] PointBuyPanel wired into MainGame under TitleScreen.");
+            Debug.Log("[Reise] PointBuyPanel wired into MainGame (covers the board until confirm).");
         }
 
         static StatRowView BuildRowPrefab(TMP_FontAsset font)

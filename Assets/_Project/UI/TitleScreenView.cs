@@ -1,13 +1,16 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace Reise.UI
 {
     /// <summary>
-    /// 開始頁面。蓋在 Canvas 最上層，按「開始遊戲」就把自己關掉，露出後面的遊戲。
+    /// Start menu in the TitleScreen scene. New Game loads MainGame (point buy, then the board).
     /// </summary>
     public sealed class TitleScreenView : MonoBehaviour
     {
+        const string MainGameSceneName = "MainGame";
+
         [SerializeField] Button newGameButton;
         [SerializeField] Button continueButton;
         [SerializeField] Button quitButton;
@@ -46,7 +49,7 @@ namespace Reise.UI
 
         public void StartNewGame()
         {
-            gameObject.SetActive(false);
+            SceneManager.LoadScene(MainGameSceneName);
         }
 
         public void QuitGame()
