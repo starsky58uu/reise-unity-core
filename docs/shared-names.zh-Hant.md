@@ -16,6 +16,7 @@
 | `feature/trials` | 回合、沙漏、硬幣三盤 | Dev A |
 | `feature/runes` | 擲符石、對話彈窗 | 任一 |
 | `feature/narrative` | 卷軸、結局 | 任一 |
+| `feature/characters` | 點數分配、棋子、好感 | 任一 |
 
 不要用 `dev-willy` 這類長期個人分支。
 
@@ -43,7 +44,7 @@ Assets/_Project/
   Board/             BoardPanel、線、格子、放置
   Trials/            HourglassPanel、CoinTraysPanel、硬幣規則
   Runes/             DialoguePopup、符石邏輯
-  Characters/        PlayerPiece、CharacterZone、好感
+  Characters/        PlayerPiece、CharacterZone、好感、點數分配
   Narrative/         ScrollNarrator、結局
   UI/Controls/       ChoiceButton 等可重用元件
   Data/              ScriptableObject 資源 (.asset)
@@ -60,6 +61,8 @@ Assets/_Project/
 | `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | 每格一個 |
 | `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | 否 — 一個實例 |
 | `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | 否 |
+| `PointBuyPanel` | `Characters/Prefabs/PointBuyPanel.prefab` | 否 — 一個實例 |
+| `StatRow` | `UI/Controls/StatRow.prefab` | 是 — 每項屬性一列 |
 | `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | 否 |
 | `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | 是 |
 | `HourglassPanel` | `Trials/Prefabs/HourglassPanel.prefab` | 否 |
@@ -69,7 +72,7 @@ Assets/_Project/
 | `ChatLog` | `Narrative/Prefabs/ChatLog.prefab` | 否 |
 | `ScrollEntry` | `UI/Controls/ScrollEntry.prefab` | 是 |
 
-**不要** 建 `PlayButton.prefab`、`ConfirmButton.prefab`。確認按鈕放在 `BoardPanel` 裡。
+**不要** 建 `PlayButton.prefab`、`ConfirmButton.prefab`。確認按鈕放在 `BoardPanel` 或 `PointBuyPanel` 裡。
 
 ---
 
@@ -77,11 +80,11 @@ Assets/_Project/
 
 | 命名空間 | 範例 |
 |---|---|
-| `Reise.Core` | `GameEvents`、`StatType`、`AffinityLevel` |
+| `Reise.Core` | `GameEvents`、`StatType`、`StatBlock`、`AffinityLevel` |
 | `Reise.Board` | `BoardController`、`QuestSlotView`、`LaneTrackView` |
 | `Reise.Trials` | `TurnController`、`CoinTrayController`、`HourglassView` |
 | `Reise.Runes` | `RuneThrowController`、`DialoguePopupView` |
-| `Reise.Characters` | `PlayerPieceView`、`AffinitySystem` |
+| `Reise.Characters` | `PlayerPieceView`、`AffinitySystem`、`PointBuy`、`PointBuyView`、`PointBuyController`、`PlayerStats`、`StatRowView` |
 | `Reise.Narrative` | `ScrollNarratorView`、`ScrollNarratorController`、`ChatLogView`、`ScrollEntryView`、`EndingEvaluator` |
 | `Reise.Data` | `LaneDefinition`、`QuestDefinition`…（ScriptableObject） |
 
@@ -214,6 +217,12 @@ Demo 循環只用前 3 條。其餘 7 條已建好 `LaneDefinition` 資產（配
 | `TrialCompleted` | 銀盤 → 金盤 | `coinId` |
 | `TrialOverflowGameOver` | 第 4 枚要進已滿的銀盤 | — |
 
+### 開局設定
+
+| 事件 | 時機 | Payload |
+|---|---|---|
+| `PointBuyConfirmed` | 玩家鎖定 20 點分配 | `StatBlock` |
+
 ### 好感／陣營（Dev A 觸發）
 
 | 事件 | 時機 | Payload |
@@ -250,7 +259,8 @@ View **訂閱**；不要改托盤／回合／好感狀態。各功能資料夾�
 ## 輸入（Demo 預設）
 
 - **選任務：** 點 `QuestSlot`
-- **確認：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
+- **確認移動：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
+- **分配開局點數：** 每列 `StatRow` 的 `+` / `−`；剩餘 0 時按 `PointBuyPanel` 裡的確認
 - **推進旁白：** 點 `ScrollNarrator` 彈窗（跳過打字機，或繼續）
 - 拖放：Demo v1 **不做**，除非兩人都同意並更新本檔
 
