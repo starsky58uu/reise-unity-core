@@ -265,6 +265,10 @@ Demo 只需要這條主線。開場動畫（廢墟棋盤、卡利亞中箭、面
 2. 能不能重置／洗點？
 3. 成長的時機與幅度 —— 每完成一個試煉 +1？特定劇情點才給？
 
+**程式現況**
+
+`PointBuyPanel` 蓋在標題畫面下面。開始遊戲後玩家分配 **20 點**（Demo 單項下限 0、沒有上限；剩餘 0 才能按確認）。這個畫面可以重配，確認後不行。執行期狀態在 Systems 上的 `PlayerStats`，不寫進 ScriptableObject。選夥伴仍固定蕾雅，不在這一刀。確認後擲符石次數用玩家該項屬性；沒有 `PlayerStats` 的場景（BoardTest）仍退回 `quest.statThreshold`。
+
 #### 2. 選擇初始夥伴
 
 企劃已給 10 位同伴的數值，分成「初始登場」與「之後登場」兩組。
@@ -329,7 +333,7 @@ Demo 只需要這條主線。開場動畫（廢墟棋盤、卡利亞中箭、面
 
 **Demo 範圍**
 
-Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以先固定成蕾雅**，介面之後再補。點數分配則建議做 —— 它直接餵符石，不做的話符石那關會少一個變因。
+Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以先固定成蕾雅**，介面之後再補。點數分配已接上：標題 → `PointBuyPanel` → 棋盤。擲符石次數用分配後的屬性。
 
 ### 試煉硬幣
 
@@ -442,7 +446,7 @@ Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以�
 
 **程式現況**
 
-`ScrollNarratorView` 和 `ScrollNarratorController` 掛在 `Narrative/Prefabs/ScrollNarrator.prefab`，是彈窗。棋子落地後 `BoardController` 發 `ScrollNarrationStarted`。彈窗打字；若 `statThreshold > 0`，會先發 `RuneThrowStarted` **再**發 `ScrollNarrationFinished`，避免同一幀就把回合結束。`TurnController` 沒判定時在彈窗收合時結束回合，有判定時等 `DialogueChoicePicked`。`ChatLog` 放在黑檀木盒旁邊，這一刀是空的。
+`ScrollNarratorView` 和 `ScrollNarratorController` 掛在 `Narrative/Prefabs/ScrollNarrator.prefab`，是彈窗。棋子落地後 `BoardController` 發 `ScrollNarrationStarted`。彈窗打字；若 `statThreshold > 0`，會先發 `RuneThrowStarted` **再**發 `ScrollNarrationFinished`，避免同一幀就把回合結束。擲次在 `PlayerStats` 已確認時用玩家該項屬性，否則用 `quest.statThreshold`（BoardTest）。`TurnController` 沒判定時在彈窗收合時結束回合，有判定時等 `DialogueChoicePicked`。`ChatLog` 放在黑檀木盒旁邊，這一刀是空的。
 
 ### 命運符石（已鎖定：方案 C）
 
@@ -605,7 +609,7 @@ Placeholder 圖與假文本。循環跑通後再灌真文案。
 
 一次遊玩能跑完這些就算可玩：
 
-0. 開局：分配 20 點、選 1 位夥伴 → 手上有 2 顆棋子。
+0. 開局：分配 20 點（夥伴暫定蕾雅、選人 UI 之後再做）→ 進入棋盤。
 1. 看到 3 條線、格子、任務提示。
 2. **點一條賽道 → 卷軸給提示（不消耗回合）。**
 3. 把棋子放到賽道最下面 → 看到需求。**有幾顆派幾顆。**
@@ -646,6 +650,8 @@ Prefab **整塊面板**（或會生很多次的元件）。不要把選單裡只
 | `HourglassPanel` | 畫面 | 數字 + 之後的動畫。 |
 | `ScrollNarrator` | 畫面 | 彈窗打字機 + 開合。 |
 | `ChatLog` | 畫面 | 黑檀木盒旁的 HUD 紀錄；這一刀是空的。 |
+| `PointBuyPanel` | 畫面 | 標題後分配 20 點再進棋盤。確認按鈕在面板上。 |
+| `StatRow` | 可重用 | 每項屬性生成一列。 |
 | `DialoguePopup` | 畫面 | 擲符石 + 選項列表。 |
 | `ChoiceButton` | 可重用 | 從不重複符石結果生出來。 |
 | `ScrollEntry` | 可重用 | 生出來的 `ChatLog` 行。 |
@@ -664,7 +670,7 @@ Assets/_Project/
   Board/
   Trials/         硬幣、沙漏
   Runes/
-  Characters/     棋子、好感度
+  Characters/     棋子、好感、點數分配
   Narrative/      卷軸、對話、結局
   UI/Controls/    ChoiceButton 等可重用元件
   Data/           ScriptableObject

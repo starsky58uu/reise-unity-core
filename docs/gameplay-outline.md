@@ -265,6 +265,10 @@ Same budget as all ten companions (see the tables below), so the player and the 
 2. Can the player reset / respec?
 3. Growth timing and size — +1 per completed trial? only at specific story beats?
 
+**Code status**
+
+`PointBuyPanel` sits under the title screen. After New Game, the player spends **20 points** (demo floor 0, no per-stat cap; Confirm unlocks when remaining is 0). Reset is allowed on this screen only. Runtime lives in `PlayerStats` on Systems — not on a ScriptableObject. Companion pick is still hard-coded Reia and out of this slice. After confirm, rune throws use the player's value for `requiredStat`. Scenes without `PlayerStats` (BoardTest) still fall back to `quest.statThreshold`.
+
 #### 2. Pick a starting companion
 
 The designer has given stats for all 10 companions, split into "available at start" and "appears later".
@@ -329,7 +333,7 @@ This is also why "who you send changes what you meet" in *Board* holds up — yo
 
 **Demo scope**
 
-The demo only uses Reia's beat 1 as its real-text sample, so the companion pick **can be hard-coded to Reia** and the UI can come later. Point buy is worth building though — it feeds the runes directly, and without it the rune step loses a variable.
+The demo only uses Reia's beat 1 as its real-text sample, so the companion pick **can be hard-coded to Reia** and the UI can come later. Point buy is in: title → `PointBuyPanel` → board. Throws use the spent stats.
 
 ### Trial coins
 
@@ -442,7 +446,7 @@ Check-type quests may need two passages (setup before the check, wrap-up after t
 
 **Code status**
 
-`ScrollNarratorView` and `ScrollNarratorController` live on `Narrative/Prefabs/ScrollNarrator.prefab` as an overlay. After the piece lands, `BoardController` raises `ScrollNarrationStarted`. The overlay types; if `statThreshold > 0`, it raises `RuneThrowStarted` **before** `ScrollNarrationFinished` so the turn does not advance on the same frame. `TurnController` ends the turn on overlay close when there is no check, or on `DialogueChoicePicked` when there is. `ChatLog` sits beside the ebony box and is empty in this slice.
+`ScrollNarratorView` and `ScrollNarratorController` live on `Narrative/Prefabs/ScrollNarrator.prefab` as an overlay. After the piece lands, `BoardController` raises `ScrollNarrationStarted`. The overlay types; if `statThreshold > 0`, it raises `RuneThrowStarted` **before** `ScrollNarrationFinished` so the turn does not advance on the same frame. Throw count is the player's current value for `requiredStat` when `PlayerStats` has been confirmed; otherwise `quest.statThreshold` (BoardTest). `TurnController` ends the turn on overlay close when there is no check, or on `DialogueChoicePicked` when there is. `ChatLog` sits beside the ebony box and is empty in this slice.
 
 ### Fate runes (locked: scheme C)
 
@@ -605,7 +609,7 @@ Suggested starting affinity (must match the band table): Dongri/Lisi 40 (Neutral
 
 Playable when all of this works in one sitting:
 
-0. Setup: spend 20 points, pick 1 companion → you hold 2 pieces.
+0. Setup: spend 20 points (companion pick still hard-coded Reia) → the board unlocks.
 1. See 3 lanes with slots and quest hints.
 2. **Click a lane → the scroll shows the preview (costs no turn).**
 3. Drop pieces at the lane bottoms → see the requirement. **Send as many as you hold.**
@@ -646,6 +650,8 @@ Prefab a **whole panel** (or a control you spawn many times). Do not prefab the 
 | `HourglassPanel` | Screen | Number + later animation. |
 | `ScrollNarrator` | Screen | Overlay typewriter + open/close. |
 | `ChatLog` | Screen | HUD log beside the ebony box; empty for now. |
+| `PointBuyPanel` | Screen | Title → spend 20 points → board. Confirm lives on the panel. |
+| `StatRow` | Reusable | One spawned row per stat. |
 | `DialoguePopup` | Screen | Rune throw + choice list. |
 | `ChoiceButton` | Reusable | Spawned from unique rune results. |
 | `ScrollEntry` | Reusable | Spawned `ChatLog` line. |
@@ -664,7 +670,7 @@ Assets/_Project/
   Board/
   Trials/         coins, hourglass
   Runes/
-  Characters/     piece, affinity
+  Characters/     piece, affinity, point buy
   Narrative/      scroll, dialogue, endings
   UI/Controls/    ChoiceButton and other reused controls
   Data/           ScriptableObject assets

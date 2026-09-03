@@ -1,4 +1,5 @@
 using System.IO;
+using Reise.Characters;
 using Reise.Data;
 using Reise.Narrative;
 using TMPro;
@@ -268,7 +269,9 @@ namespace Reise.Editor
             overlay.name = "ScrollNarrator";
             Stretch(overlay.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
             overlay.GetComponent<ScrollNarratorView>()?.Hide();
-            AssignQuests(overlay.GetComponent<ScrollNarratorController>());
+            var controller = overlay.GetComponent<ScrollNarratorController>();
+            AssignQuests(controller);
+            AssignPlayerStats(controller);
 
             var popup = canvas.transform.Find("DialoguePopup");
             if (popup != null)
@@ -330,6 +333,16 @@ namespace Reise.Editor
             }
 
             so.ApplyModifiedPropertiesWithoutUndo();
+        }
+
+        static void AssignPlayerStats(ScrollNarratorController controller)
+        {
+            if (controller == null)
+            {
+                return;
+            }
+
+            Assign(controller, "playerStats", Object.FindFirstObjectByType<PlayerStats>());
         }
 
         static void DestroyChild(Transform parent, string childName)

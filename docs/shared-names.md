@@ -16,6 +16,7 @@ Gameplay context: [`gameplay-outline.md`](gameplay-outline.md).
 | `feature/trials` | Turn, hourglass, coin trays | Dev A |
 | `feature/runes` | Rune throw, dialogue popup | Either |
 | `feature/narrative` | Scroll, endings | Either |
+| `feature/characters` | Point buy, piece, affinity | Either |
 
 Never `dev-willy` / long-lived personal branches.
 
@@ -43,7 +44,7 @@ Assets/_Project/
   Board/             BoardPanel, lanes, slots, placement
   Trials/            HourglassPanel, CoinTraysPanel, coin rules
   Runes/             DialoguePopup, rune logic
-  Characters/        PlayerPiece, CharacterZone, affinity
+  Characters/        PlayerPiece, CharacterZone, affinity, point buy
   Narrative/         ScrollNarrator, endings
   UI/Controls/       ChoiceButton and other reused widgets
   Data/              ScriptableObject assets (.asset)
@@ -60,6 +61,8 @@ Assets/_Project/
 | `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | Per slot |
 | `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | No — one instance |
 | `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | No |
+| `PointBuyPanel` | `Characters/Prefabs/PointBuyPanel.prefab` | No — one instance |
+| `StatRow` | `UI/Controls/StatRow.prefab` | Yes — one per stat |
 | `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | No |
 | `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | Yes |
 | `HourglassPanel` | `Trials/Prefabs/HourglassPanel.prefab` | No |
@@ -69,7 +72,7 @@ Assets/_Project/
 | `ChatLog` | `Narrative/Prefabs/ChatLog.prefab` | No |
 | `ScrollEntry` | `UI/Controls/ScrollEntry.prefab` | Yes |
 
-Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm lives inside `BoardPanel`.
+Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm lives inside `BoardPanel` or `PointBuyPanel`.
 
 ---
 
@@ -77,11 +80,11 @@ Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm live
 
 | Namespace | Examples |
 |---|---|
-| `Reise.Core` | `GameEvents`, `StatType`, `AffinityLevel` |
+| `Reise.Core` | `GameEvents`, `StatType`, `StatBlock`, `AffinityLevel` |
 | `Reise.Board` | `BoardController`, `QuestSlotView`, `LaneTrackView` |
 | `Reise.Trials` | `TurnController`, `CoinTrayController`, `HourglassView` |
 | `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
-| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem` |
+| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `StatRowView` |
 | `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ScrollEntryView`, `EndingEvaluator` |
 | `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
 
@@ -214,6 +217,12 @@ Static C# events or a small bus in `Core/GameEvents.cs`. **Payload types in pare
 | `TrialCompleted` | Silver → gold | `coinId` |
 | `TrialOverflowGameOver` | 4th coin would enter full silver | — |
 
+### Character setup
+
+| Event | When | Payload |
+|---|---|---|
+| `PointBuyConfirmed` | Player locks the 20-point spend | `StatBlock` |
+
 ### Affinity / alignment (Dev A raises)
 
 | Event | When | Payload |
@@ -251,6 +260,7 @@ Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/se
 
 - **Select quest:** click `QuestSlot`
 - **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
+- **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0
 - **Advance narrator:** click the `ScrollNarrator` overlay (skip typewriter, or continue)
 - Drag-and-drop: **not** in demo v1 unless both devs agree here first
 
