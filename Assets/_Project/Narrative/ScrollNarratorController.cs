@@ -1,3 +1,4 @@
+using Reise.Characters;
 using Reise.Core;
 using Reise.Data;
 using UnityEngine;
@@ -12,6 +13,7 @@ namespace Reise.Narrative
     {
         [SerializeField] ScrollNarratorView view;
         [SerializeField] QuestDefinition[] quests;
+        [SerializeField] PlayerStats playerStats;
 
         bool busy;
 
@@ -50,11 +52,22 @@ namespace Reise.Narrative
         {
             if (quest != null && quest.statThreshold > 0)
             {
-                GameEvents.RaiseRuneThrowStarted(questId, quest.requiredStat, quest.statThreshold);
+                GameEvents.RaiseRuneThrowStarted(questId, quest.requiredStat, ResolveThrowCount(quest));
             }
 
             GameEvents.RaiseScrollNarrationFinished(questId);
             busy = false;
+        }
+
+        int ResolveThrowCount(QuestDefinition quest)
+        {
+            var stats = playerStats != null ? playerStats : FindFirstObjectByType<PlayerStats>();
+            if (stats != null && stats.HasConfirmed)
+            {
+                return stats.Get(quest.requiredStat);
+            }
+
+            return quest.statThreshold;
         }
 
         QuestDefinition FindQuest(string questId)
