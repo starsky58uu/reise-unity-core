@@ -17,6 +17,7 @@ Gameplay context: [`gameplay-outline.md`](gameplay-outline.md).
 | `feature/runes` | Rune throw, dialogue popup | Either |
 | `feature/narrative` | Scroll, endings | Either |
 | `feature/characters` | Point buy, piece, affinity | Either |
+| `feature/title` | Title screen scene | Either |
 
 Never `dev-willy` / long-lived personal branches.
 
@@ -26,13 +27,14 @@ Never `dev-willy` / long-lived personal branches.
 
 | Scene asset | Path | Purpose |
 |---|---|---|
+| `TitleScreen` | `Assets/Scenes/TitleScreen.unity` | Start menu. New Game loads `MainGame`. |
 | `MainGame` | `Assets/Scenes/MainGame.unity` | Shared integration scene. Thin — prefab instances only. Coordinate edits. |
 | `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B board playtest. Safe to change on `feature/board`. |
 | `RuneTest` | `Assets/Scenes/RuneTest.unity` | Rune / dialogue playtest. Safe on `feature/runes`. |
 
-Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
+Play the full loop from `TitleScreen`. Skip the menu by playing `MainGame` (starts at point buy). Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
 
-Do **not** add feature test scenes to Build Settings until they become real product scenes.
+`TitleScreen` and `MainGame` are product scenes (Build Settings, `TitleScreen` first). Do **not** add feature test scenes to Build Settings until they become real product scenes.
 
 ---
 
@@ -56,6 +58,7 @@ Assets/_Project/
 
 | Prefab name | Path (under `_Project`) | Spawns? |
 |---|---|---|
+| `TitleScreen` | `UI/Prefabs/TitleScreen.prefab` | No — one instance in `TitleScreen` scene |
 | `BoardPanel` | `Board/Prefabs/BoardPanel.prefab` | No — one instance |
 | `LaneTrack` | `Board/Prefabs/LaneTrack.prefab` | 3 in demo |
 | `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | Per slot |
@@ -86,6 +89,7 @@ Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm live
 | `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
 | `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `StatRowView` |
 | `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ScrollEntryView`, `EndingEvaluator` |
+| `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
 
 One public type per file. File name = type name.
@@ -258,6 +262,7 @@ Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/se
 
 ## Input (demo default)
 
+- **New game:** 開始遊戲 on `TitleScreen` loads `MainGame`
 - **Select quest:** click `QuestSlot`
 - **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
 - **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0
