@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71942873a469b8e4a9a68175e11a10b1, type: 3}
+  m_Name: Character_vianceir
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.CharacterDefinition
+  characterId: vianceir
+  displayName: "\u7DAD\u5B89\u8CFD\u5E0C\u723E"
+  race: "\u58AE\u5929\u4F7F"
+  portraitColor: {r: 0.67, g: 0.85, b: 0.51, a: 1}
+  themeSongId: 
+  initialAffinity: 0
+  initialAffinityLevel: 1
+  preferredLaneId: 
+  availableAtStart: 0
+  attack: 2
+  stamina: 3
+  agility: 3
+  wisdom: 6
+  intelligence: 6

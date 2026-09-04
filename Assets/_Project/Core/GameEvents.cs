@@ -20,6 +20,7 @@ namespace Reise.Core
 
         // Character setup
         public static event Action<StatBlock> PointBuyConfirmed;
+        public static event Action<string> CompanionPicked;
 
         // Characters / alignment
         public static event Action<string, int, AffinityLevel> AffinityChanged;
@@ -45,6 +46,7 @@ namespace Reise.Core
         public static void RaiseTrialOverflowGameOver() => TrialOverflowGameOver?.Invoke();
 
         public static void RaisePointBuyConfirmed(StatBlock stats) => PointBuyConfirmed?.Invoke(stats);
+        public static void RaiseCompanionPicked(string characterId) => CompanionPicked?.Invoke(characterId);
 
         public static void RaiseAffinityChanged(string characterId, int value, AffinityLevel level) =>
             AffinityChanged?.Invoke(characterId, value, level);
