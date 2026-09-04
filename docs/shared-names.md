@@ -18,7 +18,8 @@ Gameplay context: [`gameplay-outline.md`](gameplay-outline.md).
 | `feature/narrative` | Scroll, endings | Either |
 | `feature/characters` | Point buy, piece, affinity | Either |
 | `feature/title` | Title screen scene | Either |
-| `feature/character-setup` | CharacterSetup scene (point buy, later companion pick) | Either |
+| `feature/character-setup` | CharacterSetup scene (point buy) | Either |
+| `feature/companion-pick` | Starting companion pick on CharacterSetup | Either |
 
 Never `dev-willy` / long-lived personal branches.
 
@@ -29,12 +30,12 @@ Never `dev-willy` / long-lived personal branches.
 | Scene asset | Path | Purpose |
 |---|---|---|
 | `TitleScreen` | `Assets/Scenes/TitleScreen.unity` | Start menu. New Game loads `CharacterSetup`. |
-| `CharacterSetup` | `Assets/Scenes/CharacterSetup.unity` | Point buy now; companion pick later. Confirm loads `MainGame`. |
+| `CharacterSetup` | `Assets/Scenes/CharacterSetup.unity` | Point buy, then companion pick. Companion confirm loads `MainGame`. |
 | `MainGame` | `Assets/Scenes/MainGame.unity` | Shared integration scene. Thin — prefab instances only. Coordinate edits. |
 | `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B board playtest. Safe to change on `feature/board`. |
 | `RuneTest` | `Assets/Scenes/RuneTest.unity` | Rune / dialogue playtest. Safe on `feature/runes`. |
 
-Play the full loop from `TitleScreen`. Skip the menu by playing `CharacterSetup`. Skip menu and setup by playing `MainGame` (board; throws fall back to `quest.statThreshold` if stats were never confirmed). Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
+Play the full loop from `TitleScreen`. Skip the menu by playing `CharacterSetup`. Skip menu and setup by playing `MainGame` (board; throws fall back to `quest.statThreshold` if stats were never confirmed; companion pick is ignored until a piece is spawned). Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
 
 `TitleScreen`, `CharacterSetup`, and `MainGame` are product scenes (Build Settings, that order). Do **not** add feature test scenes to Build Settings until they become real product scenes.
 
@@ -67,6 +68,8 @@ Assets/_Project/
 | `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | No — one instance |
 | `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | No |
 | `PointBuyPanel` | `Characters/Prefabs/PointBuyPanel.prefab` | No — one instance in `CharacterSetup` scene |
+| `CompanionPickPanel` | `Characters/Prefabs/CompanionPickPanel.prefab` | No — one instance in `CharacterSetup` scene |
+| `CompanionCard` | `UI/Controls/CompanionCard.prefab` | Yes — one per starting companion |
 | `StatRow` | `UI/Controls/StatRow.prefab` | Yes — one per stat |
 | `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | No |
 | `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | Yes |
@@ -77,7 +80,7 @@ Assets/_Project/
 | `ChatLog` | `Narrative/Prefabs/ChatLog.prefab` | No |
 | `ScrollEntry` | `UI/Controls/ScrollEntry.prefab` | Yes |
 
-Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm lives inside `BoardPanel` or `PointBuyPanel`.
+Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm lives inside `BoardPanel`, `PointBuyPanel`, or `CompanionPickPanel`.
 
 ---
 
@@ -89,7 +92,7 @@ Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm live
 | `Reise.Board` | `BoardController`, `QuestSlotView`, `LaneTrackView` |
 | `Reise.Trials` | `TurnController`, `CoinTrayController`, `HourglassView` |
 | `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
-| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `PlayerStatMemory`, `StatRowView` |
+| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `PlayerStatMemory`, `StatRowView`, `CompanionRoster`, `CompanionInfo`, `CompanionPick`, `CompanionPickView`, `CompanionPickController`, `CompanionCardView`, `CompanionMemory` |
 | `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ScrollEntryView`, `EndingEvaluator` |
 | `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
@@ -181,7 +184,7 @@ The demo loop only uses the first 3. The other 7 have `LaneDefinition` assets al
 
 Coins enter play in the order above. **Demo silver tray capacity = 2** (`CoinTrays.DemoSilverCapacity`): the third coin arriving raises `TrialOverflowGameOver`. The full game uses 3.
 
-### Characters (5)
+### Characters (lane NPCs)
 
 | `characterId` | Start affinity (int) | `AffinityLevel` |
 |---|---|---|
@@ -190,6 +193,23 @@ Coins enter play in the order above. **Demo silver tray capacity = 2** (`CoinTra
 | `yvelin` | 60 | Familiar |
 | `kalia` | 20 | Acquaintance |
 | `masked_demon` | 0 | Stranger |
+
+### Companions (10)
+
+Stats live on `Character_<id>.asset`. Starting pick is **1 of the five** `availableAtStart` rows. Skipped companions still appear later — the pick is not an exclusive branch.
+
+| `characterId` | Display | Available at start | STR | CON | DEX | WIS | INT |
+|---|---|---|---|---|---|---|---|
+| `reia` | 蕾雅 | yes | 2 | 3 | 3 | 7 | 5 |
+| `astrope` | 阿斯特羅佩 | yes | 3 | 4 | 6 | 3 | 4 |
+| `valeria` | 瓦萊麗亞 | yes | 7 | 6 | 4 | 2 | 1 |
+| `daphne` | 達芙妮 | yes | 1 | 2 | 4 | 6 | 7 |
+| `hephaestus` | 海菲斯特 | yes | 6 | 7 | 3 | 1 | 3 |
+| `claire` | 克萊兒 | no | 1 | 1 | 3 | 7 | 8 |
+| `ferrier` | 斐利埃 | no | 2 | 2 | 6 | 3 | 7 |
+| `vianceir` | 維安賽希爾 | no | 2 | 3 | 3 | 6 | 6 |
+| `lan` | 藍 | no | 2 | 2 | 2 | 6 | 8 |
+| `ignis` | 伊格尼斯 | no | 8 | 6 | 3 | 1 | 2 |
 
 ### Endings (2)
 
@@ -228,6 +248,7 @@ Static C# events or a small bus in `Core/GameEvents.cs`. **Payload types in pare
 | Event | When | Payload |
 |---|---|---|
 | `PointBuyConfirmed` | Player locks the 20-point spend | `StatBlock` |
+| `CompanionPicked` | Player locks the starting companion | `characterId` |
 
 ### Affinity / alignment (Dev A raises)
 
@@ -267,7 +288,8 @@ Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/se
 - **New game:** 開始遊戲 on `TitleScreen` loads `CharacterSetup`
 - **Select quest:** click `QuestSlot`
 - **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
-- **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0 (loads `MainGame`)
+- **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0 (opens companion pick)
+- **Pick starting companion:** click a `CompanionCard`; `Confirm` inside `CompanionPickPanel` (loads `MainGame`)
 - **Advance narrator:** click the `ScrollNarrator` overlay (skip typewriter, or continue)
 - Drag-and-drop: **not** in demo v1 unless both devs agree here first
 

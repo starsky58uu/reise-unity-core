@@ -267,7 +267,7 @@ Same budget as all ten companions (see the tables below), so the player and the 
 
 **Code status**
 
-`PointBuyPanel` lives in its own `CharacterSetup` scene (companion pick will share that scene later). The title screen is its own `TitleScreen` scene; New Game loads `CharacterSetup`. Confirm on the panel loads `MainGame`. The player spends **20 points** (demo floor 0, no per-stat cap; Confirm unlocks when remaining is 0). Reset is allowed on this screen only. Confirmed values live in `PlayerStatMemory` so they survive the scene load; `PlayerStats` on MainGame Systems reads that memory — not a ScriptableObject. Companion pick is still hard-coded Reia and out of this slice. After confirm, rune throws use the player's value for `requiredStat`. Scenes without a confirmed spend (BoardTest, or Play `MainGame` directly) still fall back to `quest.statThreshold`.
+`PointBuyPanel` lives in `CharacterSetup`. Confirm opens `CompanionPickPanel` on the same scene (five starting companions). Companion confirm loads `MainGame`. The player spends **20 points** (demo floor 0, no per-stat cap; Confirm unlocks when remaining is 0). Reset is allowed on the point-buy screen only. Confirmed values live in `PlayerStatMemory` and the pick in `CompanionMemory` so they survive the scene load; `PlayerStats` on MainGame Systems reads the spend — not a ScriptableObject. The board does not spawn a companion piece yet. After point-buy confirm, rune throws use the player's value for `requiredStat`. Scenes without a confirmed spend (BoardTest, or Play `MainGame` directly) still fall back to `quest.statThreshold`.
 
 #### 2. Pick a starting companion
 
@@ -333,7 +333,7 @@ This is also why "who you send changes what you meet" in *Board* holds up — yo
 
 **Demo scope**
 
-The demo only uses Reia's beat 1 as its real-text sample, so the companion pick **can be hard-coded to Reia** and the UI can come later (on `CharacterSetup`). Point buy is in: `TitleScreen` → `CharacterSetup` / `PointBuyPanel` → `MainGame`. Throws use the spent stats.
+The demo only uses Reia's beat 1 as its real-text sample. Companion pick is in: `TitleScreen` → `CharacterSetup` / `PointBuyPanel` → `CompanionPickPanel` (1 of 5) → `MainGame`. The pick is remembered; spawning the companion piece is a later slice. Throws use the spent stats.
 
 ### Trial coins
 
@@ -588,7 +588,7 @@ Placeholder art and fake copy. Real text after the loop works.
 | Characters | 6 | Dongri, Lisi, Yvelin, Kalia, Masked Demon, **Reia** |
 | Endings | 2 | Coronation (gold Crown + good) / Collapse (silver overflow) |
 | Starting points | 20 | Same as all ten companions |
-| Companion choices | 1 of 5 | Demo may hard-code Reia |
+| Companion choices | 1 of 5 | UI on `CharacterSetup`; pick remembered, piece not spawned yet |
 | Pieces | 2 | Player + companion, to exercise multi-piece dispatch |
 
 Suggested quests (all fake titles):
@@ -609,7 +609,7 @@ Suggested starting affinity (must match the band table): Dongri/Lisi 40 (Neutral
 
 Playable when all of this works in one sitting:
 
-0. Setup: spend 20 points (companion pick still hard-coded Reia) → the board unlocks.
+0. Setup: spend 20 points → pick 1 of 5 starting companions → the board unlocks.
 1. See 3 lanes with slots and quest hints.
 2. **Click a lane → the scroll shows the preview (costs no turn).**
 3. Drop pieces at the lane bottoms → see the requirement. **Send as many as you hold.**
@@ -632,7 +632,7 @@ This is a **small-game demo**, not a framework. Prefer thin scenes, fat prefabs,
 
 `MainGame.unity` should mostly **place prefabs and wire references**. Do not build the whole HUD as loose objects in the scene — two people editing that scene will fight Git.
 
-The start menu is a separate product scene (`TitleScreen`). Point buy (and later companion pick) is another (`CharacterSetup`). New Game **replaces** TitleScreen with CharacterSetup; Confirm **replaces** CharacterSetup with MainGame (not additive). Skip additive gameplay scenes until `MainGame` actually hurts.
+The start menu is a separate product scene (`TitleScreen`). Point buy and companion pick share `CharacterSetup`. New Game **replaces** TitleScreen with CharacterSetup; companion Confirm **replaces** CharacterSetup with MainGame (not additive). Skip additive gameplay scenes until `MainGame` actually hurts.
 
 Opening cinematic (later): a VideoPlayer clip, then the title, then `CharacterSetup`, then `MainGame`. Demo: skip the clip. Do **not** video the hourglass, coins, scroll, piece moves, or rune throws — those follow game state.
 
@@ -650,9 +650,11 @@ Prefab a **whole panel** (or a control you spawn many times). Do not prefab the 
 | `HourglassPanel` | Screen | Number + later animation. |
 | `ScrollNarrator` | Screen | Overlay typewriter + open/close. |
 | `ChatLog` | Screen | HUD log beside the ebony box; empty for now. |
-| `PointBuyPanel` | Screen | Own `CharacterSetup` scene: spend 20 points → `MainGame`. Companion pick later on this scene. Confirm lives on the panel. |
+| `PointBuyPanel` | Screen | Own `CharacterSetup` scene: spend 20 points → companion pick. Confirm lives on the panel. |
+| `CompanionPickPanel` | Screen | Same `CharacterSetup` scene, after point buy: pick 1 of 5 → `MainGame`. Confirm lives on the panel. |
 | `TitleScreen` | Screen | Own scene. New Game loads `CharacterSetup`. |
 | `StatRow` | Reusable | One spawned row per stat. |
+| `CompanionCard` | Reusable | One spawned card per starting companion. |
 | `DialoguePopup` | Screen | Rune throw + choice list. |
 | `ChoiceButton` | Reusable | Spawned from unique rune results. |
 | `ScrollEntry` | Reusable | Spawned `ChatLog` line. |

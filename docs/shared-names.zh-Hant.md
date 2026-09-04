@@ -18,7 +18,8 @@
 | `feature/narrative` | 卷軸、結局 | 任一 |
 | `feature/characters` | 點數分配、棋子、好感 | 任一 |
 | `feature/title` | 開始畫面場景 | 任一 |
-| `feature/character-setup` | CharacterSetup 場景（點數分配，之後選夥伴） | 任一 |
+| `feature/character-setup` | CharacterSetup 場景（點數分配） | 任一 |
+| `feature/companion-pick` | CharacterSetup 上的開局選夥伴 | 任一 |
 
 不要用 `dev-willy` 這類長期個人分支。
 
@@ -29,7 +30,7 @@
 | 場景 | 路徑 | 用途 |
 |---|---|---|
 | `TitleScreen` | `Assets/Scenes/TitleScreen.unity` | 開始選單。開始遊戲會載入 `CharacterSetup`。 |
-| `CharacterSetup` | `Assets/Scenes/CharacterSetup.unity` | 現在是點數分配；之後放選夥伴。確認後載入 `MainGame`。 |
+| `CharacterSetup` | `Assets/Scenes/CharacterSetup.unity` | 點數分配，然後選夥伴。夥伴確認後載入 `MainGame`。 |
 | `MainGame` | `Assets/Scenes/MainGame.unity` | 共用整合場景。保持薄 — 只放 Prefab。改動要協調。 |
 | `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B 棋盤試玩。可在 `feature/board` 上安心改。 |
 | `RuneTest` | `Assets/Scenes/RuneTest.unity` | 符石／對話試玩。可在 `feature/runes` 上安心改。 |
@@ -67,6 +68,8 @@ Assets/_Project/
 | `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | 否 — 一個實例 |
 | `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | 否 |
 | `PointBuyPanel` | `Characters/Prefabs/PointBuyPanel.prefab` | 否 — `CharacterSetup` 場景裡一個實例 |
+| `CompanionPickPanel` | `Characters/Prefabs/CompanionPickPanel.prefab` | 否 — `CharacterSetup` 場景裡一個實例 |
+| `CompanionCard` | `UI/Controls/CompanionCard.prefab` | 是 — 每位開局同伴一張 |
 | `StatRow` | `UI/Controls/StatRow.prefab` | 是 — 每項屬性一列 |
 | `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | 否 |
 | `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | 是 |
@@ -77,7 +80,7 @@ Assets/_Project/
 | `ChatLog` | `Narrative/Prefabs/ChatLog.prefab` | 否 |
 | `ScrollEntry` | `UI/Controls/ScrollEntry.prefab` | 是 |
 
-**不要** 建 `PlayButton.prefab`、`ConfirmButton.prefab`。確認按鈕放在 `BoardPanel` 或 `PointBuyPanel` 裡。
+**不要** 建 `PlayButton.prefab`、`ConfirmButton.prefab`。確認按鈕放在 `BoardPanel`、`PointBuyPanel` 或 `CompanionPickPanel` 裡。
 
 ---
 
@@ -89,7 +92,7 @@ Assets/_Project/
 | `Reise.Board` | `BoardController`、`QuestSlotView`、`LaneTrackView` |
 | `Reise.Trials` | `TurnController`、`CoinTrayController`、`HourglassView` |
 | `Reise.Runes` | `RuneThrowController`、`DialoguePopupView` |
-| `Reise.Characters` | `PlayerPieceView`、`AffinitySystem`、`PointBuy`、`PointBuyView`、`PointBuyController`、`PlayerStats`、`PlayerStatMemory`、`StatRowView` |
+| `Reise.Characters` | `PlayerPieceView`、`AffinitySystem`、`PointBuy`、`PointBuyView`、`PointBuyController`、`PlayerStats`、`PlayerStatMemory`、`StatRowView`、`CompanionRoster`、`CompanionInfo`、`CompanionPick`、`CompanionPickView`、`CompanionPickController`、`CompanionCardView`、`CompanionMemory` |
 | `Reise.Narrative` | `ScrollNarratorView`、`ScrollNarratorController`、`ChatLogView`、`ScrollEntryView`、`EndingEvaluator` |
 | `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`、`QuestDefinition`…（ScriptableObject） |
@@ -181,7 +184,7 @@ Demo 循環只用前 3 條。其餘 7 條已建好 `LaneDefinition` 資產（配
 
 進場順序＝上表順序。**Demo 銀盤容量 = 2**（`CoinTrays.DemoSilverCapacity`）：第 3 枚硬幣要進場時 `TrialOverflowGameOver`。完整遊戲為 3。
 
-### 角色（5）
+### 角色（線上 NPC）
 
 | `characterId` | 起始好感 | `AffinityLevel` |
 |---|---|---|
@@ -190,6 +193,23 @@ Demo 循環只用前 3 條。其餘 7 條已建好 `LaneDefinition` 資產（配
 | `yvelin` | 60 | Familiar |
 | `kalia` | 20 | Acquaintance |
 | `masked_demon` | 0 | Stranger |
+
+### 同伴（10）
+
+屬性寫在 `Character_<id>.asset`。開局從五位 `availableAtStart` **選 1**。沒選到的之後還會遇見 — 不是互斥分歧。
+
+| `characterId` | 顯示名 | 開局可選 | STR | CON | DEX | WIS | INT |
+|---|---|---|---|---|---|---|---|
+| `reia` | 蕾雅 | 是 | 2 | 3 | 3 | 7 | 5 |
+| `astrope` | 阿斯特羅佩 | 是 | 3 | 4 | 6 | 3 | 4 |
+| `valeria` | 瓦萊麗亞 | 是 | 7 | 6 | 4 | 2 | 1 |
+| `daphne` | 達芙妮 | 是 | 1 | 2 | 4 | 6 | 7 |
+| `hephaestus` | 海菲斯特 | 是 | 6 | 7 | 3 | 1 | 3 |
+| `claire` | 克萊兒 | 否 | 1 | 1 | 3 | 7 | 8 |
+| `ferrier` | 斐利埃 | 否 | 2 | 2 | 6 | 3 | 7 |
+| `vianceir` | 維安賽希爾 | 否 | 2 | 3 | 3 | 6 | 6 |
+| `lan` | 藍 | 否 | 2 | 2 | 2 | 6 | 8 |
+| `ignis` | 伊格尼斯 | 否 | 8 | 6 | 3 | 1 | 2 |
 
 ### 結局（2）
 
@@ -228,6 +248,7 @@ Demo 循環只用前 3 條。其餘 7 條已建好 `LaneDefinition` 資產（配
 | 事件 | 時機 | Payload |
 |---|---|---|
 | `PointBuyConfirmed` | 玩家鎖定 20 點分配 | `StatBlock` |
+| `CompanionPicked` | 玩家鎖定開局同伴 | `characterId` |
 
 ### 好感／陣營（Dev A 觸發）
 
@@ -267,7 +288,8 @@ View **訂閱**；不要改托盤／回合／好感狀態。各功能資料夾�
 - **開始遊戲：** `TitleScreen` 的開始遊戲會載入 `CharacterSetup`
 - **選任務：** 點 `QuestSlot`
 - **確認移動：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
-- **分配開局點數：** 每列 `StatRow` 的 `+` / `−`；剩餘 0 時按 `PointBuyPanel` 裡的確認（載入 `MainGame`）
+- **分配開局點數：** 每列 `StatRow` 的 `+` / `−`；剩餘 0 時按 `PointBuyPanel` 裡的確認（進入選夥伴）
+- **選開局同伴：** 點 `CompanionCard`；按 `CompanionPickPanel` 裡的確認（載入 `MainGame`）
 - **推進旁白：** 點 `ScrollNarrator` 彈窗（跳過打字機，或繼續）
 - 拖放：Demo v1 **不做**，除非兩人都同意並更新本檔
 
