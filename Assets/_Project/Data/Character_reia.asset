@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 71942873a469b8e4a9a68175e11a10b1, type: 3}
+  m_Name: Character_reia
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.CharacterDefinition
+  characterId: reia
+  displayName: "\u857E\u96C5"
+  race: "\u89C0\u661F\u8005"
+  portraitColor: {r: 0.51, g: 0.85, b: 0.622, a: 1}
+  themeSongId: 
+  initialAffinity: 40
+  initialAffinityLevel: 3
+  preferredLaneId: 
+  availableAtStart: 1
+  attack: 2
+  stamina: 3
+  agility: 3
+  wisdom: 7
+  intelligence: 5

@@ -15,7 +15,7 @@ namespace Reise.Editor
 {
     /// <summary>
     /// Builds PointBuyPanel + StatRow and places them in CharacterSetup.
-    /// Companion pick UI will share that scene later.
+    /// Also wires CompanionPickPanel (inactive until point buy confirms).
     /// </summary>
     public static class ReisePointBuySetup
     {
@@ -38,6 +38,8 @@ namespace Reise.Editor
         public static void SetupAll()
         {
             BuildPrefabs();
+            ReiseCompanionSetup.BuildPrefabs();
+            ReiseCompanionSetup.CreateAssets();
             RemoveFromMainGame();
             EnsurePlayerStatsOnMainGame();
             WireIntoCharacterSetup();
@@ -91,10 +93,14 @@ namespace Reise.Editor
             Stretch(panel.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
             panel.transform.SetAsLastSibling();
 
+            ReiseCompanionSetup.BuildPrefabs();
+            ReiseCompanionSetup.CreateAssets();
+            ReiseCompanionSetup.WireIntoCanvas(canvas, panel);
+
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, CharacterSetupScenePath);
             ReiseBuildSettings.EnsureProductScenes();
-            Debug.Log($"[Reise] PointBuyPanel 已放進 {CharacterSetupScenePath}。確認後會載入 MainGame。");
+            Debug.Log($"[Reise] PointBuyPanel + CompanionPickPanel 已放進 {CharacterSetupScenePath}。確認夥伴後會載入 MainGame。");
         }
 
         [MenuItem("Reise/Characters/Remove Point Buy from MainGame")]
@@ -298,7 +304,7 @@ namespace Reise.Editor
             remaining.gameObject.AddComponent<LayoutElement>().preferredHeight = 36f;
 
             var hint = CreateTmp(panel.transform, "Hint", font, 20f, HintColor, TextAlignmentOptions.Center);
-            hint.text = "把 20 點分配完才能開始。確認後不能重配。";
+            hint.text = "把 20 點分配完才能選夥伴。確認後不能重配。";
             hint.gameObject.AddComponent<LayoutElement>().preferredHeight = 32f;
 
             var rows = new GameObject("Rows", typeof(RectTransform), typeof(VerticalLayoutGroup));
