@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: yvelin
   displayName: 伊芳琺
-  themeColor: {r: 0.55, g: 0.68, b: 0.82, a: 1}
+  themeColor: {r: 0.331, g: 0.384, b: 0.440, a: 1}
   guildAnalog: 俄佐立 Azorius
   slotCount: 2
   relatedCharacterId: yvelin

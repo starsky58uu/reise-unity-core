@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: lords
   displayName: 領主之國
-  themeColor: {r: 0.4, g: 0.62, b: 0.38, a: 1}
+  themeColor: {r: 0.321, g: 0.438, b: 0.311, a: 1}
   guildAnalog: 瑟雷尼亞 Selesnya
   slotCount: 2
   relatedCharacterId: 

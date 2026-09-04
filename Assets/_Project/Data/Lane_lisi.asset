@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: lisi
   displayName: 黎斯
-  themeColor: {r: 0.75, g: 0.35, b: 0.25, a: 1}
+  themeColor: {r: 0.440, g: 0.292, b: 0.255, a: 1}
   guildAnalog: 波洛斯 Boros
   slotCount: 2
   relatedCharacterId: lisi

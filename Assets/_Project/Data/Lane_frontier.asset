@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: frontier
   displayName: 邊際
-  themeColor: {r: 0.45, g: 0.55, b: 0.2, a: 1}
+  themeColor: {r: 0.364, g: 0.414, b: 0.240, a: 1}
   guildAnalog: 古魯 Gruul
   slotCount: 2
   relatedCharacterId: 
