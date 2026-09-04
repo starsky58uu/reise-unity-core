@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: alchemy
   displayName: 煌金學院
-  themeColor: {r: 0.2, g: 0.58, b: 0.58, a: 1}
+  themeColor: {r: 0.246, g: 0.424, b: 0.424, a: 1}
   guildAnalog: 伊捷／析米克 Izzet/Simic
   slotCount: 2
   relatedCharacterId: 

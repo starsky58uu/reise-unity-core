@@ -153,6 +153,7 @@ GameObject:
   - component: {fileID: 4926662833757073094}
   - component: {fileID: 9011437294700708062}
   - component: {fileID: 3357809414081973588}
+  - component: {fileID: 6244311558582857183}
   m_Layer: 0
   m_Name: BoardPanel
   m_TagString: Untagged
@@ -203,7 +204,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.08, g: 0.08, b: 0.1, a: 0.35}
+  m_Color: {r: 0.18, g: 0.14, b: 0.1, a: 0.55}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -247,6 +248,18 @@ MonoBehaviour:
   laneRoot: {fileID: 7495904314248152635}
   confirmButton: {fileID: 1321121041834369348}
   playerPiece: {fileID: 4098267708698157844}
+--- !u!114 &6244311558582857183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5330192623528766424}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4258fdea4193b4d4caa59afbc7fa13b2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Board.BoardEventLogger
 --- !u!1 &7767669951702603634
 GameObject:
   m_ObjectHideFlags: 0
@@ -307,7 +320,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
   m_Material: {fileID: 0}
-  m_Color: {r: 0.2, g: 0.55, b: 0.3, a: 1}
+  m_Color: {r: 0.285, g: 0.492, b: 0.344, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -459,6 +472,18 @@ PrefabInstance:
     - target: {fileID: 5191189964742162156, guid: 5362f41a647bf424987174fc87904639, type: 3}
       propertyPath: m_Name
       value: PlayerPiece
+      objectReference: {fileID: 0}
+    - target: {fileID: 9048684292103342558, guid: 5362f41a647bf424987174fc87904639, type: 3}
+      propertyPath: m_Color.b
+      value: 0.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 9048684292103342558, guid: 5362f41a647bf424987174fc87904639, type: 3}
+      propertyPath: m_Color.g
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 9048684292103342558, guid: 5362f41a647bf424987174fc87904639, type: 3}
+      propertyPath: m_Color.r
+      value: 0.74
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

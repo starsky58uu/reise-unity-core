@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: dongri
   displayName: 冬日
-  themeColor: {r: 0.42, g: 0.36, b: 0.20, a: 1}
+  themeColor: {r: 0.368, g: 0.329, b: 0.223, a: 1}
   guildAnalog: 歐佐夫 Orzhov
   slotCount: 2
   relatedCharacterId: dongri

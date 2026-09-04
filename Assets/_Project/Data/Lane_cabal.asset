@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: cabal
   displayName: 魔術集會
-  themeColor: {r: 0.18, g: 0.24, b: 0.4, a: 1}
+  themeColor: {r: 0.212, g: 0.253, b: 0.361, a: 1}
   guildAnalog: 底密爾 Dimir
   slotCount: 2
   relatedCharacterId: 

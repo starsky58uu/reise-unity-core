@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.LaneDefinition
   laneId: blackmarket
   displayName: 黑市／酒館
-  themeColor: {r: 0.42, g: 0.16, b: 0.22, a: 1}
+  themeColor: {r: 0.368, g: 0.213, b: 0.249, a: 1}
   guildAnalog: 拉鑫司／葠加理 Rakdos/Golgari
   slotCount: 2
   relatedCharacterId: 
