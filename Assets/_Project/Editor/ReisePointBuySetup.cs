@@ -5,12 +5,17 @@ using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
+#if ENABLE_INPUT_SYSTEM
+using UnityEngine.InputSystem.UI;
+#endif
 
 namespace Reise.Editor
 {
     /// <summary>
-    /// Builds PointBuyPanel + StatRow and wires them as the top overlay in MainGame.
+    /// Builds PointBuyPanel + StatRow and places them in CharacterSetup.
+    /// Companion pick UI will share that scene later.
     /// </summary>
     public static class ReisePointBuySetup
     {
@@ -19,6 +24,7 @@ namespace Reise.Editor
         const string PanelPath = PrefabDir + "/PointBuyPanel.prefab";
         const string RowPath = ControlsDir + "/StatRow.prefab";
         const string FontAssetPath = "Assets/_Project/UI/Fonts/NotoSansTC-VariableFont_wght SDF.asset";
+        const string CharacterSetupScenePath = "Assets/Scenes/CharacterSetup.unity";
         const string MainGameScenePath = "Assets/Scenes/MainGame.unity";
 
         static readonly Color OverlayBackdrop = new Color(0f, 0f, 0f, 0.62f);
@@ -28,11 +34,14 @@ namespace Reise.Editor
         static readonly Color BodyColor = new Color(0.96f, 0.90f, 0.78f, 1f);
         static readonly Color HintColor = new Color(0.78f, 0.70f, 0.52f, 1f);
 
-        [MenuItem("Reise/Characters/Setup All (Prefabs + MainGame)")]
+        [MenuItem("Reise/Characters/Setup All")]
         public static void SetupAll()
         {
             BuildPrefabs();
-            WireIntoMainGame();
+            RemoveFromMainGame();
+            EnsurePlayerStatsOnMainGame();
+            WireIntoCharacterSetup();
+            ReiseBuildSettings.EnsureProductScenes();
         }
 
         [MenuItem("Reise/Characters/Build Point Buy Prefabs")]
@@ -54,15 +63,9 @@ namespace Reise.Editor
             Debug.Log("[Reise] PointBuyPanel + StatRow prefabs built.");
         }
 
-        [MenuItem("Reise/Characters/Wire into MainGame")]
-        public static void WireIntoMainGame()
+        [MenuItem("Reise/Characters/Wire into CharacterSetup")]
+        public static void WireIntoCharacterSetup()
         {
-            if (!File.Exists(MainGameScenePath))
-            {
-                Debug.LogError($"[Reise] 找不到場景：{MainGameScenePath}");
-                return;
-            }
-
             var panelPrefab = AssetDatabase.LoadAssetAtPath<GameObject>(PanelPath);
             if (panelPrefab == null)
             {
@@ -76,16 +79,65 @@ namespace Reise.Editor
                 return;
             }
 
+            var scene = OpenOrCreateCharacterSetupScene();
+            var canvas = EnsureCanvasAndEventSystem();
+            canvas.additionalShaderChannels |= AdditionalCanvasShaderChannels.TexCoord1;
+            EnsureMainCamera();
+
+            DestroyChild(canvas.transform, "PointBuyPanel");
+
+            var panel = (GameObject)PrefabUtility.InstantiatePrefab(panelPrefab, canvas.transform);
+            panel.name = "PointBuyPanel";
+            Stretch(panel.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
+            panel.transform.SetAsLastSibling();
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene, CharacterSetupScenePath);
+            ReiseBuildSettings.EnsureProductScenes();
+            Debug.Log($"[Reise] PointBuyPanel 已放進 {CharacterSetupScenePath}。確認後會載入 MainGame。");
+        }
+
+        [MenuItem("Reise/Characters/Remove Point Buy from MainGame")]
+        public static void RemoveFromMainGame()
+        {
+            if (!File.Exists(MainGameScenePath))
+            {
+                return;
+            }
+
+            if (EditorApplication.isPlaying)
+            {
+                Debug.LogError("[Reise] 先離開 Play Mode 再改 MainGame。");
+                return;
+            }
+
             var scene = EditorSceneManager.OpenScene(MainGameScenePath);
             var canvas = Object.FindFirstObjectByType<Canvas>();
             if (canvas == null)
             {
-                Debug.LogError($"[Reise] {MainGameScenePath} has no Canvas.");
                 return;
             }
 
-            canvas.additionalShaderChannels |= AdditionalCanvasShaderChannels.TexCoord1;
+            var existing = canvas.transform.Find("PointBuyPanel");
+            if (existing == null)
+            {
+                return;
+            }
 
+            Object.DestroyImmediate(existing.gameObject);
+            EditorSceneManager.MarkSceneDirty(scene);
+            EditorSceneManager.SaveScene(scene);
+            Debug.Log("[Reise] 已從 MainGame 拿掉 PointBuyPanel。直接 Play MainGame 會跳過開局設定。");
+        }
+
+        static void EnsurePlayerStatsOnMainGame()
+        {
+            if (!File.Exists(MainGameScenePath) || EditorApplication.isPlaying)
+            {
+                return;
+            }
+
+            var scene = EditorSceneManager.OpenScene(MainGameScenePath);
             var systems = GameObject.Find("Systems");
             if (systems == null)
             {
@@ -98,13 +150,6 @@ namespace Reise.Editor
                 systems.AddComponent<PlayerStats>();
             }
 
-            DestroyChild(canvas.transform, "PointBuyPanel");
-
-            var panel = (GameObject)PrefabUtility.InstantiatePrefab(panelPrefab, canvas.transform);
-            panel.name = "PointBuyPanel";
-            Stretch(panel.GetComponent<RectTransform>(), Vector2.zero, Vector2.zero);
-            panel.transform.SetAsLastSibling();
-
             var narrator = Object.FindFirstObjectByType<ScrollNarratorController>();
             if (narrator != null)
             {
@@ -113,7 +158,63 @@ namespace Reise.Editor
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[Reise] PointBuyPanel wired into MainGame (covers the board until confirm).");
+        }
+
+        static UnityEngine.SceneManagement.Scene OpenOrCreateCharacterSetupScene()
+        {
+            if (File.Exists(CharacterSetupScenePath))
+            {
+                return EditorSceneManager.OpenScene(CharacterSetupScenePath);
+            }
+
+            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
+            EditorSceneManager.SaveScene(scene, CharacterSetupScenePath);
+            return EditorSceneManager.OpenScene(CharacterSetupScenePath);
+        }
+
+        static void EnsureMainCamera()
+        {
+            if (Object.FindFirstObjectByType<Camera>() != null)
+            {
+                return;
+            }
+
+            var cameraGo = new GameObject("Main Camera", typeof(Camera), typeof(AudioListener));
+            cameraGo.tag = "MainCamera";
+            cameraGo.transform.position = new Vector3(0f, 0f, -10f);
+            var camera = cameraGo.GetComponent<Camera>();
+            camera.orthographic = true;
+            camera.orthographicSize = 5f;
+            camera.clearFlags = CameraClearFlags.SolidColor;
+            camera.backgroundColor = new Color(0.05f, 0.07f, 0.08f, 1f);
+        }
+
+        static Canvas EnsureCanvasAndEventSystem()
+        {
+            if (Object.FindFirstObjectByType<EventSystem>() == null)
+            {
+                new GameObject("EventSystem", typeof(EventSystem),
+#if ENABLE_INPUT_SYSTEM
+                    typeof(InputSystemUIInputModule));
+#else
+                    typeof(StandaloneInputModule));
+#endif
+            }
+
+            var canvas = Object.FindFirstObjectByType<Canvas>();
+            if (canvas != null)
+            {
+                return canvas;
+            }
+
+            var canvasGo = new GameObject("Canvas", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
+            canvas = canvasGo.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            var scaler = canvasGo.GetComponent<CanvasScaler>();
+            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+            scaler.referenceResolution = new Vector2(1920f, 1080f);
+            scaler.matchWidthOrHeight = 0.5f;
+            return canvas;
         }
 
         static StatRowView BuildRowPrefab(TMP_FontAsset font)

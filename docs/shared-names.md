@@ -18,6 +18,7 @@ Gameplay context: [`gameplay-outline.md`](gameplay-outline.md).
 | `feature/narrative` | Scroll, endings | Either |
 | `feature/characters` | Point buy, piece, affinity | Either |
 | `feature/title` | Title screen scene | Either |
+| `feature/character-setup` | CharacterSetup scene (point buy, later companion pick) | Either |
 
 Never `dev-willy` / long-lived personal branches.
 
@@ -27,14 +28,15 @@ Never `dev-willy` / long-lived personal branches.
 
 | Scene asset | Path | Purpose |
 |---|---|---|
-| `TitleScreen` | `Assets/Scenes/TitleScreen.unity` | Start menu. New Game loads `MainGame`. |
+| `TitleScreen` | `Assets/Scenes/TitleScreen.unity` | Start menu. New Game loads `CharacterSetup`. |
+| `CharacterSetup` | `Assets/Scenes/CharacterSetup.unity` | Point buy now; companion pick later. Confirm loads `MainGame`. |
 | `MainGame` | `Assets/Scenes/MainGame.unity` | Shared integration scene. Thin — prefab instances only. Coordinate edits. |
 | `BoardTest` | `Assets/Scenes/BoardTest.unity` | Dev B board playtest. Safe to change on `feature/board`. |
 | `RuneTest` | `Assets/Scenes/RuneTest.unity` | Rune / dialogue playtest. Safe on `feature/runes`. |
 
-Play the full loop from `TitleScreen`. Skip the menu by playing `MainGame` (starts at point buy). Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
+Play the full loop from `TitleScreen`. Skip the menu by playing `CharacterSetup`. Skip menu and setup by playing `MainGame` (board; throws fall back to `quest.statThreshold` if stats were never confirmed). Play board work in `BoardTest`, runes in `RuneTest`. Wire panels into `MainGame` only when integrating slices (separate PR / owned by whoever does scene integration that week).
 
-`TitleScreen` and `MainGame` are product scenes (Build Settings, `TitleScreen` first). Do **not** add feature test scenes to Build Settings until they become real product scenes.
+`TitleScreen`, `CharacterSetup`, and `MainGame` are product scenes (Build Settings, that order). Do **not** add feature test scenes to Build Settings until they become real product scenes.
 
 ---
 
@@ -64,7 +66,7 @@ Assets/_Project/
 | `QuestSlot` | `Board/Prefabs/QuestSlot.prefab` | Per slot |
 | `PlayerPiece` | `Characters/Prefabs/PlayerPiece.prefab` | No — one instance |
 | `CharacterZone` | `Characters/Prefabs/CharacterZone.prefab` | No |
-| `PointBuyPanel` | `Characters/Prefabs/PointBuyPanel.prefab` | No — one instance |
+| `PointBuyPanel` | `Characters/Prefabs/PointBuyPanel.prefab` | No — one instance in `CharacterSetup` scene |
 | `StatRow` | `UI/Controls/StatRow.prefab` | Yes — one per stat |
 | `CoinTraysPanel` | `Trials/Prefabs/CoinTraysPanel.prefab` | No |
 | `TrialCoin` | `Trials/Prefabs/TrialCoin.prefab` | Yes |
@@ -87,7 +89,7 @@ Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm live
 | `Reise.Board` | `BoardController`, `QuestSlotView`, `LaneTrackView` |
 | `Reise.Trials` | `TurnController`, `CoinTrayController`, `HourglassView` |
 | `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
-| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `StatRowView` |
+| `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `PlayerStatMemory`, `StatRowView` |
 | `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ScrollEntryView`, `EndingEvaluator` |
 | `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
@@ -262,10 +264,10 @@ Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/se
 
 ## Input (demo default)
 
-- **New game:** 開始遊戲 on `TitleScreen` loads `MainGame`
+- **New game:** 開始遊戲 on `TitleScreen` loads `CharacterSetup`
 - **Select quest:** click `QuestSlot`
 - **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
-- **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0
+- **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0 (loads `MainGame`)
 - **Advance narrator:** click the `ScrollNarrator` overlay (skip typewriter, or continue)
 - Drag-and-drop: **not** in demo v1 unless both devs agree here first
 

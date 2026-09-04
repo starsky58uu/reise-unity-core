@@ -1,4 +1,3 @@
-using System.Collections.Generic;
 using System.IO;
 using Reise.UI;
 using TMPro;
@@ -15,7 +14,7 @@ namespace Reise.Editor
 {
     /// <summary>
     /// Builds TitleScreen.prefab from Start.png and places it in its own TitleScreen scene.
-    /// New Game loads MainGame. The menu sits inside the yellow circle painted in the art.
+    /// New Game loads CharacterSetup. The menu sits inside the yellow circle painted in the art.
     /// </summary>
     public static class ReiseTitleSetup
     {
@@ -40,7 +39,7 @@ namespace Reise.Editor
             BuildPrefab();
             RemoveTitleFromMainGame();
             WireIntoTitleScene();
-            EnsureBuildSettings();
+            ReiseBuildSettings.EnsureProductScenes();
         }
 
         [MenuItem("Reise/UI/Build Title Screen Prefab")]
@@ -144,8 +143,8 @@ namespace Reise.Editor
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, TitleScenePath);
-            EnsureBuildSettings();
-            Debug.Log($"[Reise] 開始頁已放進 {TitleScenePath}。Play 這個場景，開始遊戲會載入 MainGame。");
+            ReiseBuildSettings.EnsureProductScenes();
+            Debug.Log($"[Reise] 開始頁已放進 {TitleScenePath}。Play 這個場景，開始遊戲會載入 CharacterSetup。");
         }
 
         [MenuItem("Reise/UI/Remove Title Screen from MainGame")]
@@ -178,7 +177,7 @@ namespace Reise.Editor
             Object.DestroyImmediate(existing.gameObject);
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene);
-            Debug.Log("[Reise] 已從 MainGame 拿掉 TitleScreen。直接 Play MainGame 會從點數分配開始。");
+            Debug.Log("[Reise] 已從 MainGame 拿掉 TitleScreen。直接 Play MainGame 會跳過選單與開局設定。");
         }
 
         static UnityEngine.SceneManagement.Scene OpenOrCreateTitleScene()
@@ -208,28 +207,6 @@ namespace Reise.Editor
             camera.orthographicSize = 5f;
             camera.clearFlags = CameraClearFlags.SolidColor;
             camera.backgroundColor = new Color(0.05f, 0.07f, 0.08f, 1f);
-        }
-
-        static void EnsureBuildSettings()
-        {
-            var ordered = new List<EditorBuildSettingsScene>
-            {
-                new EditorBuildSettingsScene(TitleScenePath, true),
-                new EditorBuildSettingsScene(MainGameScenePath, true),
-            };
-
-            foreach (var existing in EditorBuildSettings.scenes)
-            {
-                if (existing.path == TitleScenePath || existing.path == MainGameScenePath)
-                {
-                    continue;
-                }
-
-                ordered.Add(existing);
-            }
-
-            EditorBuildSettings.scenes = ordered.ToArray();
-            Debug.Log("[Reise] Build Settings：TitleScreen → MainGame。");
         }
 
         static Button BuildMenuButton(Transform parent, string name, string text, TMP_FontAsset font, Color labelColor)
