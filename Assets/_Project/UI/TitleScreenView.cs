@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace Reise.UI
 {
     /// <summary>
-    /// Start menu in the TitleScreen scene. New Game loads CharacterSetup (point buy, later companion pick).
+    /// Start menu in the TitleScreen scene. New Game loads CharacterSetup (point buy, then companion pick).
     /// </summary>
     public sealed class TitleScreenView : MonoBehaviour
     {
@@ -51,6 +51,7 @@ namespace Reise.UI
         public void StartNewGame()
         {
             PlayerStatMemory.Clear();
+            CompanionMemory.Clear();
             SceneManager.LoadScene(CharacterSetupSceneName);
         }
 
