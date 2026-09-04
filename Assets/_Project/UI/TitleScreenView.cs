@@ -1,3 +1,4 @@
+using Reise.Characters;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -5,11 +6,11 @@ using UnityEngine.UI;
 namespace Reise.UI
 {
     /// <summary>
-    /// Start menu in the TitleScreen scene. New Game loads MainGame (point buy, then the board).
+    /// Start menu in the TitleScreen scene. New Game loads CharacterSetup (point buy, later companion pick).
     /// </summary>
     public sealed class TitleScreenView : MonoBehaviour
     {
-        const string MainGameSceneName = "MainGame";
+        const string CharacterSetupSceneName = "CharacterSetup";
 
         [SerializeField] Button newGameButton;
         [SerializeField] Button continueButton;
@@ -49,7 +50,8 @@ namespace Reise.UI
 
         public void StartNewGame()
         {
-            SceneManager.LoadScene(MainGameSceneName);
+            PlayerStatMemory.Clear();
+            SceneManager.LoadScene(CharacterSetupSceneName);
         }
 
         public void QuitGame()

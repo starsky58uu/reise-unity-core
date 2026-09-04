@@ -1,13 +1,17 @@
 using Reise.Core;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace Reise.Characters
 {
     /// <summary>
     /// Owns the setup-time PointBuy session. The view never mutates the spend itself.
+    /// Confirm remembers the spend and loads MainGame.
     /// </summary>
     public sealed class PointBuyController : MonoBehaviour
     {
+        const string MainGameSceneName = "MainGame";
+
         [SerializeField] PointBuyView view;
 
         readonly PointBuy buy = new PointBuy();
@@ -68,8 +72,10 @@ namespace Reise.Characters
                 return;
             }
 
-            GameEvents.RaisePointBuyConfirmed(buy.ToBlock());
-            gameObject.SetActive(false);
+            var block = buy.ToBlock();
+            PlayerStatMemory.Remember(block);
+            GameEvents.RaisePointBuyConfirmed(block);
+            SceneManager.LoadScene(MainGameSceneName);
         }
     }
 }
