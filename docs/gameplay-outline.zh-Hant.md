@@ -267,7 +267,7 @@ Demo 只需要這條主線。開場動畫（廢墟棋盤、卡利亞中箭、面
 
 **程式現況**
 
-`PointBuyPanel` 在載入 `MainGame` 時蓋住棋盤。開始畫面是獨立的 `TitleScreen` 場景；開始遊戲會載入 `MainGame`。玩家分配 **20 點**（Demo 單項下限 0、沒有上限；剩餘 0 才能按確認）。這個畫面可以重配，確認後不行。執行期狀態在 Systems 上的 `PlayerStats`，不寫進 ScriptableObject。選夥伴仍固定蕾雅，不在這一刀。確認後擲符石次數用玩家該項屬性；沒有 `PlayerStats` 的場景（BoardTest）仍退回 `quest.statThreshold`。
+`PointBuyPanel` 在獨立的 `CharacterSetup` 場景（之後選夥伴也會放這裡）。開始畫面是獨立的 `TitleScreen` 場景；開始遊戲會載入 `CharacterSetup`。面板上按確認後載入 `MainGame`。玩家分配 **20 點**（Demo 單項下限 0、沒有上限；剩餘 0 才能按確認）。這個畫面可以重配，確認後不行。確認後的數值存在 `PlayerStatMemory`，跨場景還在；MainGame Systems 上的 `PlayerStats` 讀那份記憶，不寫進 ScriptableObject。選夥伴仍固定蕾雅，不在這一刀。確認後擲符石次數用玩家該項屬性；沒有確認過屬性的場景（BoardTest，或直接 Play `MainGame`）仍退回 `quest.statThreshold`。
 
 #### 2. 選擇初始夥伴
 
@@ -333,7 +333,7 @@ Demo 只需要這條主線。開場動畫（廢墟棋盤、卡利亞中箭、面
 
 **Demo 範圍**
 
-Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以先固定成蕾雅**，介面之後再補。點數分配已接上：`TitleScreen` → `MainGame`／`PointBuyPanel` → 棋盤。擲符石次數用分配後的屬性。
+Demo 只做蕾雅的第 1 幕當真文本樣本，所以開局選夥伴**可以先固定成蕾雅**，介面之後再補（放在 `CharacterSetup`）。點數分配已接上：`TitleScreen` → `CharacterSetup`／`PointBuyPanel` → `MainGame`。擲符石次數用分配後的屬性。
 
 ### 試煉硬幣
 
@@ -632,9 +632,9 @@ Placeholder 圖與假文本。循環跑通後再灌真文案。
 
 `MainGame.unity` 主要是 **放 Prefab、接參考**。不要把整個 HUD 當散件堆在場景裡 — 兩個人同時改那個場景，Git 會打起來。
 
-開始選單是獨立產品場景（`TitleScreen`），不是蓋在 `MainGame` 上的一層。開始遊戲是**換成** `MainGame`（不是 additive）。玩法場景等 `MainGame` 真的痛了再拆 additive。
+開始選單是獨立產品場景（`TitleScreen`）。點數分配（之後還有選夥伴）是另一個（`CharacterSetup`）。開始遊戲是**換成** `CharacterSetup`；確認是**換成** `MainGame`（不是 additive）。玩法場景等 `MainGame` 真的痛了再拆 additive。
 
-開場動畫（之後）：VideoPlayer 播完 → 開始畫面 → `MainGame`。Demo：跳過影片。沙漏、硬幣、卷軸、棋子移動、擲符石 **不要用影片** — 那些要跟遊戲狀態走。
+開場動畫（之後）：VideoPlayer 播完 → 開始畫面 → `CharacterSetup` → `MainGame`。Demo：跳過影片。沙漏、硬幣、卷軸、棋子移動、擲符石 **不要用影片** — 那些要跟遊戲狀態走。
 
 ### Prefab 整塊畫面，不是每個按鈕
 
@@ -650,8 +650,8 @@ Prefab **整塊面板**（或會生很多次的元件）。不要把選單裡只
 | `HourglassPanel` | 畫面 | 數字 + 之後的動畫。 |
 | `ScrollNarrator` | 畫面 | 彈窗打字機 + 開合。 |
 | `ChatLog` | 畫面 | 黑檀木盒旁的 HUD 紀錄；這一刀是空的。 |
-| `PointBuyPanel` | 畫面 | 標題載入 `MainGame` 後分配 20 點再進棋盤。確認按鈕在面板上。 |
-| `TitleScreen` | 畫面 | 獨立場景。開始遊戲載入 `MainGame`。 |
+| `PointBuyPanel` | 畫面 | 獨立 `CharacterSetup` 場景：分配 20 點再進 `MainGame`。之後選夥伴也放這個場景。確認按鈕在面板上。 |
+| `TitleScreen` | 畫面 | 獨立場景。開始遊戲載入 `CharacterSetup`。 |
 | `StatRow` | 可重用 | 每項屬性生成一列。 |
 | `DialoguePopup` | 畫面 | 擲符石 + 選項列表。 |
 | `ChoiceButton` | 可重用 | 從不重複符石結果生出來。 |
