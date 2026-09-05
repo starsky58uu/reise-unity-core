@@ -20,6 +20,7 @@ Gameplay context: [`gameplay-outline.md`](gameplay-outline.md).
 | `feature/title` | Title screen scene | Either |
 | `feature/character-setup` | CharacterSetup scene (point buy) | Either |
 | `feature/companion-pick` | Starting companion pick on CharacterSetup | Either |
+| `feature/quest-preview` | Quest slot click shows description in ChatLog | Either |
 
 Never `dev-willy` / long-lived personal branches.
 
@@ -93,7 +94,7 @@ Do **not** create `PlayButton.prefab`, `ConfirmButton.prefab`, etc. Confirm live
 | `Reise.Trials` | `TurnController`, `CoinTrayController`, `HourglassView` |
 | `Reise.Runes` | `RuneThrowController`, `DialoguePopupView` |
 | `Reise.Characters` | `PlayerPieceView`, `AffinitySystem`, `PointBuy`, `PointBuyView`, `PointBuyController`, `PlayerStats`, `PlayerStatMemory`, `StatRowView`, `CompanionRoster`, `CompanionInfo`, `CompanionPick`, `CompanionPickView`, `CompanionPickController`, `CompanionCardView`, `CompanionMemory` |
-| `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ScrollEntryView`, `EndingEvaluator` |
+| `Reise.Narrative` | `ScrollNarratorView`, `ScrollNarratorController`, `ChatLogView`, `ChatLogController`, `ScrollEntryView`, `EndingEvaluator` |
 | `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`, `QuestDefinition`, … (ScriptableObjects) |
 
@@ -106,7 +107,7 @@ One public type per file. File name = type name.
 | Type | Asset file pattern | Example asset |
 |---|---|---|
 | `LaneDefinition` | `Lane_<laneId>.asset` | `Lane_player.asset` |
-| `QuestDefinition` | `Quest_<questId>.asset` | `Quest_player_crown_trial.asset` |
+| `QuestDefinition` | `Quest_<questId>.asset` | `Quest_player_crown_trial.asset` — `narrationText` is the overlay after confirm; `previewText` is the ChatLog description on click |
 | `CoinDefinition` | `Coin_<coinId>.asset` | `Coin_crown.asset` |
 | `CharacterDefinition` | `Character_<characterId>.asset` | `Character_dongri.asset` |
 | `StoneResultDefinition` | `StoneResult_<index>.asset` | `StoneResult_01.asset` |
@@ -286,7 +287,7 @@ Views **subscribe**; they do not mutate tray/turn/affinity state. Controllers/se
 ## Input (demo default)
 
 - **New game:** 開始遊戲 on `TitleScreen` loads `CharacterSetup`
-- **Select quest:** click `QuestSlot`
+- **Select quest:** click `QuestSlot` — `ChatLog` shows that quest's `previewText`
 - **Confirm move:** `Confirm` button inside `BoardPanel` (not a separate prefab)
 - **Spend starting points:** `+` / `−` on each `StatRow`; `Confirm` inside `PointBuyPanel` when remaining is 0 (opens companion pick)
 - **Pick starting companion:** click a `CompanionCard`; `Confirm` inside `CompanionPickPanel` (loads `MainGame`)

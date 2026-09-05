@@ -397,7 +397,7 @@ Demo 只做蕾雅的第 1 幕當真文本樣本。選夥伴已接上：`TitleScr
 
 ### 說故事的卷軸
 
-任務結束後展開，用**打字機**把剛才發生的事講出來。Demo 用彈窗做這段。黑檀木盒旁邊的 HUD 紀錄（`ChatLog`）是之後給別的訊息用的（賽道預覽之類），不驅動回合。
+任務結束後展開，用**打字機**把剛才發生的事講出來。Demo 用彈窗做這段。黑檀木盒旁邊的 HUD 紀錄（`ChatLog`）在點任務格時顯示該格的 `previewText`，不驅動回合。確認後的旁白仍走彈窗。
 
 **它跟符石對話的分工**
 
@@ -440,13 +440,13 @@ Demo 只做蕾雅的第 1 幕當真文本樣本。選夥伴已接上：`TitleScr
 
 **文字從哪來**
 
-`QuestDefinition.narrationText`（TextArea）。Demo 任務先放佔位文。點賽道不確認的預覽文字是之後的欄位。
+`QuestDefinition.narrationText`（TextArea）是確認後的彈窗旁白。`QuestDefinition.previewText` 是點格子、尚未確認時 ChatLog 顯示的說明。
 
-判定型任務可能需要兩段（判定前的鋪陳、選完之後的收尾），**TBD**。
+判定型任務可能需要兩段彈窗（判定前的鋪陳、選完之後的收尾），**TBD**。
 
 **程式現況**
 
-`ScrollNarratorView` 和 `ScrollNarratorController` 掛在 `Narrative/Prefabs/ScrollNarrator.prefab`，是彈窗。棋子落地後 `BoardController` 發 `ScrollNarrationStarted`。彈窗打字；若 `statThreshold > 0`，會先發 `RuneThrowStarted` **再**發 `ScrollNarrationFinished`，避免同一幀就把回合結束。擲次在 `PlayerStats` 已確認時用玩家該項屬性，否則用 `quest.statThreshold`（BoardTest）。`TurnController` 沒判定時在彈窗收合時結束回合，有判定時等 `DialogueChoicePicked`。`ChatLog` 放在黑檀木盒旁邊，這一刀是空的。
+`ScrollNarratorView` 和 `ScrollNarratorController` 掛在 `Narrative/Prefabs/ScrollNarrator.prefab`，是彈窗。棋子落地後 `BoardController` 發 `ScrollNarrationStarted`。彈窗打字；若 `statThreshold > 0`，會先發 `RuneThrowStarted` **再**發 `ScrollNarrationFinished`，避免同一幀就把回合結束。擲次在 `PlayerStats` 已確認時用玩家該項屬性，否則用 `quest.statThreshold`（BoardTest）。`TurnController` 沒判定時在彈窗收合時結束回合，有判定時等 `DialogueChoicePicked`。`ChatLog` 放在黑檀木盒旁邊：點 `QuestSlot` 會顯示該任務的 `previewText`（標題 + 內文）。它不驅動回合。
 
 ### 命運符石（已鎖定：方案 C）
 
@@ -649,7 +649,7 @@ Prefab **整塊面板**（或會生很多次的元件）。不要把選單裡只
 | `TrialCoin` | 可重用 | 生成；顏色／圖示來自資料。 |
 | `HourglassPanel` | 畫面 | 數字 + 之後的動畫。 |
 | `ScrollNarrator` | 畫面 | 彈窗打字機 + 開合。 |
-| `ChatLog` | 畫面 | 黑檀木盒旁的 HUD 紀錄；這一刀是空的。 |
+| `ChatLog` | 畫面 | 黑檀木盒旁的 HUD 紀錄。點格子顯示 `previewText`。 |
 | `PointBuyPanel` | 畫面 | 獨立 `CharacterSetup` 場景：分配 20 點再選夥伴。確認按鈕在面板上。 |
 | `CompanionPickPanel` | 畫面 | 同一 `CharacterSetup` 場景，點數之後：5 選 1 再進 `MainGame`。確認按鈕在面板上。 |
 | `TitleScreen` | 畫面 | 獨立場景。開始遊戲載入 `CharacterSetup`。 |
