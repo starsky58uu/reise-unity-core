@@ -397,7 +397,7 @@ Previously written as "can stay off-screen in demo". A **minimum version**: one 
 
 ### Story scroll
 
-Unrolls after a quest and narrates what just happened with a **typewriter** effect. Demo ships this as an overlay popup. The HUD log beside the ebony box (`ChatLog`) is a separate panel for later messages (lane preview and so on) — it does not drive the turn.
+Unrolls after a quest and narrates what just happened with a **typewriter** effect. Demo ships this as an overlay popup. The HUD log beside the ebony box (`ChatLog`) shows a quest's `previewText` when that slot is clicked. It does not drive the turn. The overlay narrator still unrolls after confirm.
 
 **How it divides work with the rune dialogue**
 
@@ -440,13 +440,13 @@ confirm → piece runs up the lane
 
 **Where the text comes from**
 
-`QuestDefinition.narrationText` (TextArea). Demo quests ship placeholder copy. Lane-preview text (click a lane without confirming) is a later field.
+`QuestDefinition.narrationText` (TextArea) is the overlay after confirm. `QuestDefinition.previewText` is the ChatLog line when a slot is clicked without confirming.
 
-Check-type quests may need two passages (setup before the check, wrap-up after the choice). **TBD.**
+Check-type quests may need two overlay passages (setup before the check, wrap-up after the choice). **TBD.**
 
 **Code status**
 
-`ScrollNarratorView` and `ScrollNarratorController` live on `Narrative/Prefabs/ScrollNarrator.prefab` as an overlay. After the piece lands, `BoardController` raises `ScrollNarrationStarted`. The overlay types; if `statThreshold > 0`, it raises `RuneThrowStarted` **before** `ScrollNarrationFinished` so the turn does not advance on the same frame. Throw count is the player's current value for `requiredStat` when `PlayerStats` has been confirmed; otherwise `quest.statThreshold` (BoardTest). `TurnController` ends the turn on overlay close when there is no check, or on `DialogueChoicePicked` when there is. `ChatLog` sits beside the ebony box and is empty in this slice.
+`ScrollNarratorView` and `ScrollNarratorController` live on `Narrative/Prefabs/ScrollNarrator.prefab` as an overlay. After the piece lands, `BoardController` raises `ScrollNarrationStarted`. The overlay types; if `statThreshold > 0`, it raises `RuneThrowStarted` **before** `ScrollNarrationFinished` so the turn does not advance on the same frame. Throw count is the player's current value for `requiredStat` when `PlayerStats` has been confirmed; otherwise `quest.statThreshold` (BoardTest). `TurnController` ends the turn on overlay close when there is no check, or on `DialogueChoicePicked` when there is. `ChatLog` sits beside the ebony box: clicking a `QuestSlot` shows that quest's `previewText` (title + body). It does not drive the turn.
 
 ### Fate runes (locked: scheme C)
 
@@ -649,7 +649,7 @@ Prefab a **whole panel** (or a control you spawn many times). Do not prefab the 
 | `TrialCoin` | Reusable | Spawned; color/icon from data. |
 | `HourglassPanel` | Screen | Number + later animation. |
 | `ScrollNarrator` | Screen | Overlay typewriter + open/close. |
-| `ChatLog` | Screen | HUD log beside the ebony box; empty for now. |
+| `ChatLog` | Screen | HUD log beside the ebony box. Slot click shows `previewText`. |
 | `PointBuyPanel` | Screen | Own `CharacterSetup` scene: spend 20 points → companion pick. Confirm lives on the panel. |
 | `CompanionPickPanel` | Screen | Same `CharacterSetup` scene, after point buy: pick 1 of 5 → `MainGame`. Confirm lives on the panel. |
 | `TitleScreen` | Screen | Own scene. New Game loads `CharacterSetup`. |

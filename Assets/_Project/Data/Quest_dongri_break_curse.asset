@@ -17,6 +17,7 @@ MonoBehaviour:
   slotIndex: 0
   title: 破解禁咒
   narrationText: "禁咒寫在冬日的線上，字跡像還在長。\n你若解不開，銀盤只會更擠。"
+  previewText: 冬日線上的禁咒。解不開，銀盤會更擠。
   isTrial: 1
   linkedCoinId: redemption
   requiredStat: 4

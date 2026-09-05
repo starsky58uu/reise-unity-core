@@ -27,22 +27,28 @@ namespace Reise.Editor
 
             var qPlayerCrown = CreateQuest("player_crown_trial", "player", 0, "王權試煉", true, "crown",
                 StatType.Attack, 5,
-                "你走上王權試煉的格子。殿裡只剩一把空椅子和一枚還沒進場的硬幣。\n衛士盯著你的手。這不是旁觀的時刻。");
+                "你走上王權試煉的格子。殿裡只剩一把空椅子和一枚還沒進場的硬幣。\n衛士盯著你的手。這不是旁觀的時刻。",
+                "王冠試煉。通過才把那枚硬幣往前推。");
             var qPlayerMeet = CreateQuest("player_meet_dongri", "player", 1, "認識冬日", false, string.Empty,
                 StatType.Wisdom, 3,
-                "冬日站在陰影裡，像在等你先開口。\n他沒有笑。血緣和黑魔法從來不是一件輕鬆的事。");
+                "冬日站在陰影裡，像在等你先開口。\n他沒有笑。血緣和黑魔法從來不是一件輕鬆的事。",
+                "哥哥在這條線上等你。沒有硬幣，只是見面。");
             var qDongriCurse = CreateQuest("dongri_break_curse", "dongri", 0, "破解禁咒", true, "redemption",
                 StatType.Intelligence, 6,
-                "禁咒寫在冬日的線上，字跡像還在長。\n你若解不開，銀盤只會更擠。");
+                "禁咒寫在冬日的線上，字跡像還在長。\n你若解不開，銀盤只會更擠。",
+                "冬日線上的禁咒。解不開，銀盤會更擠。");
             var qDongriMoon = CreateQuest("dongri_watch_moon", "dongri", 1, "看月亮", false, string.Empty,
                 StatType.Attack, 0,
-                "今晚沒有判定。月亮很高，冬日也不說話。\n有些親近，只是坐在旁邊就夠了。");
+                "今晚沒有判定。月亮很高，冬日也不說話。\n有些親近，只是坐在旁邊就夠了。",
+                "今晚沒有判定。坐在旁邊看月亮就夠了。");
             var qLisiBandits = CreateQuest("lisi_bandits", "lisi", 0, "邊境剿匪", true, "greed",
                 StatType.Attack, 7,
-                "邊境的風裡有金屬味。黎斯把刀橫在身前，等你一起上。\n這是貪婪那枚硬幣的試煉。");
+                "邊境的風裡有金屬味。黎斯把刀橫在身前，等你一起上。\n這是貪婪那枚硬幣的試煉。",
+                "黎斯的貪婪試煉。邊境有刀與風。");
             var qLisiSpar = CreateQuest("lisi_sparring", "lisi", 1, "練劍", false, string.Empty,
                 StatType.Agility, 4,
-                "黎斯丟來一柄練習劍，沒有客套。\n比過之後，他才肯把你當成能並肩的人。");
+                "黎斯丟來一柄練習劍，沒有客套。\n比過之後，他才肯把你當成能並肩的人。",
+                "跟黎斯練一場。比過才算並肩。");
 
             CreateLane("player", "Player", new Color(0.25f, 0.45f, 0.85f), "player", qPlayerCrown, qPlayerMeet);
             CreateLane("dongri", "Dongri", new Color(0.55f, 0.25f, 0.75f), "dongri", qDongriCurse, qDongriMoon);
@@ -111,7 +117,8 @@ namespace Reise.Editor
             string linkedCoinId,
             StatType stat,
             int threshold,
-            string narrationText)
+            string narrationText,
+            string previewText)
         {
             var path = $"{DataRoot}/Quest_{questId}.asset";
             var asset = LoadOrCreate<QuestDefinition>(path);
@@ -120,6 +127,7 @@ namespace Reise.Editor
             asset.slotIndex = slotIndex;
             asset.title = title;
             asset.narrationText = narrationText;
+            asset.previewText = previewText;
             asset.isTrial = isTrial;
             asset.linkedCoinId = linkedCoinId;
             asset.requiredStat = stat;

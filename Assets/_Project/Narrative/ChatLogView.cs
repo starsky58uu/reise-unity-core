@@ -6,8 +6,8 @@ using UnityEngine.UI;
 namespace Reise.Narrative
 {
     /// <summary>
-    /// Persistent log beside the ebony box. Empty in the demo; later messages
-    /// (lane preview and so on) append here. Quest narration uses ScrollNarrator.
+    /// Persistent log beside the ebony box. Slot clicks show quest preview here.
+    /// Quest narration after confirm uses ScrollNarrator.
     /// </summary>
     public sealed class ChatLogView : MonoBehaviour
     {
@@ -17,6 +17,12 @@ namespace Reise.Narrative
         [SerializeField] TMP_Text emptyLabel;
 
         readonly List<ScrollEntryView> entries = new();
+
+        public void Show(string title, string body)
+        {
+            ClearEntries();
+            Append(title, body);
+        }
 
         public void Append(string title, string body)
         {
@@ -32,8 +38,26 @@ namespace Reise.Narrative
             }
 
             entry.BindTitle(title);
-            entry.SetBody(string.IsNullOrEmpty(body) ? "（此格沒有旁白）" : body);
+            entry.SetBody(string.IsNullOrEmpty(body) ? "（此格沒有說明）" : body);
             SnapToBottom();
+        }
+
+        void ClearEntries()
+        {
+            foreach (var entry in entries)
+            {
+                if (entry != null)
+                {
+                    Destroy(entry.gameObject);
+                }
+            }
+
+            entries.Clear();
+
+            if (emptyLabel != null)
+            {
+                emptyLabel.gameObject.SetActive(true);
+            }
         }
 
         ScrollEntryView SpawnEntry()

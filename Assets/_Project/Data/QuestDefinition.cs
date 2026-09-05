@@ -12,6 +12,8 @@ namespace Reise.Data
         public string title;
         [TextArea(3, 8)]
         public string narrationText;
+        [TextArea(2, 6)]
+        public string previewText;
         public bool isTrial;
         public string linkedCoinId;
         public StatType requiredStat;

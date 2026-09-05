@@ -34,7 +34,7 @@ namespace Reise.Editor
         static readonly Color TitleColor = new Color(0.78f, 0.70f, 0.52f, 1f);
         static readonly Color BodyColor = new Color(0.96f, 0.90f, 0.78f, 1f);
         static readonly Color HintColor = new Color(0.78f, 0.70f, 0.52f, 1f);
-        static readonly Color EmptyColor = new Color(0.62f, 0.56f, 0.44f, 0.8f);
+        static readonly Color LogTextColor = Color.black;
 
         [MenuItem("Reise/Narrative/Setup All (Prefabs + MainGame)")]
         public static void SetupAll()
@@ -80,7 +80,7 @@ namespace Reise.Editor
             var root = new GameObject("ScrollEntry", typeof(RectTransform), typeof(VerticalLayoutGroup),
                 typeof(ContentSizeFitter), typeof(LayoutElement), typeof(ScrollEntryView));
             var vlg = root.GetComponent<VerticalLayoutGroup>();
-            vlg.padding = new RectOffset(4, 4, 2, 8);
+            vlg.padding = new RectOffset(16, 8, 8, 12);
             vlg.spacing = 2f;
             vlg.childAlignment = TextAnchor.UpperLeft;
             vlg.childControlWidth = true;
@@ -92,8 +92,8 @@ namespace Reise.Editor
             fitter.horizontalFit = ContentSizeFitter.FitMode.Unconstrained;
             fitter.verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-            var title = CreateTmp(root.transform, "Title", font, 18f, TitleColor, TextAlignmentOptions.TopLeft);
-            var body = CreateTmp(root.transform, "Body", font, 22f, BodyColor, TextAlignmentOptions.TopLeft);
+            var title = CreateTmp(root.transform, "Title", font, 22f, LogTextColor, TextAlignmentOptions.TopLeft);
+            var body = CreateTmp(root.transform, "Body", font, 26f, LogTextColor, TextAlignmentOptions.TopLeft);
 
             var view = root.GetComponent<ScrollEntryView>();
             Assign(view, "titleLabel", title);
@@ -106,7 +106,8 @@ namespace Reise.Editor
 
         static void BuildChatLogPrefab(TMP_FontAsset font, ScrollEntryView entryPrefab)
         {
-            var root = new GameObject("ChatLog", typeof(RectTransform), typeof(Image), typeof(ChatLogView));
+            var root = new GameObject("ChatLog", typeof(RectTransform), typeof(Image),
+                typeof(ChatLogView), typeof(ChatLogController));
             var rootRect = root.GetComponent<RectTransform>();
             rootRect.anchorMin = HudAnchorMin;
             rootRect.anchorMax = HudAnchorMax;
@@ -116,7 +117,7 @@ namespace Reise.Editor
 
             var logGo = new GameObject("Log", typeof(RectTransform), typeof(ScrollRect));
             logGo.transform.SetParent(root.transform, false);
-            Stretch(logGo.GetComponent<RectTransform>(), new Vector2(8f, 8f), new Vector2(-8f, -8f));
+            Stretch(logGo.GetComponent<RectTransform>(), new Vector2(16f, 16f), new Vector2(-16f, -16f));
             var scroll = logGo.GetComponent<ScrollRect>();
             scroll.horizontal = false;
             scroll.vertical = true;
@@ -140,7 +141,7 @@ namespace Reise.Editor
             contentRect.anchoredPosition = Vector2.zero;
             contentRect.sizeDelta = Vector2.zero;
             var contentLayout = content.GetComponent<VerticalLayoutGroup>();
-            contentLayout.padding = new RectOffset(8, 8, 8, 8);
+            contentLayout.padding = new RectOffset(40, 16, 16, 16);
             contentLayout.spacing = 10f;
             contentLayout.childAlignment = TextAnchor.UpperLeft;
             contentLayout.childControlWidth = true;
@@ -154,7 +155,7 @@ namespace Reise.Editor
             scroll.viewport = viewport.GetComponent<RectTransform>();
             scroll.content = contentRect;
 
-            var empty = CreateTmp(content.transform, "Empty", font, 20f, EmptyColor, TextAlignmentOptions.TopLeft);
+            var empty = CreateTmp(content.transform, "Empty", font, 24f, LogTextColor, TextAlignmentOptions.TopLeft);
             empty.text = "（尚無紀錄）";
 
             var view = root.GetComponent<ChatLogView>();
@@ -162,6 +163,10 @@ namespace Reise.Editor
             Assign(view, "contentRoot", contentRect);
             Assign(view, "entryPrefab", entryPrefab);
             Assign(view, "emptyLabel", empty);
+
+            var controller = root.GetComponent<ChatLogController>();
+            Assign(controller, "view", view);
+            AssignQuests(controller);
 
             PrefabUtility.SaveAsPrefabAsset(root, ChatLogPath);
             Object.DestroyImmediate(root);
@@ -264,6 +269,7 @@ namespace Reise.Editor
             var log = (GameObject)PrefabUtility.InstantiatePrefab(logPrefab, canvas.transform);
             log.name = "ChatLog";
             PlaceOnHud(log.GetComponent<RectTransform>());
+            AssignQuests(log.GetComponent<ChatLogController>());
 
             var overlay = (GameObject)PrefabUtility.InstantiatePrefab(overlayPrefab, canvas.transform);
             overlay.name = "ScrollNarrator";
@@ -314,22 +320,35 @@ namespace Reise.Editor
             return tmp;
         }
 
-        static void AssignQuests(ScrollNarratorController controller)
+        static void AssignQuests(Object target)
         {
-            if (controller == null)
+            if (target == null)
+            {
+                return;
+            }
+
+            var so = new SerializedObject(target);
+            var prop = so.FindProperty("quests");
+            if (prop == null)
             {
                 return;
             }
 
             var guids = AssetDatabase.FindAssets("t:QuestDefinition", new[] { "Assets/_Project/Data" });
-            var so = new SerializedObject(controller);
-            var prop = so.FindProperty("quests");
-            prop.arraySize = guids.Length;
+            prop.arraySize = 0;
+            var index = 0;
             for (var i = 0; i < guids.Length; i++)
             {
                 var path = AssetDatabase.GUIDToAssetPath(guids[i]);
-                prop.GetArrayElementAtIndex(i).objectReferenceValue =
-                    AssetDatabase.LoadAssetAtPath<QuestDefinition>(path);
+                var quest = AssetDatabase.LoadAssetAtPath<QuestDefinition>(path);
+                if (quest == null)
+                {
+                    continue;
+                }
+
+                prop.arraySize = index + 1;
+                prop.GetArrayElementAtIndex(index).objectReferenceValue = quest;
+                index++;
             }
 
             so.ApplyModifiedPropertiesWithoutUndo();

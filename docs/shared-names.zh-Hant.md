@@ -20,6 +20,7 @@
 | `feature/title` | 開始畫面場景 | 任一 |
 | `feature/character-setup` | CharacterSetup 場景（點數分配） | 任一 |
 | `feature/companion-pick` | CharacterSetup 上的開局選夥伴 | 任一 |
+| `feature/quest-preview` | 點任務格時 ChatLog 顯示說明 | 任一 |
 
 不要用 `dev-willy` 這類長期個人分支。
 
@@ -93,7 +94,7 @@ Assets/_Project/
 | `Reise.Trials` | `TurnController`、`CoinTrayController`、`HourglassView` |
 | `Reise.Runes` | `RuneThrowController`、`DialoguePopupView` |
 | `Reise.Characters` | `PlayerPieceView`、`AffinitySystem`、`PointBuy`、`PointBuyView`、`PointBuyController`、`PlayerStats`、`PlayerStatMemory`、`StatRowView`、`CompanionRoster`、`CompanionInfo`、`CompanionPick`、`CompanionPickView`、`CompanionPickController`、`CompanionCardView`、`CompanionMemory` |
-| `Reise.Narrative` | `ScrollNarratorView`、`ScrollNarratorController`、`ChatLogView`、`ScrollEntryView`、`EndingEvaluator` |
+| `Reise.Narrative` | `ScrollNarratorView`、`ScrollNarratorController`、`ChatLogView`、`ChatLogController`、`ScrollEntryView`、`EndingEvaluator` |
 | `Reise.UI` | `TitleScreenView` |
 | `Reise.Data` | `LaneDefinition`、`QuestDefinition`…（ScriptableObject） |
 
@@ -106,7 +107,7 @@ Assets/_Project/
 | 型別 | 資源檔命名 | 範例 |
 |---|---|---|
 | `LaneDefinition` | `Lane_<laneId>.asset` | `Lane_player.asset` |
-| `QuestDefinition` | `Quest_<questId>.asset` | `Quest_player_crown_trial.asset` |
+| `QuestDefinition` | `Quest_<questId>.asset` | `Quest_player_crown_trial.asset` — `narrationText` 是確認後的彈窗旁白；`previewText` 是點格子時 ChatLog 的說明 |
 | `CoinDefinition` | `Coin_<coinId>.asset` | `Coin_crown.asset` |
 | `CharacterDefinition` | `Character_<characterId>.asset` | `Character_dongri.asset` |
 | `StoneResultDefinition` | `StoneResult_<index>.asset` | `StoneResult_01.asset` |
@@ -286,7 +287,7 @@ View **訂閱**；不要改托盤／回合／好感狀態。各功能資料夾�
 ## 輸入（Demo 預設）
 
 - **開始遊戲：** `TitleScreen` 的開始遊戲會載入 `CharacterSetup`
-- **選任務：** 點 `QuestSlot`
+- **選任務：** 點 `QuestSlot` — `ChatLog` 顯示該任務的 `previewText`
 - **確認移動：** `BoardPanel` 內的 Confirm 按鈕（不是獨立 Prefab）
 - **分配開局點數：** 每列 `StatRow` 的 `+` / `−`；剩餘 0 時按 `PointBuyPanel` 裡的確認（進入選夥伴）
 - **選開局同伴：** 點 `CompanionCard`；按 `CompanionPickPanel` 裡的確認（載入 `MainGame`）
