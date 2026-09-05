@@ -201,7 +201,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: -16, y: -16}
+  m_SizeDelta: {x: -32, y: -32}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1608572052715854961
 MonoBehaviour:
@@ -284,10 +284,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.VerticalLayoutGroup
   m_Padding:
-    m_Left: 8
-    m_Right: 8
-    m_Top: 8
-    m_Bottom: 8
+    m_Left: 40
+    m_Right: 16
+    m_Top: 16
+    m_Bottom: 16
   m_ChildAlignment: 0
   m_Spacing: 10
   m_ChildForceExpandWidth: 1
@@ -323,6 +323,7 @@ GameObject:
   - component: {fileID: 6610219968385768273}
   - component: {fileID: 8775785487929755935}
   - component: {fileID: 275513718663252028}
+  - component: {fileID: 7128450193847562101}
   m_Layer: 0
   m_Name: ChatLog
   m_TagString: Untagged
@@ -405,6 +406,26 @@ MonoBehaviour:
   contentRoot: {fileID: 8218169868447573095}
   entryPrefab: {fileID: 8591790024580623609, guid: e013ef7c6496dbc4b82576e5a4b8864f, type: 3}
   emptyLabel: {fileID: 1435844027120741306}
+--- !u!114 &7128450193847562101
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5952130081069128221}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34446e594cca43da95a58558101fe67b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Narrative.ChatLogController
+  view: {fileID: 275513718663252028}
+  quests:
+  - {fileID: 11400000, guid: 781dec30ba0eef241adf10e06658a338, type: 2}
+  - {fileID: 11400000, guid: 3f07318e88e796347b17ce51e3f2760f, type: 2}
+  - {fileID: 11400000, guid: cdd7cac5fb6472f4281fab5bc758dc42, type: 2}
+  - {fileID: 11400000, guid: 81204d4a9468e714db49db2fb4ecc60c, type: 2}
+  - {fileID: 11400000, guid: 211cfa1bdbf0a964aa7bc4a4ecad3743, type: 2}
+  - {fileID: 11400000, guid: 6ca65b186d78a4d4a909aecbebd5195e, type: 2}
 --- !u!1 &7242072145499752616
 GameObject:
   m_ObjectHideFlags: 0
@@ -479,8 +500,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 3643161938
-  m_fontColor: {r: 0.32, g: 0.24, b: 0.15, a: 0.85}
+    rgba: 4278190080
+  m_fontColor: {r: 0, g: 0, b: 0, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -497,8 +518,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 20
-  m_fontSizeBase: 20
+  m_fontSize: 24
+  m_fontSizeBase: 24
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
