@@ -15,7 +15,7 @@ If you **do** use an AI assistant, point it at [`AGENTS.md`](AGENTS.md). That fi
 ## Git
 
 - Branch from `main`: `feature/<short-name>`
-- Short PRs on Gitea. Rebase often. No long-lived personal branches.
+- Short PRs on GitHub. Rebase often. No long-lived personal branches.
 - Commit `.meta` files with every new asset.
 - Never commit `Library/`, `Logs/`, `Temp/`, `UserSettings/`.
 

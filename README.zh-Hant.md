@@ -17,7 +17,7 @@ Windows 上 Git for Windows 通常已含 Git LFS。執行 `git lfs version` 確�
 ## Clone
 
 ```bash
-git clone https://gitea.bongo-rohu.ts.net/reise/reise-unity-core.git
+git clone https://github.com/starsky58uu/reise-unity-core.git
 cd reise-unity-core
 ```
 
@@ -69,7 +69,7 @@ git checkout -b feature/my-feature
 git push -u origin feature/my-feature
 ```
 
-完成後在 Gitea 開 pull request。避免長期個人分支。
+完成後在 GitHub 開 pull request。避免長期個人分支。
 
 ### 兩人開發小提示
 
