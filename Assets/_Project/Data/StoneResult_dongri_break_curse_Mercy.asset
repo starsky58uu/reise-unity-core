@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5880f82fffcfd04d852cf18ff11b70a, type: 3}
+  m_Name: StoneResult_dongri_break_curse_Mercy
+  m_EditorClassIdentifier: Assembly-CSharp::Reise.Data.StoneResultDefinition
+  result: 8
+  resultName: Mercy
+  dialogueGroupId: dongri_break_curse
+  dialogueText: "\u300C\u4F60\u660E\u660E\u53EF\u4EE5\u4E0D\u7BA1\u6211\u5011\u7684\u3002\u300D\u9577\u8001\u4F4E\u8072\u8AAA\u3002"
+  emotion: grateful
+  alignmentDelta: {x: 2, y: 0}
+  affinityCharacterId: dongri
+  affinityDelta: 5

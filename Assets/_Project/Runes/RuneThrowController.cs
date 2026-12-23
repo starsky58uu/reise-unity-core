@@ -13,6 +13,8 @@ namespace Reise.Runes
     {
         [SerializeField] DialoguePopupView popup;
         [SerializeField] StoneResultDefinition[] stoneResults;
+        [Tooltip("可留空。只用來把 questId 對到 QuestDefinition.dialogueGroupId，讓同一個 StoneResult 能依任務換一份文字。")]
+        [SerializeField] QuestDefinition[] quests;
         [SerializeField] bool logToConsole = true;
 
         [Header("Throw presentation")]
@@ -20,26 +22,59 @@ namespace Reise.Runes
         [SerializeField] float secondsPerThrow = 0.35f;
 
         RuneThrower thrower;
-        Dictionary<StoneResult, StoneResultDefinition> byResult;
+        Dictionary<(string groupId, StoneResult result), StoneResultDefinition> byGroupAndResult;
+        Dictionary<string, string> groupByQuestId;
         string activeQuestId;
         bool busy;
 
         void Awake()
         {
             thrower = new RuneThrower();
-            byResult = new Dictionary<StoneResult, StoneResultDefinition>();
+
+            byGroupAndResult = new Dictionary<(string, StoneResult), StoneResultDefinition>();
             if (stoneResults != null)
             {
                 foreach (var def in stoneResults)
                 {
                     if (def != null)
                     {
-                        byResult[def.result] = def;
+                        byGroupAndResult[(def.dialogueGroupId ?? string.Empty, def.result)] = def;
+                    }
+                }
+            }
+
+            groupByQuestId = new Dictionary<string, string>();
+            if (quests != null)
+            {
+                foreach (var quest in quests)
+                {
+                    if (quest != null && !string.IsNullOrEmpty(quest.questId))
+                    {
+                        groupByQuestId[quest.questId] = quest.dialogueGroupId;
                     }
                 }
             }
 
             popup?.Hide();
+        }
+
+        /// <summary>Quest-specific text (matched by dialogueGroupId) wins; otherwise the global default.</summary>
+        StoneResultDefinition ResolveDefinition(string questId, StoneResult result)
+        {
+            string group = null;
+            if (!string.IsNullOrEmpty(questId))
+            {
+                groupByQuestId.TryGetValue(questId, out group);
+            }
+
+            if (!string.IsNullOrEmpty(group) &&
+                byGroupAndResult.TryGetValue((group, result), out var scoped))
+            {
+                return scoped;
+            }
+
+            byGroupAndResult.TryGetValue((string.Empty, result), out var fallback);
+            return fallback;
         }
 
         void OnEnable()
@@ -113,7 +148,17 @@ namespace Reise.Runes
                 Debug.Log($"[Runes] Throw for {questId}: {stat} x{throwCount} → {string.Join(", ", unique)}");
             }
 
-            popup.Show(questId, stat, throwCount, unique, byResult, HandleChoicePicked);
+            var resolved = new Dictionary<StoneResult, StoneResultDefinition>();
+            foreach (var result in unique)
+            {
+                var definition = ResolveDefinition(questId, result);
+                if (definition != null)
+                {
+                    resolved[result] = definition;
+                }
+            }
+
+            popup.Show(questId, stat, throwCount, unique, resolved, HandleChoicePicked);
         }
 
         void HandleChoicePicked(StoneResult result)

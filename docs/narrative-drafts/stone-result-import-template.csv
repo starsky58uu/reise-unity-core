@@ -1,0 +1,4 @@
+questId,result,dialogueText,emotion,affinityCharacterId,affinityDelta,alignmentDeltaX,alignmentDeltaY
+dongri_break_curse,Redemption,"詛咒解開的那一刻，長老終於敢看你的眼睛。",relief,dongri,10,1,0
+dongri_break_curse,Mercy,"「你明明可以不管我們的。」長老低聲說。",grateful,dongri,5,2,0
+,Redemption,"放手吧，去找屬於你自己的路。",redemption,,0,2,2

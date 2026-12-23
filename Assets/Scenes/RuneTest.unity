@@ -354,6 +354,26 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7528814371235629333, guid: 4eb21e76a4fe677488627d2ae8fa90da, type: 3}
+      propertyPath: quests.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528814371235629333, guid: 4eb21e76a4fe677488627d2ae8fa90da, type: 3}
+      propertyPath: 'quests.Array.data[0]'
+      value: 
+      objectReference: {fileID: 11400000, guid: 781dec30ba0eef241adf10e06658a338, type: 2}
+    - target: {fileID: 7528814371235629333, guid: 4eb21e76a4fe677488627d2ae8fa90da, type: 3}
+      propertyPath: stoneResults.Array.size
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528814371235629333, guid: 4eb21e76a4fe677488627d2ae8fa90da, type: 3}
+      propertyPath: 'stoneResults.Array.data[10]'
+      value: 
+      objectReference: {fileID: 11400000, guid: b0dd28cc41d5f304695321bac2d61fb6, type: 2}
+    - target: {fileID: 7528814371235629333, guid: 4eb21e76a4fe677488627d2ae8fa90da, type: 3}
+      propertyPath: 'stoneResults.Array.data[11]'
+      value: 
+      objectReference: {fileID: 11400000, guid: cdd6d7a9cbf4ff344909cda017f67c84, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
