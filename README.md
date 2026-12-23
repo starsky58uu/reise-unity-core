@@ -17,7 +17,7 @@ On Windows, Git LFS is usually included with Git for Windows. Run `git lfs versi
 ## Clone
 
 ```bash
-git clone https://gitea.bongo-rohu.ts.net/reise/reise-unity-core.git
+git clone https://github.com/starsky58uu/reise-unity-core.git
 cd reise-unity-core
 ```
 
@@ -69,7 +69,7 @@ git checkout -b feature/my-feature
 git push -u origin feature/my-feature
 ```
 
-Open a pull request on Gitea when ready to merge. Avoid long-lived personal branches.
+Open a pull request on GitHub when ready to merge. Avoid long-lived personal branches.
 
 ### Tips for two devs
 
